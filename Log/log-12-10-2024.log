@@ -1,0 +1,8 @@
+[12-10-2024 02:05:33] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'SELECT cp.IdCategoriaPlatillo AS CategoriaID,
+                           cp....' at line 2
+ [12-10-2024 02:09:13] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [12-10-2024 03:18:00] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'SELECT  cp.IdCategoriaPlatillo AS CategoriaID,
+                            c...' at line 12
+ [12-10-2024 03:19:36] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'SELECT  cp.IdCategoriaPlatillo AS CategoriaID,
+                            c...' at line 12
+ 

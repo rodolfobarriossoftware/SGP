@@ -1,0 +1,4 @@
+[16-09-2024 18:52:36] [Estudiante] error: File: C:\xampp\htdocs\apimovie\models\Menu.php - line: 53 - Message: Undefined property: stdClass::$1
+[16-09-2024 19:03:24] [Estudiante] error: File: C:\xampp\htdocs\apimovie\models\Menu.php - line: 50 - Message: Undefined property: stdClass::$director_i
+[16-09-2024 19:07:26] [Estudiante] error: File: xdebug://debug-eval - line: 1 - Message: Undefined variable $director
+ 

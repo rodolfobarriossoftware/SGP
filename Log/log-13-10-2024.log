@@ -1,0 +1,8 @@
+[13-10-2024 02:46:52] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 36 - Message: Trying to access array offset on value of type null
+ [13-10-2024 02:54:26] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'M002' in 'where clause'
+ [13-10-2024 02:54:35] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'M002' in 'where clause'
+ [13-10-2024 02:55:17] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 36 - Message: Trying to access array offset on value of type null
+ [13-10-2024 02:55:33] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '%22M002%22' at line 1
+ [13-10-2024 02:55:47] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'M002' in 'where clause'
+ [13-10-2024 07:20:10] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 60 - Message: Undefined property: stdClass::$IdCategoriaPlatillo
+ 

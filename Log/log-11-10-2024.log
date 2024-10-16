@@ -1,0 +1,2 @@
+[11-10-2024 23:47:50] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'pi, ingrediente i WHERE pi.id_ingrediente = i.IdIngredienteAND pi.id_producto...' at line 1
+ 

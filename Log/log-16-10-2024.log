@@ -1,0 +1,2 @@
+[16-10-2024 02:25:20] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'IdComboE' in 'where clause'
+ 

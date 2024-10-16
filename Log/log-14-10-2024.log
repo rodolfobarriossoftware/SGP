@@ -1,0 +1,8 @@
+[14-10-2024 08:22:27] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'M001''' at line 4
+ [14-10-2024 08:25:52] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'M001''' at line 3
+ [14-10-2024 08:44:16] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 72 - Message: Array to string conversion
+ [14-10-2024 08:58:19] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'M003' in 'where clause'
+ [14-10-2024 09:26:38] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'IdComboE' in 'where clause'
+ [14-10-2024 09:27:16] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'IdComboE' in 'where clause'
+ [14-10-2024 09:27:23] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 164 - Message: Undefined property: stdClass::$IdComboE
+ 
