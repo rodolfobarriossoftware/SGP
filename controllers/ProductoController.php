@@ -27,12 +27,12 @@ class producto
         }
     }
 
-    public function getProducto($idPlatilloE)
+    public function getProducto($IdProducto)
     {
         try {
             $response = new Response();
             $caja = new ProductoModel();
-            $result = $caja->getProducto($idPlatilloE);
+            $result = $caja->getProducto($IdProducto);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {
@@ -40,12 +40,12 @@ class producto
         }
     }
 
-    public function getProcesoProducto($idPlatilloE)
+    public function getProcesoProducto($IdProducto)
     {
         try {
             $response = new Response();
             $caja = new PreparacionModel();
-            $result = $caja->ObtenerProcesoProducto($idPlatilloE);
+            $result = $caja->ObtenerProcesoProducto($IdProducto);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {

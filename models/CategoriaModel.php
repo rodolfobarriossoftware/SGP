@@ -11,7 +11,7 @@ class CategoriaModel
     {
         try {
             //Consulta sql
-            $vSql = "SELECT * FROM categoriaplatillo;";
+            $vSql = "SELECT * FROM categoriaProducto;";
 
             //Ejecutar la consulta
             $vResultado = $this->enlace->ExecuteSQL($vSql);
@@ -29,8 +29,8 @@ class CategoriaModel
         try {
             //Consulta sql
             $vSql ="SELECT * 
-                    FROM categoriaplatillo 
-                    WHERE IdCategoriaPlatillo = $id";
+                    FROM categoriaProducto 
+                    WHERE IdCategoriaProducto = $id";
 
             //Ejecutar la consulta
             $vResultado = $this->enlace->ExecuteSQL($vSql);
@@ -44,11 +44,11 @@ class CategoriaModel
     public function getCategoria($objeto){
         try {
             //Consulta sql
-            $vSql ="SELECT cp.IdCategoriaPlatillo, cp.Nombre 
+            $vSql ="SELECT cp.IdCategoriaProducto, cp.Nombre 
                     FROM producto p
-                    JOIN categoriaplatillo cp 
-                    ON p.IdCategoriaPlatillo = cp.IdCategoriaPlatillo
-                    WHERE p.IdPlatilloE = 1;";
+                    JOIN categoriaProducto cp 
+                    ON p.IdCategoriaProducto = cp.IdCategoriaProducto
+                    WHERE p.IdProducto = $objeto;";
 
             //Ejecutar la consulta
             $vResultado = $this->enlace->ExecuteSQL($vSql);

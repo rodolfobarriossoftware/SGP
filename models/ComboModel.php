@@ -12,7 +12,7 @@ class ComboModel
             //Consulta sql
 			$vSql = "SELECT c.*, cp.Nombre AS Categoria
                     FROM Combo c
-                    JOIN categoriaplatillo cp ON c.IdCategoriaPlatillo = cp.IdCategoriaPlatillo;";
+                    JOIN categoriaProducto cp ON c.IdCategoriaProducto = cp.IdCategoriaProducto;";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ($vSql);
@@ -30,7 +30,7 @@ class ComboModel
     {
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM Combo where IdComboE=$id";
+			$vSql = "SELECT * FROM Combo where IdCombo=$id";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ( $vSql);
@@ -47,15 +47,15 @@ class ComboModel
           //Consulta SQL
           $productoM = new ProductoModel();
           $categoriaM= new CategoriaModel();
-          $vSQL = "SELECT * FROM Combo where IdComboE=$Id";
+          $vSQL = "SELECT * FROM Combo where IdCombo=$Id";
            
           //Ejecutar la consulta
           $vResultado = $this->enlace->executeSQL($vSQL);
           if (!empty($vResultado)) {
             $vResultado = $vResultado[0];
             //Categoria
-             $categoria = $categoriaM->get($vResultado->IdCategoriaPlatillo);
-             $vResultado->IdCategoriaPlatillo = $categoria;
+             $categoria = $categoriaM->get($vResultado->IdCategoriaProducto);
+             $vResultado->IdCategoriaProducto = $categoria;
             //Productos
             $producto = $productoM->ObtenerProductosCombo($Id);
             $vResultado->id_producto = $producto;

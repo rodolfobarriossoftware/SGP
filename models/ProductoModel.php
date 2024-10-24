@@ -12,7 +12,7 @@ class ProductoModel
             //Consulta sql
 			$vSql ="SELECT p.*, cp.Nombre AS Categoria
                     FROM Producto p
-                    JOIN categoriaplatillo cp ON p.IdCategoriaPlatillo = cp.IdCategoriaPlatillo;";
+                    JOIN categoriaProducto cp ON p.IdCategoriaProducto = cp.IdCategoriaProducto;";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ($vSql);
@@ -30,7 +30,7 @@ class ProductoModel
     {
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM Producto where IdPlatilloE=$id";
+			$vSql = "SELECT * FROM Producto where IdProducto=$id";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ( $vSql);
@@ -49,15 +49,15 @@ class ProductoModel
            $estacionM = new EstacionModel();
            $categoriaM = new CategoriaModel();
            $ingredienteM = new IngredienteModel();
-           $vSQL = "SELECT * FROM Producto where IdPlatilloE=$Id";
+           $vSQL = "SELECT * FROM Producto where IdProducto=$Id";
            
            //Ejecutar la consulta
            $vResultado = $this->enlace->executeSQL($vSQL);
            if (!empty($vResultado)) {
              $vResultado = $vResultado[0];
              //Categoria
-             $categoria = $categoriaM->getCategoria($vResultado->IdCategoriaPlatillo);
-             $vResultado->IdCategoriaPlatillo = $categoria;
+             $categoria = $categoriaM->getCategoria($vResultado->IdCategoriaProducto);
+             $vResultado->IdCategoriaProducto = $categoria;
              //Ingrediente
              $ingrediente = $ingredienteM->getIngrediente($Id);
              $vResultado->ListaIngredientes = $ingrediente;
@@ -79,10 +79,10 @@ class ProductoModel
     {
         try {
             //Consulta SQL
-            $vSQL = "SELECT IdPlatilloE, Nombre, IdCategoriaPlatillo, Imagen, Precio, PrecioVenta, TotalIVA 
+            $vSQL = "SELECT p.IdProducto, IdCombo, Nombre, IdCategoriaProducto, Imagen, Precio, PrecioVenta, TotalIVA
                     FROM producto_combo pc, producto p
-                    WHERE pc.id_producto = p.IdPlatilloE
-                    AND pc.id_combo = $IdCombo";
+                    WHERE pc.IdProducto = p.IdProducto
+                    AND pc.IdCombo = $IdCombo";
             
             //Ejecutar la consulta
             $vResultado = $this->enlace->executeSQL($vSQL);
