@@ -403,6 +403,36 @@ LOCK TABLES `metodoentrega` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `proceso_preparacion`
+--
+
+DROP TABLE IF EXISTS `proceso_preparacion`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `proceso_preparacion` (
+  `IdProceso` int(11) NOT NULL AUTO_INCREMENT,
+  `IdProducto` int(11) NOT NULL,
+  `IdEstacion` int(11) NOT NULL,
+  `Orden` int(11) NOT NULL,
+  PRIMARY KEY (`IdProceso`),
+  KEY `IdProducto` (`IdProducto`),
+  KEY `IdEstacion` (`IdEstacion`),
+  CONSTRAINT `FK_Proceso` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`),
+  CONSTRAINT `FK_Proceso2` FOREIGN KEY (`IdEstacion`) REFERENCES `estacion` (`IdEstacion`)
+) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `proceso_preparacion`
+--
+
+LOCK TABLES `proceso_preparacion` WRITE;
+/*!40000 ALTER TABLE `proceso_preparacion` DISABLE KEYS */;
+INSERT INTO `proceso_preparacion` VALUES (1,1,1,1),(2,1,2,2),(3,1,3,3),(4,1,5,4),(5,1,6,5),(6,2,1,1),(7,2,2,2),(8,2,3,3),(9,2,4,4),(10,2,5,5),(11,3,1,1),(12,3,2,2),(13,3,4,3),(14,3,5,4),(15,3,6,5),(16,4,1,1),(17,4,4,2),(18,4,3,3),(19,4,5,4),(20,5,1,1),(21,5,4,2),(22,5,2,3),(23,5,5,4),(24,6,1,1),(25,6,2,2),(26,6,4,3),(27,6,5,4),(28,6,6,5),(29,7,1,1),(30,7,2,2),(31,7,5,3),(32,7,6,4),(33,8,1,1),(34,8,2,2),(35,8,5,3),(36,9,1,1),(37,9,4,2),(38,9,5,3),(39,10,5,1);
+/*!40000 ALTER TABLE `proceso_preparacion` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `producto`
 --
 
@@ -504,4 +534,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-18 11:08:35
+-- Dump completed on 2024-10-26 16:31:00

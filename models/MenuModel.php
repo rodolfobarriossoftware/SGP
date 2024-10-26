@@ -229,7 +229,7 @@ public function getMenuCompleto()
         // Consulta SQL para obtener los detalles del menú
         $vSQL = "SELECT m.Codigo, m.FechaInicio, m.FechaFinal, m.HoraInicio, m.HoraFinal, c.Nombre AS Categoria
                  FROM menu m
-                 JOIN menu_categoria c ON m.Id_Categoria = c.Id
+                 JOIN menucategoria c ON m.IdCategoria = c.IdCategoria
                  WHERE m.Codigo = '$Codigo'"; // Usa comillas simples para el Código de tipo VARCHAR
         
         // Ejecutar la consulta
@@ -258,7 +258,7 @@ public function getMenuCompleto()
             // Recorrer los productos del menú
             foreach ($productosMenu as $productoMenu) {
                 // Obtener los detalles del producto (platillo) junto con sus ingredientes y estaciones
-                $producto = $productoM->getProducto($productoMenu->id_producto);
+                $producto = $productoM->getProducto($productoMenu->IdProducto);
 
                 // Agregar el producto con todos sus detalles al menú
                 $menu->Productos[] = $producto;
@@ -278,7 +278,7 @@ public function getMenuCompleto()
             // Recorrer los combos del menú
             foreach ($combosMenu as $comboMenu) {
                 // Obtener los detalles del combo (platillo) junto con sus productos
-                $combo = $comboM->getCombo($comboMenu->id_Combo);
+                $combo = $comboM->getCombo($comboMenu->IdCombo);
 
                 // Agregar el combo con todos sus detalles al menú
                 $menu->Combos[] = $combo;
