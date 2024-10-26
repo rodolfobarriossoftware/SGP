@@ -38,14 +38,14 @@ class IngredienteModel
         }
     }
 
-    public function getIngrediente($idPlatilloE)
+    public function getIngrediente($IdProducto)
     {
         try {
             //Consulta SQL
             $vSQL = "SELECT i.IdIngrediente, i.Nombre 
                      FROM producto_ingrediente pi, ingrediente i
-                     WHERE pi.id_ingrediente = i.IdIngrediente
-                     AND pi.id_producto = $idPlatilloE";
+                     WHERE pi.IdIngrediente = i.IdIngrediente
+                     AND pi.IdProducto = $IdProducto";
             
             //Ejecutar la consulta
             $vResultado = $this->enlace->executeSQL($vSQL);

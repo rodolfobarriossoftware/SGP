@@ -27,7 +27,7 @@ class EstacionModel
     {
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM Estacion WHERE Id = $id";
+			$vSql = "SELECT * FROM Estacion WHERE IdEstacion = $id";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL( $vSql);
@@ -43,13 +43,13 @@ class EstacionModel
         try {
             //Consulta SQL
             $vSQL ="SELECT 
-            e.Id AS IDEstacion, 
+            e.IdEstacion AS IDEstacion, 
             e.Nombre AS NombreEstacion, 
             pp.Orden AS Orden
             FROM proceso_preparacion pp
-            JOIN estacion e ON pp.id_estacion = e.Id
-            JOIN producto p ON pp.id_producto = p.IdPlatilloE
-            WHERE p.IdPlatilloE = $IdProducto
+            JOIN estacion e ON pp.IdEstacion = e.IdEstacion
+            JOIN producto p ON pp.IdProducto = p.IdProducto
+            WHERE p.IdProducto = $IdProducto
             ORDER BY pp.Orden DESC";
             
             //Ejecutar la consulta

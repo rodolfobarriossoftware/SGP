@@ -28,7 +28,7 @@ class MenuModel
     {
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM menu where IdComboE=$id";
+			$vSql = "SELECT * FROM menu where IdCombo=$id";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ( $vSql);
@@ -71,7 +71,7 @@ public function getMenuInactivo()
     try {
         // Consulta SQL para obtener los menús inactivos
         $vSql = "SELECT 
-                    m.codigo, 
+                    m.Codigo, 
                     mc.Nombre AS CategoriaMenu, 
                     m.FechaInicio, 
                     m.FechaFinal, 
@@ -80,7 +80,7 @@ public function getMenuInactivo()
                  FROM 
                     menu m
                  JOIN 
-                    menu_categoria mc ON m.Id_Categoria = mc.Id
+                    menuCategoria mc ON m.IdCategoria = mc.IdCategoria
                  WHERE 
                     CURDATE() NOT BETWEEN m.FechaInicio AND m.FechaFinal
                     OR (
@@ -92,7 +92,7 @@ public function getMenuInactivo()
                         )
                     )
                  ORDER BY 
-                    m.codigo DESC";
+                    m.Codigo DESC";
 
         // Ejecutar la consulta
         $vResultado = $this->enlace->ExecuteSQL($vSql);
@@ -121,7 +121,7 @@ public function getMenuProductos()
         // Consulta SQL para obtener los detalles del menú
         $vSQL = "SELECT m.Codigo, m.FechaInicio, m.FechaFinal, m.HoraInicio, m.HoraFinal, c.Nombre AS Categoria
                  FROM menu m
-                 JOIN menu_categoria c ON m.Id_Categoria = c.Id
+                 JOIN menu_categoria c ON m.IdCategoria = c.IdCategoria
                  WHERE m.Codigo = '$Codigo'"; // Usa comillas simples para el Código de tipo VARCHAR
         
         // Ejecutar la consulta
@@ -175,7 +175,7 @@ public function getMenuCombos()
         // Consulta SQL para obtener los detalles del menú
         $vSQL = "SELECT m.Codigo, m.FechaInicio, m.FechaFinal, m.HoraInicio, m.HoraFinal, c.Nombre AS Categoria
                  FROM menu m
-                 JOIN menu_categoria c ON m.Id_Categoria = c.Id
+                 JOIN menucategoria c ON m.IdCategoria = c.IdCategoria
                  WHERE m.Codigo = '$Codigo'"; // Usa comillas simples para el Código de tipo VARCHAR
         
         // Ejecutar la consulta

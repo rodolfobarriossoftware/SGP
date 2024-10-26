@@ -73,12 +73,12 @@ class combo
         }
     }
 */
-    public function getCombo($idComboE)
+    public function getCombo($IdCombo)
     {
         try {
             $response = new Response();
             $caja = new ComboModel();
-            $result = $caja->getCombo($idComboE);
+            $result = $caja->getCombo($IdCombo);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {
