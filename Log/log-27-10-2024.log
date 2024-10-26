@@ -1,0 +1,20 @@
+[27-10-2024 00:00:55] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.proceso_preparacion' doesn't exist
+ [27-10-2024 00:00:56] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.proceso_preparacion' doesn't exist
+ [27-10-2024 00:38:39] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:38:39] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:39:09] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:39:10] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:39:24] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:39:25] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:42:24] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'ObtenerProductosCombo' in 'where clause'
+ [27-10-2024 00:46:38] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:46:38] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:49:34] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:49:34] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:50:28] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:50:29] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:55:50] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:55:50] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:57:46] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-10-2024 00:57:47] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ 

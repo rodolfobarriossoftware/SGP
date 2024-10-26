@@ -1,0 +1,17 @@
+[26-10-2024 23:29:09] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:29:09] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:29:31] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:29:32] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:33:17] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [26-10-2024 23:33:17] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [26-10-2024 23:44:22] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:44:23] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:48:03] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:48:03] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:52:41] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:52:42] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:52:55] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:52:56] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [26-10-2024 23:56:17] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 261 - Message: Undefined property: stdClass::$id_producto
+ [26-10-2024 23:56:18] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 261 - Message: Undefined property: stdClass::$id_producto
+ 
