@@ -100,7 +100,7 @@ CREATE TABLE `combo` (
 
 LOCK TABLES `combo` WRITE;
 /*!40000 ALTER TABLE `combo` DISABLE KEYS */;
-INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,NULL,455.00),(2,'Ligero',6,2825.00,2500.00,NULL,325.00),(3,'Tradicional',1,3390.00,3000.00,NULL,390.00),(4,'Dulce Mañana',6,2825.00,2500.00,NULL,325.00),(5,'Almuerzo Completo',1,6780.00,6000.00,NULL,780.00),(6,'Tradición Costarricense',1,6215.00,5500.00,NULL,715.00),(7,'Liviano',1,3955.00,3500.00,NULL,455.00),(8,'Ejecutivo',1,5085.00,4500.00,NULL,585.00),(9,'Cena Ligera',1,2825.00,2500.00,NULL,325.00),(10,'Delicia Nocturna',2,6780.00,6000.00,NULL,780.00),(11,'Dulce Noche',6,2825.00,2500.00,NULL,325.00),(12,'Cena Tradicional',1,3955.00,3500.00,NULL,455.00);
+INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,'Desayuno Tico.png',455.00),(2,'Ligero',6,2825.00,2500.00,'Ligero.jpg',325.00),(3,'Tradicional',1,3390.00,3000.00,'Tradicional.jpg',390.00),(4,'Dulce Mañana',6,2825.00,2500.00,'Dulce Mañana.jpg',325.00),(5,'Almuerzo Completo',1,6780.00,6000.00,'Almuerzo Completo.jpg',780.00),(6,'Tradición Costarricense',1,6215.00,5500.00,'Tradición Costarricense.jpg',715.00),(7,'Liviano',1,3955.00,3500.00,'Liviano.jpg',455.00),(8,'Ejecutivo',1,5085.00,4500.00,'Ejecutivo.jpg',585.00),(9,'Cena Ligera',1,2825.00,2500.00,'Cena Ligera.jpg',325.00),(10,'Delicia Nocturna',2,6780.00,6000.00,'Delicia Nocturna.jpg',780.00),(11,'Dulce Noche',6,2825.00,2500.00,'Dulce Noche.jpg',325.00),(12,'Cena Tradicional',1,3955.00,3500.00,'Cena Tradicional.jpg',455.00);
 /*!40000 ALTER TABLE `combo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -196,7 +196,6 @@ CREATE TABLE `facturaencabezado` (
   `IdUsuario` int(11) DEFAULT NULL,
   `IdCategoriaEntrega` int(11) DEFAULT NULL,
   `IdMetodoPago` int(11) DEFAULT NULL,
-  `IdNegocio` varchar(20) DEFAULT NULL,
   `Total` decimal(10,2) DEFAULT NULL,
   `IdEstado` int(11) DEFAULT NULL,
   `TotalIVA` decimal(10,2) DEFAULT NULL,
@@ -204,12 +203,10 @@ CREATE TABLE `facturaencabezado` (
   KEY `IdUsuario` (`IdUsuario`),
   KEY `IdCategoriaEntrega` (`IdCategoriaEntrega`),
   KEY `FK_IdMetodoPago` (`IdMetodoPago`),
-  KEY `FK_IdNegocio` (`IdNegocio`),
   KEY `FK_Estado` (`IdEstado`),
   CONSTRAINT `FK_Estado` FOREIGN KEY (`IdEstado`) REFERENCES `estadofactura` (`IdEstadoFactura`),
-  CONSTRAINT `FK_IdMetodoPago` FOREIGN KEY (`IdMetodoPago`) REFERENCES `metodopago` (`IdMetodoPago`),
-  CONSTRAINT `FK_IdNegocio` FOREIGN KEY (`IdNegocio`) REFERENCES `negocio` (`CedulaJuridica`),
-  CONSTRAINT `facturaencabezado_ibfk_1` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`),
+  CONSTRAINT `FkMetodoPago` FOREIGN KEY (`IdMetodoPago`) REFERENCES `metodopago` (`IdMetodo`),
+  CONSTRAINT `FkUsuario` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`),
   CONSTRAINT `facturaencabezado_ibfk_2` FOREIGN KEY (`IdCategoriaEntrega`) REFERENCES `metodoentrega` (`IdCategoriaEntrega`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -403,6 +400,30 @@ LOCK TABLES `metodoentrega` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `metodopago`
+--
+
+DROP TABLE IF EXISTS `metodopago`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `metodopago` (
+  `IdMetodo` int(11) NOT NULL AUTO_INCREMENT,
+  `Descripcion` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`IdMetodo`),
+  UNIQUE KEY `Descripcion` (`Descripcion`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `metodopago`
+--
+
+LOCK TABLES `metodopago` WRITE;
+/*!40000 ALTER TABLE `metodopago` DISABLE KEYS */;
+/*!40000 ALTER TABLE `metodopago` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `proceso_preparacion`
 --
 
@@ -518,6 +539,117 @@ INSERT INTO `producto_ingrediente` VALUES (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1
 UNLOCK TABLES;
 
 --
+-- Table structure for table `rol`
+--
+
+DROP TABLE IF EXISTS `rol`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `rol` (
+  `IdRol` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`IdRol`),
+  UNIQUE KEY `nombre` (`nombre`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `rol`
+--
+
+LOCK TABLES `rol` WRITE;
+/*!40000 ALTER TABLE `rol` DISABLE KEYS */;
+/*!40000 ALTER TABLE `rol` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tarjetas`
+--
+
+DROP TABLE IF EXISTS `tarjetas`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `tarjetas` (
+  `IdTarjeta` int(11) NOT NULL AUTO_INCREMENT,
+  `IdUsuario` int(11) DEFAULT NULL,
+  `NumeroTarjeta` varchar(16) NOT NULL,
+  `NombreTarjeta` varchar(100) DEFAULT NULL,
+  `FechaVencimiento` date DEFAULT NULL,
+  PRIMARY KEY (`IdTarjeta`),
+  KEY `IdUsuario` (`IdUsuario`),
+  CONSTRAINT `tarjetas_ibfk_1` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tarjetas`
+--
+
+LOCK TABLES `tarjetas` WRITE;
+/*!40000 ALTER TABLE `tarjetas` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tarjetas` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `telefono`
+--
+
+DROP TABLE IF EXISTS `telefono`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `telefono` (
+  `IdTelefono` int(11) NOT NULL AUTO_INCREMENT,
+  `IdUsuario` int(11) DEFAULT NULL,
+  `NumeroTelefono` int(8) DEFAULT NULL,
+  `TipoTelefono` varchar(10) DEFAULT NULL,
+  PRIMARY KEY (`IdTelefono`),
+  KEY `IdUsuario` (`IdUsuario`),
+  CONSTRAINT `telefono_ibfk_1` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `telefono`
+--
+
+LOCK TABLES `telefono` WRITE;
+/*!40000 ALTER TABLE `telefono` DISABLE KEYS */;
+/*!40000 ALTER TABLE `telefono` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `usuario`
+--
+
+DROP TABLE IF EXISTS `usuario`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `usuario` (
+  `IdUsuario` int(11) NOT NULL,
+  `IdRol` int(11) DEFAULT NULL,
+  `Correo` varchar(100) DEFAULT NULL,
+  `contasenia` varchar(16) DEFAULT NULL,
+  `Nombre` varchar(15) DEFAULT NULL,
+  `PrimerApellido` varchar(15) DEFAULT NULL,
+  `SegundoApellido` varchar(15) DEFAULT NULL,
+  `DirreccionDomicilio` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`IdUsuario`),
+  UNIQUE KEY `Correo` (`Correo`),
+  KEY `IdRol` (`IdRol`),
+  CONSTRAINT `usuario_ibfk_1` FOREIGN KEY (`IdRol`) REFERENCES `rol` (`IdRol`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `usuario`
+--
+
+LOCK TABLES `usuario` WRITE;
+/*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
+/*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Dumping events for database 'db_sgp'
 --
 
@@ -534,4 +666,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-26 16:31:00
+-- Dump completed on 2024-10-28 17:51:42
