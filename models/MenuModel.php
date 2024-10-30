@@ -73,8 +73,8 @@ public function getMenuInactivo()
         $vSql = "SELECT 
                     m.Codigo, 
                     mc.Nombre AS CategoriaMenu, 
-                    m.FechaInicio, 
-                    m.FechaFinal, 
+                    DATE_FORMAT(m.FechaInicio, '%d/%m/%Y') AS FechaInicio,
+                    DATE_FORMAT(m.FechaFinal, '%d/%m/%Y') AS FechaFinal,
                     m.HoraInicio, 
                     m.HoraFinal
                  FROM 
@@ -172,13 +172,11 @@ public function getMenuCombos()
         // Obtener el Código del menú actual
         $Codigo = $this->getMenu();
 
-        // Consulta SQL para obtener los detalles del menú
         $vSQL = "SELECT m.Codigo, m.FechaInicio, m.FechaFinal, m.HoraInicio, m.HoraFinal, c.Nombre AS Categoria
                  FROM menu m
                  JOIN menucategoria c ON m.IdCategoria = c.IdCategoria
                  WHERE m.Codigo = '$Codigo'"; // Usa comillas simples para el Código de tipo VARCHAR
         
-        // Ejecutar la consulta
         $menu = $this->enlace->executeSQL($vSQL);
         
         // Verificar que el resultado sea un array o iterable
@@ -222,17 +220,20 @@ public function getMenuCombos()
 
 public function getMenuCompleto()
 {
+    
     try {
         // Obtener el Código del menú actual
         $Codigo = $this->getMenu();
 
-        // Consulta SQL para obtener los detalles del menú
-        $vSQL = "SELECT m.Codigo, m.FechaInicio, m.FechaFinal, m.HoraInicio, m.HoraFinal, c.Nombre AS Categoria
-                 FROM menu m
-                 JOIN menucategoria c ON m.IdCategoria = c.IdCategoria
-                 WHERE m.Codigo = '$Codigo'"; // Usa comillas simples para el Código de tipo VARCHAR
+        $vSQL = "SELECT m.Codigo,
+                 DATE_FORMAT(m.FechaInicio, '%d/%m/%Y') AS FechaInicio,
+                 DATE_FORMAT(m.FechaFinal, '%d/%m/%Y') AS FechaFin,
+                 m.IdCategoria,
+                 c.Nombre AS CategoriaMenu
+                FROM menu m
+                JOIN menucategoria c ON m.IdCategoria = c.IdCategoria
+                WHERE m.Codigo = '$Codigo';";
         
-        // Ejecutar la consulta
         $menu = $this->enlace->executeSQL($vSQL);
         
         // Verificar que el resultado sea un array o iterable
@@ -242,46 +243,58 @@ public function getMenuCompleto()
 
         // Inicializar el arreglo de productos y combos
         $menu = $menu[0]; // Obtener el primer registro
-        $menu->Productos = [];
-        $menu->Combos = [];
+        $menu->Categoria = [];
 
         // Obtener los productos asociados al menú
         $productoM = new ProductoModel();
-        $vSQLProductos = "SELECT * 
-                          FROM menu_producto 
-                          WHERE Codigo = '$Codigo'"; // Comillas simples para el Código
+        $vSQLProductos = "SELECT p.*, c.Nombre AS Categoria
+                            FROM menu_producto mp
+                            JOIN producto p ON mp.IdProducto = p.IdProducto
+                            JOIN categoriaproducto c ON p.IdCategoriaProducto = c.IdCategoriaProducto
+                          WHERE mp.Codigo = '$Codigo'";
         
         $productosMenu = $this->enlace->executeSQL($vSQLProductos);
 
         // Verificar que productosMenu sea iterable
         if (is_array($productosMenu) && !empty($productosMenu)) {
-            // Recorrer los productos del menú
-            foreach ($productosMenu as $productoMenu) {
-                // Obtener los detalles del producto (platillo) junto con sus ingredientes y estaciones
-                $producto = $productoM->getProducto($productoMenu->IdProducto);
+            foreach ($productosMenu as $producto) {
+                $categoria = $producto->Categoria;
 
-                // Agregar el producto con todos sus detalles al menú
-                $menu->Productos[] = $producto;
+                // Si la categoria aún no existe en el arreglo, inicializarla
+                if(!isset($munu->Categoria[$categoria])){
+                    $menu->Categoria[$categoria] = [
+                        'Productos' => [],
+                        'Combos' =>[]
+                    ];
+                }
+                // Agregar el producto a su categoría correspondiente
+                $menu->Categoria[$categoria]['Productos'][] = $producto;
             }
         }
 
         // Obtener los combos asociados al menú
         $comboM = new ComboModel();
-        $vSQLcombo = "SELECT * 
-                      FROM menu_combo 
-                      WHERE Codigo = '$Codigo'"; // Comillas simples para el Código
+        $vSQLcombo ="SELECT c.*, cat.Nombre AS Categoria
+                     FROM menu_combo mc
+                     JOIN combo c ON mc.IdCombo = c.IdCombo
+                     JOIN categoriaproducto cat ON c.IdCategoriaProducto = cat.IdCategoriaProducto
+                     WHERE mc.Codigo = '$Codigo'"; // Comillas simples para el Código
         
         $combosMenu = $this->enlace->executeSQL($vSQLcombo);
 
-        // Verificar que combosMenu sea iterable
+        // Verificar que combosMenu sea iterable y agrupar por categoria
         if (is_array($combosMenu) && !empty($combosMenu)) {
-            // Recorrer los combos del menú
-            foreach ($combosMenu as $comboMenu) {
-                // Obtener los detalles del combo (platillo) junto con sus productos
-                $combo = $comboM->getCombo($comboMenu->IdCombo);
+            foreach ($combosMenu as $combo) {
+                $categoria = $combo->Categoria;
 
-                // Agregar el combo con todos sus detalles al menú
-                $menu->Combos[] = $combo;
+                if (!isset($menu->Categoria[$categoria])) {
+                    $menu->Categorias[$categoria] = [
+                        'Productos' => [],
+                        'Combos' =>[]
+                    ];
+                }
+                // Agregar el combo a su categoria correspondiente
+                $menu->Categoria[$categoria]['Combos'][] = $combo; 
             }
         }
 
@@ -291,7 +304,5 @@ public function getMenuCompleto()
     } catch (Exception $e) {
         handleException($e);
     }
-}
-
-   
+}  
 }
