@@ -1,0 +1,3 @@
+[30-10-2024 03:07:15] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'm.FechaFin' in 'field list'
+ [30-10-2024 03:07:16] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'm.FechaFin' in 'field list'
+ 
