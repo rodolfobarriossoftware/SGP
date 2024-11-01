@@ -39,5 +39,33 @@ class estacion
             handleException($e);
         }
     }
+
+    public function listarProcesosPreparacion()
+    {
+        try {
+            $response = new Response();
+            $caja = new EstacionModel();
+            $result = $caja->listarProcesosPreparacion();
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+    public function obtenerDetalleProceso($param)
+    {
+        try {
+            $response = new Response();
+            $caja = new EstacionModel();
+            $result = $caja->obtenerDetalleProceso($param);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+
    
 }
