@@ -1,0 +1,3 @@
+[01-11-2024 03:26:16] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\EstacionModel.php - line: 106 - Message: Undefined variable $resultadoEstaciones
+ [01-11-2024 03:43:55] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\EstacionModel.php - line: 108 - Message: Undefined variable $resultadoEstaciones
+ 
