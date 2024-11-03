@@ -1,0 +1,4 @@
+[03-11-2024 21:08:26] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM iva i
+                    WHERE combo.Id = 14
+                      AN...' at line 8
+ 

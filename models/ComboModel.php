@@ -66,7 +66,66 @@ class ComboModel
           handleException($e);
       }
     }
+
+    // Mantenimientos
+
+    // Insert
+    public function Guardar($objeto)
+    {
+        try {
+            //Consulta sql
+            $sql = "INSERT INTO combo(Nombre, IdCategoriaProducto, Imagen, Precio, PrecioVenta, TotalIVA)
+                    SELECT '$objeto->Nombre', $objeto->IdCategoriaProducto,'$objeto->Imagen', $objeto->Precio AS Precio, $objeto->Precio + ($objeto->Precio * i.Porcentaje) AS PrecioVenta, $objeto->Precio * i.Porcentaje AS TotalIVA
+                    FROM iva i
+                    WHERE i.Id = 1;";
+
+            //Obtener ultimo insert
+            $IdCombo=$this->enlace->executeSQL_DML_last($sql);
+             //--- Productos ---
+            //Enlace de productos
+            foreach ($objeto->Productos as $item) {
+                $sql="INSERT INTO producto_combo (IdProducto, IdCombo)
+                      VALUES ($item->IdProducto,$IdCombo);";
+                $vResultadoA=$this->enlace->executeSQL_DML($sql);
+            }
+            //Retornar Combo
+            return $this->get($IdCombo);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+    public function Actualizar($objeto)
+    {
+        try {
+            // Consulta SQL
+            $sql = "UPDATE combo, (SELECT Porcentaje FROM iva WHERE Id = 1) AS i
+                    SET combo.Nombre = '$objeto->Nombre',
+                        combo.IdCategoriaProducto = $objeto->IdCategoriaProducto,
+                        combo.Imagen = '$objeto->Imagen',
+                        combo.Precio = $objeto->Precio,
+                        combo.PrecioVenta = $objeto->Precio + ($objeto->Precio * i.Porcentaje),
+                        combo.TotalIVA = $objeto->Precio * i.Porcentaje
+                    WHERE combo.IdCombo = $objeto->IdCombo;";
+            // Ejecutar la consulta de actualización
+            $cResults = $this->enlace->executeSQL_DML($sql);
+            // --- Productos ---
+            // Eliminar productos asociados al combo
+            $sql = "DELETE FROM producto_combo WHERE IdCombo = $objeto->IdCombo";
+            $vResultadoD = $this->enlace->executeSQL_DML($sql);
     
-
-
+            // Insertar productos nuevos asociados al combo
+            foreach ($objeto->Productos as $item) {
+                $sql = "INSERT INTO producto_combo (IdProducto, IdCombo)
+                        VALUES ($item->IdProducto, $objeto->IdCombo)";
+                $vResultadoG = $this->enlace->executeSQL_DML($sql);
+            }
+    
+            // Retornar combo actualizado
+            return $this->get($objeto->IdCombo);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+    
 }

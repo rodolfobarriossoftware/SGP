@@ -1,5 +1,4 @@
 <?php
-
 class combo
 {
     //GET listar
@@ -17,6 +16,7 @@ class combo
             handleException("No se encontro el archivo \n"+$e);
         }
     }
+
     //GET Obtener 
     public function get($param)
     {
@@ -33,46 +33,6 @@ class combo
         }
     }
     
-    //POST Crear
-    /*
-    public function create()
-    {
-        try {
-            $request = new Request();
-            $response = new Response();
-            //Obtener json enviado
-            $inputJSON = $request->getJSON();
-            //Instancia del modelo
-            $caja = new ComboModel();
-            //Acción del modelo a ejecutar
-            $result = $caja->create($inputJSON);
-            //Dar respuesta
-            $response->toJSON($result);
-        } catch (Exception $e) {
-            handleException($e);
-        }
-    }
-    */
-    //PUT actualizar
-    /*
-    public function update()
-    {
-        try {
-            $request = new Request();
-            $response = new Response();
-            //Obtener json enviado
-            $inputJSON = $request->getJSON();
-            //Instancia del modelo
-            $caja = new ComboModel();
-            //Acción del modelo a ejecutar
-            $result = $caja->update($inputJSON);
-            //Dar respuesta
-            $response->toJSON($result);
-        } catch (Exception $e) {
-            handleException($e);
-        }
-    }
-*/
     public function getCombo($IdCombo)
     {
         try {
@@ -85,7 +45,50 @@ class combo
             handleException($e);
         }
     }
-   
+
+    //Mantenimientos
+
+    public function GuardarCombo()
+    {
+        try {
+            $request = new Request();
+            $response = new Response();
+            //Obtener json enviado
+            $inputJSON = $request->getJSON();
+            //Instancia del modelo
+            $combo = new ComboModel();
+            //Acción del modelo a ejecutar
+            $result = $combo->Guardar($inputJSON);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+    // ComboController.php
+
+    public function ActualizarCombo()
+    {
+    try {
+        $request = new Request();
+        $response = new Response();
+        // Obtener el JSON enviado en la solicitud
+        $inputJSON = $request->getJSON();
+        // Crear una instancia del modelo Combo
+        $comboModel = new ComboModel();
+        // Llamar al método de actualización en el modelo y pasar el objeto JSON
+        $result = $comboModel->Actualizar($inputJSON);
+
+        // Devolver la respuesta en formato JSON
+        return $response->toJSON($result);
+
+    } catch (Exception $e) {
+        handleException($e);
+    }
+    }
+
+
 
 }
 
