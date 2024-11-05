@@ -1,0 +1,12 @@
+[05-11-2024 18:20:17] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 119 - Message: Attempt to read property "Nombre" on null
+ [05-11-2024 18:55:25] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 111 - Message: Undefined property: stdClass::$IdProducto
+ [05-11-2024 19:49:34] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 136 - Message: Undefined variable $vSQL
+ [05-11-2024 19:49:42] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 136 - Message: Undefined variable $vSQL
+ [05-11-2024 19:51:14] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 136 - Message: Undefined variable $vSQL
+ [05-11-2024 19:54:35] [ecka2] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [05-11-2024 20:00:26] [ecka2] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [05-11-2024 21:08:14] [ecka2] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 29 - Message: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión
+ [05-11-2024 21:10:55] [ecka2] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [05-11-2024 21:14:17] [ecka2] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [05-11-2024 21:14:45] [ecka2] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ 

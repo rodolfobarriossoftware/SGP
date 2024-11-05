@@ -40,17 +40,55 @@ class producto
         }
     }
 
-    public function getProcesoProducto($IdProducto)
+
+    public function GuardarProducto()
     {
         try {
+            $request = new Request();
             $response = new Response();
-            $caja = new PreparacionModel();
-            $result = $caja->ObtenerProcesoProducto($IdProducto);
+            //Obtener json enviado
+            $inputJSON = $request->getJSON();
+            //Instancia del modelo
+            $producto = new ProductoModel();
+            //Acción del modelo a ejecutar
+            $result = $producto->Guardar($inputJSON);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);
         }
     }
+
+    public function ActualizarProducto()
+    {
+        try {
+            $request = new Request();
+        $response = new Response();
+        // Obtener el JSON enviado en la solicitud
+        $inputJSON = $request->getJSON();
+        // Crear una instancia del modelo Combo
+        $productoModel = new ProductoModel();
+        // Llamar al método de actualización en el modelo y pasar el objeto JSON
+        $result = $productoModel->Actualizar($inputJSON);
+
+        // Devolver la respuesta en formato JSON
+        return $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+    //public function getProcesoProducto($IdProducto)
+    //{
+    //    try {
+    //        $response = new Response();
+    //        $caja = new ProductoModel();
+    //        $result = $caja->ObtenerProcesoProducto($IdProducto);
+    //        //Dar respuesta
+    //        $response->toJSON($result);
+    //    } catch (Exception $e) {
+    //        handleException($e);
+    //    }
+    //}
    
 }
