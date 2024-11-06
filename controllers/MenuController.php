@@ -60,45 +60,6 @@ class menu
         }
     }
     
-
-    //POST Crear
-      /*
-    public function create()
-    {
-        try {
-            $request = new Request();
-            $response = new Response();
-            //Obtener json enviado
-            $inputJSON = $request->getJSON();
-            //Instancia del modelo
-            $caja = new MenuModel();
-            //Acción del modelo a ejecutar
-            $result = $caja->create($inputJSON);
-            //Dar respuesta
-            $response->toJSON($result);
-        } catch (Exception $e) {
-            handleException($e);
-        }
-    }
-    //PUT actualizar
-    public function update()
-    {
-        try {
-            $request = new Request();
-            $response = new Response();
-            //Obtener json enviado
-            $inputJSON = $request->getJSON();
-            //Instancia del modelo
-            $caja = new MenuModel();
-            //Acción del modelo a ejecutar
-            $result = $caja->update($inputJSON);
-            //Dar respuesta
-            $response->toJSON($result);
-        } catch (Exception $e) {
-            handleException($e);
-        }
-    }
-    */
     public function getMenuCompleto(){
         try {
             $response = new Response();
@@ -134,6 +95,46 @@ class menu
         } catch (Exception $e) {
             handleException($e);
         }
+    }
+
+    //Mantenimiento Menu
+
+    public function GuardarMenu()
+    {
+        try {
+            $request = new Request();
+            $response = new Response();
+            //Obtener json enviado
+            $inputJSON = $request->getJSON();
+            //Instancia del modelo
+            $menu = new MenuModel();
+            //Acción del modelo a ejecutar
+            $result = $menu->Guardar($inputJSON);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+    public function ActualizarMenu()
+    {
+    try {
+        $request = new Request();
+        $response = new Response();
+        // Obtener el JSON enviado en la solicitud
+        $inputJSON = $request->getJSON();
+        // Crear una instancia del modelo Combo
+        $menu = new MenuModel();
+        // Llamar al método de actualización en el modelo y pasar el objeto JSON
+        $result = $menu->Actualizar($inputJSON);
+
+        // Devolver la respuesta en formato JSON
+        return $response->toJSON($result);
+
+    } catch (Exception $e) {
+        handleException($e);
+    }
     }
     
    

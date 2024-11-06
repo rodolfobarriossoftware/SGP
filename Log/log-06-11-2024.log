@@ -1,4 +1,18 @@
 [06-11-2024 00:32:56] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\ProcesoPreparacionModel.php - line: 17 - Message: Undefined property: stdClass::$Estaciones
  [06-11-2024 00:33:46] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\ProcesoPreparacionModel.php - line: 17 - Message: Undefined property: stdClass::$Estaciones
  [06-11-2024 00:46:31] [ecka2] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [06-11-2024 06:54:35] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: Duplicate entry 'MNU001' for key 'PRIMARY'
+ [06-11-2024 06:58:22] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: Cannot add or update a child row: a foreign key constraint fails (`db_sgp`.`menu_producto`, CONSTRAINT `menu_producto_ibfk_1` FOREIGN KEY (`Codigo`) REFERENCES `menu` (`Codigo`))
+ [06-11-2024 06:59:26] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 59 - Message: No se encontró ningún menú para la hora actual.
+ [06-11-2024 07:32:51] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [06-11-2024 07:32:51] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [06-11-2024 07:33:05] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [06-11-2024 07:33:06] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [06-11-2024 07:48:01] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [06-11-2024 07:48:12] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.menu_categoria' doesn't exist
+ [06-11-2024 08:48:30] [hila0] error: File: D:\xampp\htdocs\apipanchita\index.php - line: 38 - Message: require_once(D:\xampp\htdocs\apipanchita\controllers): Failed to open stream: Permission denied
+ [06-11-2024 08:48:47] [hila0] error: File: D:\xampp\htdocs\apipanchita\index.php - line: 38 - Message: require_once(D:\xampp\htdocs\apipanchita\controllers): Failed to open stream: Permission denied
+ [06-11-2024 10:07:30] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 323 - Message: Attempt to read property "Codigo" on null
+ [06-11-2024 10:15:47] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 323 - Message: Attempt to read property "Codigo" on null
+ [06-11-2024 10:35:13] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 323 - Message: Attempt to read property "Codigo" on null
  

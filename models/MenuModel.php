@@ -10,7 +10,14 @@ class MenuModel
     public function all(){
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM menu";
+			$vSql = "SELECT m.Codigo, 
+                    DATE_FORMAT(m.FechaInicio, '%d/%m/%Y') AS FechaInicio, 
+                    DATE_FORMAT(m.FechaFinal, '%d/%m/%Y') AS FechaFinal, 
+                     m.HoraInicio, 
+                     m.HoraFinal, 
+                    mc.Nombre AS CategoriaNombre
+                    FROM menu m
+                    JOIN menucategoria mc ON m.IdCategoria = mc.IdCategoria";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ($vSql);
@@ -305,4 +312,86 @@ public function getMenuCompleto()
         handleException($e);
     }
 }  
+
+
+    //Mantenimiento Menu
+    public function Guardar($objeto)
+{
+    try {
+        // Insertar en la tabla `menu`
+        $sql = "INSERT INTO menu (Codigo, FechaInicio, FechaFinal, HoraInicio, HoraFinal, IdCategoria)
+                VALUES ('$objeto->Codigo', '$objeto->FechaInicio', '$objeto->FechaFinal', 
+                        '$objeto->HoraInicio', '$objeto->HoraFinal', $objeto->IdCategoria)";
+        
+        $this->enlace->executeSQL_DML($sql);
+
+        // Insertar en la tabla `menu_producto`
+        foreach ($objeto->Productos as $producto) {
+            $sql = "INSERT INTO menu_producto (Codigo, IdProducto)
+                    VALUES ('$objeto->Codigo', $producto->IdProducto)";
+            $this->enlace->executeSQL_DML($sql);
+        }
+
+        // Insertar en la tabla `menu_combo`
+        foreach ($objeto->Combos as $combo) {
+            $sql = "INSERT INTO menu_combo (Codigo, IdCombo)
+                    VALUES ('$objeto->Codigo', $combo->IdCombo)";
+            $this->enlace->executeSQL_DML($sql);
+        }
+
+        // Retornar el código del menú para confirmar
+        return $objeto->Codigo;
+    } catch (Exception $e) {
+        handleException($e);
+    }
+}
+
+    
+    public function Actualizar($objeto)
+    {
+        try {
+            // Actualizar el menú en la tabla `menu`
+            $sql = "UPDATE menu 
+                    SET FechaInicio = '$objeto->FechaInicio',
+                        FechaFinal = '$objeto->FechaFinal',
+                        HoraInicio = '$objeto->HoraInicio',
+                        HoraFinal = '$objeto->HoraFinal',
+                        IdCategoria = $objeto->IdCategoria
+                    WHERE Codigo = '$objeto->Codigo'";
+            
+            // Ejecutar la consulta de actualización
+            $this->enlace->executeSQL_DML($sql);
+    
+            // --- Productos ---
+            // Eliminar los productos asociados al menú
+            $sql = "DELETE FROM menu_producto WHERE Codigo = '$objeto->Codigo'";
+            $this->enlace->executeSQL_DML($sql);
+    
+            // Insertar los nuevos productos
+            foreach ($objeto->Productos as $producto) {
+                $sql = "INSERT INTO menu_producto (Codigo, IdProducto)
+                        VALUES ('$objeto->Codigo', $producto->IdProducto)";
+                $this->enlace->executeSQL_DML($sql);
+            }
+    
+            //Combos
+            // Eliminar los combos asociados al menú
+            $sql = "DELETE FROM menu_combo WHERE Codigo = '$objeto->Codigo'";
+            $this->enlace->executeSQL_DML($sql);
+    
+            // Insertar los nuevos combos
+            foreach ($objeto->Combos as $combo) {
+                $sql = "INSERT INTO menu_combo (Codigo, IdCombo)
+                        VALUES ('$objeto->Codigo', $combo->IdCombo)";
+                $this->enlace->executeSQL_DML($sql);
+            }
+    
+            // Retornar el menú actualizado con todos sus detalles
+            return $this->getMenuCompleto($objeto->Codigo);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+    
+
 }

@@ -11,7 +11,7 @@ class CategoriaModel
     {
         try {
             //Consulta sql
-            $vSql = "SELECT * FROM categoriaProducto;";
+            $vSql = "SELECT * FROM categoriaProducto";
 
             //Ejecutar la consulta
             $vResultado = $this->enlace->ExecuteSQL($vSql);

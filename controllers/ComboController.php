@@ -66,8 +66,6 @@ class combo
         }
     }
 
-    // ComboController.php
-
     public function ActualizarCombo()
     {
     try {
