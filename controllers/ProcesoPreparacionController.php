@@ -13,7 +13,7 @@ class procesoPreparacion
             //Instancia del modelo
             $pp = new ProcesoPreparacionModel();
             //Acción del modelo a ejecutar
-            $result = $pp->Guardar($inputJSON);
+            $result = $pp->GuardarEnlace($inputJSON);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {
@@ -21,8 +21,7 @@ class procesoPreparacion
         }
     }
 
-    // ComboController.php
-
+    
     public function ActualizarProceso()
     {
     try {
@@ -33,7 +32,7 @@ class procesoPreparacion
         // Crear una instancia del modelo Combo
         $pp = new ProcesoPreparacionModel();
         // Llamar al método de actualización en el modelo y pasar el objeto JSON
-        $result = $pp->Actualizar($inputJSON);
+        $result = $pp->ActualizarEnlace($inputJSON);
 
         // Devolver la respuesta en formato JSON
         return $response->toJSON($result);
@@ -42,8 +41,5 @@ class procesoPreparacion
         handleException($e);
     }
     }
-
-
-
 }
 

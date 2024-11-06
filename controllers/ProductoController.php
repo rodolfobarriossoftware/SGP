@@ -63,16 +63,16 @@ class producto
     {
         try {
             $request = new Request();
-        $response = new Response();
-        // Obtener el JSON enviado en la solicitud
-        $inputJSON = $request->getJSON();
-        // Crear una instancia del modelo Combo
-        $productoModel = new ProductoModel();
-        // Llamar al método de actualización en el modelo y pasar el objeto JSON
-        $result = $productoModel->Actualizar($inputJSON);
+            $response = new Response();
+            // Obtener el JSON enviado en la solicitud
+            $inputJSON = $request->getJSON();
+            // Crear una instancia del modelo Combo
+            $productoModel = new ProductoModel();
+            // Llamar al método de actualización en el modelo y pasar el objeto JSON
+            $result = $productoModel->Actualizar($inputJSON);
 
-        // Devolver la respuesta en formato JSON
-        return $response->toJSON($result);
+            // Devolver la respuesta en formato JSON
+            return $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);
         }

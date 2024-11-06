@@ -96,7 +96,8 @@ public function obtenerDetalleProceso($IdProducto)
             JOIN estacion e ON pp.IdEstacion = e.IdEstacion
             JOIN producto p ON pp.IdProducto = p.IdProducto
             WHERE p.IdProducto = $IdProducto
-            ORDER BY pp.Orden DESC";
+            GROUP BY pp.Orden, e.IdEstacion
+			ORDER BY pp.Orden DESC;";
         
         // Ejecutar la consulta
         $vResultado = $this->enlace->executeSQL($vSQL);

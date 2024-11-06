@@ -10,51 +10,48 @@ class ProcesoPreparacionModel
     // Mantenimientos
 
     // Insert
-    public function Guardar($objeto)
+    public function GuardarEnlace($objeto)
     {
         try {
-            //Consulta sql
-            $sql = "INSERT INTO proceso_preparacion(IdProducto,IdEstacion, Orden)
-                    SELECT '$objeto->IdProducto','$objeto->IdEstacion', '$objeto->Orden'";
+            foreach ($objeto->Estaciones as $item) {
+   
+                $sql = "INSERT INTO proceso_preparacion (IdProducto, IdEstacion, Orden)
+                        VALUES ($objeto->IdProducto, $item->IdEstacion, $item->Orden);";
+                $vResultadoA = $this->enlace->executeSQL_DML($sql);
+            }
+    
+            $var = new EstacionModel();
 
-            //Obtener ultimo insert
-            $IdProceso=$this->enlace->executeSQL_DML_last($sql);
-           
-            //Retornar Combo
-            return $this->get($IdCombo);
+            return $var->obtenerDetalleProceso($objeto->IdProducto);
+    
         } catch (Exception $e) {
             handleException($e);
         }
     }
 
-    public function Actualizar($objeto)
+
+    public function ActualizarEnlace($objeto)
     {
         try {
-            // Consulta SQL
-            $sql = "UPDATE proceso_preparacion pp,
-                    SET pp.IdProducto = '$objeto->IdProducto',
-                        pp.IdEstacion = $objeto->IdEstacion,
-                        pp.Orden = '$objeto->Orden',
-                    WHERE pp.IdProceso = $objeto->IdProceso;";
-            // Ejecutar la consulta de actualización
-            $cResults = $this->enlace->executeSQL_DML($sql);
-            // --- Productos ---
-            // Eliminar productos asociados al Proceso de Preparacion
-            //$sql = "DELETE FROM proceso_preparacion WHERE IdProceso = $objeto->IdProceso";
-            //$vResultadoD = $this->enlace->executeSQL_DML($sql);
+            // Eliminar los registros de estaciones actuales asociados al producto
+            $sqlDelete = "DELETE FROM proceso_preparacion WHERE IdProducto = $objeto->IdProducto";
+            $this->enlace->executeSQL_DML($sqlDelete);
     
-            // Insertar productos nuevos asociados al combo
-            //foreach ($objeto->Productos as $item) {
-            //    $sql = "INSERT INTO proceso_preparacion (IdProducto, IdCombo)
-            //            VALUES ($item->IdProducto, $objeto->IdCombo)";
-            //    $vResultadoG = $this->enlace->executeSQL_DML($sql);
-            //}
+            // Insertar las nuevas estaciones en el proceso de preparación
+            foreach ($objeto->Estaciones as $item) {
+                $sqlInsert = "INSERT INTO proceso_preparacion (IdProducto, IdEstacion, Orden)
+                              VALUES ($objeto->IdProducto, $item->IdEstacion, $item->Orden)";
+                $this->enlace->executeSQL_DML($sqlInsert);
+            }
     
-            // Retornar Proceso actualizado
-            return $this->get($objeto->IdProducto);
+            // Crear una instancia del modelo EstacionModel para obtener detalles del proceso actualizado
+            $var = new EstacionModel();
+            
+            // Retornar el detalle actualizado del proceso de preparación
+            return $var->obtenerDetalleProceso($objeto->IdProducto);
+    
         } catch (Exception $e) {
             handleException($e);
         }
     }
-    
 }

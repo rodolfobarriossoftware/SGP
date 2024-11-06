@@ -133,7 +133,7 @@ class ProductoModel
              WHERE producto.IdProducto = $objeto->IdProducto;";
             
             //Ejecutar la consulta
-            $vResultado = $this->enlace->executeSQL($sql);
+            $cResults = $this->enlace->executeSQL_DML($sql);
             // --- Ingredientes ---
             // Eliminar ingredientes asociados al producto
              $sql = "DELETE FROM producto_ingrediente WHERE IdProducto = $objeto->IdProducto";
