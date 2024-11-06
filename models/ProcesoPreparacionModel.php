@@ -7,6 +7,71 @@ class ProcesoPreparacionModel
         $this->enlace = new MySqlConnect();
     }
 
+/*Listar */
+public function all(){
+    try {
+        //Consulta sql
+        $vSql ="SELECT * FROM proceso_preparacion;";
+        
+        //Ejecutar la consulta
+        $vResultado = $this->enlace->ExecuteSQL ($vSql);
+            
+        // Retornar el objeto
+        return $vResultado;
+    } catch (Exception $e) {
+        handleException($e);
+    }
+}
+
+
+/*Obtener */
+public function get($id)
+{
+    try {
+        //Consulta sql
+        $vSql = "SELECT * FROM proceso_preparacion where IdProceso=$id";
+        
+        //Ejecutar la consulta
+        $vResultado = $this->enlace->ExecuteSQL ( $vSql);
+        // Retornar el objeto
+        return $vResultado[0];
+    } catch (Exception $e) {
+        handleException($e);
+    }
+}
+
+/*Obtiene toda la informacion del Proceso*/
+public function getProceso($Id)
+{
+   try {
+       //Consulta SQL
+       $estacionM = new EstacionModel();
+       $categoriaM = new CategoriaModel();
+       $ingredienteM = new IngredienteModel();
+       $vSQL = "SELECT * FROM proceso_preparacion where IdProceso=$Id";
+       
+       //Ejecutar la consulta
+       $vResultado = $this->enlace->executeSQL($vSQL);
+       if (!empty($vResultado)) {
+         $vResultado = $vResultado[0];
+         //Categoria
+         $categoria = $categoriaM->getCategoria($vResultado->IdCategoriaProducto);
+         $vResultado->IdCategoriaProducto = $categoria;
+         //Ingrediente
+         $ingrediente = $ingredienteM->getIngrediente($Id);
+         $vResultado->ListaIngredientes = $ingrediente;
+         //Estaciones
+         $Proceso = $estacionM->getEstacion($Id);
+         $vResultado->ProcesosPreparacion = $Proceso;
+           
+       }
+       //Retornar el resultado
+       return $vResultado;
+   } catch (Exception $e) {
+       handleException($e);
+   }
+}
+
     // Mantenimientos
 
     // Insert

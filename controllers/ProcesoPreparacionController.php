@@ -1,6 +1,45 @@
 <?php
 class procesoPreparacion
 {
+    public function index()
+    {
+        try {
+            $response = new Response();
+            //Obtener el listado del Modelo
+            $caja = new ProcesoPreparacionModel();
+            $result = $caja->all();
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+    public function get($param)
+    {
+        try {
+            $response = new Response();
+            $caja = new ProcesoPreparacionModel();
+            $result = $caja->get($param);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+    public function getProceso($IdProceso)
+    {
+        try {
+            $response = new Response();
+            $caja = new ProcesoPreparacionModel();
+            $result = $caja->getProceso($IdProceso);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
     //Mantenimientos
 
     public function GuardarProceso()
