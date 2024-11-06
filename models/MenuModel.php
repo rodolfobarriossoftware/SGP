@@ -128,7 +128,7 @@ public function getMenuProductos()
         // Consulta SQL para obtener los detalles del menú
         $vSQL = "SELECT m.Codigo, m.FechaInicio, m.FechaFinal, m.HoraInicio, m.HoraFinal, c.Nombre AS Categoria
                  FROM menu m
-                 JOIN menu_categoria c ON m.IdCategoria = c.IdCategoria
+                 JOIN menucategoria c ON m.IdCategoria = c.IdCategoria
                  WHERE m.Codigo = '$Codigo'"; // Usa comillas simples para el Código de tipo VARCHAR
         
         // Ejecutar la consulta
