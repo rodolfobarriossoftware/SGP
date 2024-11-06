@@ -1,6 +1,6 @@
 CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
 USE `db_sgp`;
--- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: db_sgp
 -- ------------------------------------------------------
@@ -91,7 +91,7 @@ CREATE TABLE `combo` (
   PRIMARY KEY (`IdCombo`),
   KEY `IdCategoriaCombo` (`IdCategoriaProducto`),
   CONSTRAINT `FK_Categoria` FOREIGN KEY (`IdCategoriaProducto`) REFERENCES `categoriaproducto` (`IdCategoriaProducto`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -100,7 +100,7 @@ CREATE TABLE `combo` (
 
 LOCK TABLES `combo` WRITE;
 /*!40000 ALTER TABLE `combo` DISABLE KEYS */;
-INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,'Desayuno Tico.png',455.00),(2,'Ligero',6,2825.00,2500.00,'Ligero.jpg',325.00),(3,'Tradicional',1,3390.00,3000.00,'Tradicional.jpg',390.00),(4,'Dulce Mañana',6,2825.00,2500.00,'Dulce Mañana.jpg',325.00),(5,'Almuerzo Completo',1,6780.00,6000.00,'Almuerzo Completo.jpg',780.00),(6,'Tradición Costarricense',1,6215.00,5500.00,'Tradición Costarricense.jpg',715.00),(7,'Liviano',1,3955.00,3500.00,'Liviano.jpg',455.00),(8,'Ejecutivo',1,5085.00,4500.00,'Ejecutivo.jpg',585.00),(9,'Cena Ligera',1,2825.00,2500.00,'Cena Ligera.jpg',325.00),(10,'Delicia Nocturna',2,6780.00,6000.00,'Delicia Nocturna.jpg',780.00),(11,'Dulce Noche',6,2825.00,2500.00,'Dulce Noche.jpg',325.00),(12,'Cena Tradicional',1,3955.00,3500.00,'Cena Tradicional.jpg',455.00);
+INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,'Desayuno Tico.png',455.00),(2,'Ligero',6,2825.00,2500.00,'Ligero.jpg',325.00),(3,'Tradicional',1,3390.00,3000.00,'Tradicional.jpg',390.00),(4,'Dulce Mañana',6,2825.00,2500.00,'Dulce Mañana.jpg',325.00),(5,'Almuerzo Completo',1,6780.00,6000.00,'Almuerzo Completo.jpg',780.00),(6,'Tradición Costarricense',1,6215.00,5500.00,'Tradición Costarricense.jpg',715.00),(7,'Liviano',1,3955.00,3500.00,'Liviano.jpg',455.00),(8,'Ejecutivo',1,5085.00,4500.00,'Ejecutivo.jpg',585.00),(9,'Cena Ligera',1,2825.00,2500.00,'Cena Ligera.jpg',325.00),(10,'Delicia Nocturna',2,6780.00,6000.00,'Delicia Nocturna.jpg',780.00),(11,'Dulce Noche',6,2825.00,2500.00,'Dulce Noche.jpg',325.00),(12,'Cena Tradicional',1,3955.00,3500.00,'Cena Tradicional.jpg',455.00),(13,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(14,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(15,'Pura Vida',6,9040.00,8000.00,'iii.jpg',1040.00),(16,'Pura Vida 2',6,9040.00,8000.00,'iii.jpg',1040.00);
 /*!40000 ALTER TABLE `combo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -294,7 +294,6 @@ CREATE TABLE `menu` (
 
 LOCK TABLES `menu` WRITE;
 /*!40000 ALTER TABLE `menu` DISABLE KEYS */;
-INSERT INTO `menu` VALUES ('M001','2024-10-01','2024-10-31','07:00:00','11:59:59',1),('M002','2024-10-01','2024-10-31','12:00:00','17:59:59',2),('M003','2024-10-01','2024-10-31','18:00:00','06:59:59',3),('M004','2024-12-01','2024-12-31','18:00:00','22:00:00',4);
 /*!40000 ALTER TABLE `menu` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -321,7 +320,6 @@ CREATE TABLE `menu_combo` (
 
 LOCK TABLES `menu_combo` WRITE;
 /*!40000 ALTER TABLE `menu_combo` DISABLE KEYS */;
-INSERT INTO `menu_combo` VALUES ('M001',1),('M001',2),('M001',3),('M001',4),('M002',5),('M002',6),('M002',7),('M002',8),('M003',9),('M003',10),('M003',11),('M003',12);
 /*!40000 ALTER TABLE `menu_combo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -348,7 +346,6 @@ CREATE TABLE `menu_producto` (
 
 LOCK TABLES `menu_producto` WRITE;
 /*!40000 ALTER TABLE `menu_producto` DISABLE KEYS */;
-INSERT INTO `menu_producto` VALUES ('M001',2),('M001',4),('M001',7),('M001',8),('M001',9),('M002',1),('M002',3),('M002',4),('M002',5),('M002',6),('M002',7),('M002',8),('M002',9),('M002',10),('M002',11),('M003',1),('M003',3),('M003',4),('M003',5),('M003',6),('M003',7),('M003',8),('M003',9),('M003',10),('M003',11);
 /*!40000 ALTER TABLE `menu_producto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -471,7 +468,7 @@ CREATE TABLE `producto` (
   PRIMARY KEY (`IdProducto`),
   KEY `IdCategoriaProducto` (`IdCategoriaProducto`),
   CONSTRAINT `producto_ibfk_1` FOREIGN KEY (`IdCategoriaProducto`) REFERENCES `categoriaproducto` (`IdCategoriaProducto`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -480,7 +477,7 @@ CREATE TABLE `producto` (
 
 LOCK TABLES `producto` WRITE;
 /*!40000 ALTER TABLE `producto` DISABLE KEYS */;
-INSERT INTO `producto` VALUES (1,'Casado',1,'Casado.jpg',3500.00,3955.00,455.00),(2,'Gallo Pinto',1,'Pinto.jpg',2000.00,2260.00,260.00),(3,'Olla de Carne',2,'Olla de Carne.jpg',4000.00,4520.00,520.00),(4,'Chorreadas',6,'Chorreadas.jpg',1500.00,1695.00,195.00),(5,'Cocadas',3,'Cocadas.jpg',1000.00,1130.00,130.00),(6,'Tres Leches',3,'Tres Leches.jpg',2500.00,2825.00,325.00),(7,'Café',5,'Cafe.jpg',500.00,565.00,65.00),(8,'Agua Dulce',5,'Agua Dulce.jpg',500.00,565.00,65.00),(9,'Refrescos Naturales',4,'Fresco Natural.jpg',800.00,904.00,104.00),(10,'Refrescos Gaseosos',4,'Gaseosas.jpg',800.00,904.00,104.00),(11,'Arroz con Pollo',1,'Arroz con Pollo.jpg',3500.00,3955.00,455.00);
+INSERT INTO `producto` VALUES (1,'Casado',1,'Casado.jpg',3500.00,3955.00,455.00),(2,'Gallo Pinto',1,'Pinto.jpg',2000.00,2260.00,260.00),(3,'Olla de Carne',2,'Olla de Carne.jpg',4000.00,4520.00,520.00),(4,'Chorreadas',6,'Chorreadas.jpg',1500.00,1695.00,195.00),(5,'Cocadas',3,'Cocadas.jpg',1000.00,1130.00,130.00),(6,'Tres Leches',3,'Tres Leches.jpg',2500.00,2825.00,325.00),(7,'Café',5,'Cafe.jpg',500.00,565.00,65.00),(8,'Agua Dulce',5,'Agua Dulce.jpg',500.00,565.00,65.00),(9,'Refrescos Naturales',4,'Fresco Natural.jpg',800.00,904.00,104.00),(10,'Refrescos Gaseosos',4,'Gaseosas.jpg',800.00,904.00,104.00),(11,'Arroz con Pollo',1,'Arroz con Pollo.jpg',3500.00,3955.00,455.00),(12,'Pura Vida 3',6,'Chorreadas.jpg',8000.00,9040.00,1040.00);
 /*!40000 ALTER TABLE `producto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -507,7 +504,7 @@ CREATE TABLE `producto_combo` (
 
 LOCK TABLES `producto_combo` WRITE;
 /*!40000 ALTER TABLE `producto_combo` DISABLE KEYS */;
-INSERT INTO `producto_combo` VALUES (1,6),(1,8),(1,9),(2,1),(2,3),(3,5),(3,10),(4,1),(4,2),(4,4),(5,4),(5,6),(6,5),(6,10),(6,11),(7,1),(7,4),(7,11),(8,9),(9,2),(9,3),(9,5),(9,6),(9,7),(9,10),(9,12),(10,8),(11,7),(11,12);
+INSERT INTO `producto_combo` VALUES (1,6),(1,8),(1,9),(1,13),(1,14),(1,15),(2,1),(2,3),(2,13),(3,5),(3,10),(3,14),(4,1),(4,2),(4,4),(5,4),(5,6),(6,5),(6,10),(6,11),(7,1),(7,4),(7,11),(7,16),(8,9),(9,2),(9,3),(9,5),(9,6),(9,7),(9,10),(9,12),(10,8),(10,16),(11,7),(11,12);
 /*!40000 ALTER TABLE `producto_combo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -534,7 +531,7 @@ CREATE TABLE `producto_ingrediente` (
 
 LOCK TABLES `producto_ingrediente` WRITE;
 /*!40000 ALTER TABLE `producto_ingrediente` DISABLE KEYS */;
-INSERT INTO `producto_ingrediente` VALUES (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(2,1),(2,2),(2,9),(2,10),(2,11),(2,12),(3,3),(3,9),(3,10),(3,11),(3,13),(3,14),(3,15),(3,16),(3,17),(3,18),(3,19),(4,20),(4,21),(4,22),(4,23),(4,24),(5,21),(5,25),(5,26),(5,27),(5,28),(6,27),(6,28),(6,29),(6,30),(6,31),(6,32),(7,33),(8,34),(9,35),(11,1),(11,9),(11,10),(11,11),(11,12),(11,18),(11,36);
+INSERT INTO `producto_ingrediente` VALUES (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(2,1),(2,2),(2,9),(2,10),(2,11),(2,12),(3,3),(3,9),(3,10),(3,11),(3,13),(3,14),(3,15),(3,16),(3,17),(3,18),(3,19),(4,20),(4,21),(4,22),(4,23),(4,24),(5,21),(5,25),(5,26),(5,27),(5,28),(6,27),(6,28),(6,29),(6,30),(6,31),(6,32),(7,33),(8,34),(9,35),(11,1),(11,9),(11,10),(11,11),(11,12),(11,18),(11,36),(12,19),(12,20);
 /*!40000 ALTER TABLE `producto_ingrediente` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -666,4 +663,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-28 17:51:42
+-- Dump completed on 2024-11-06 14:36:54

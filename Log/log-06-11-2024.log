@@ -15,4 +15,6 @@
  [06-11-2024 10:07:30] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 323 - Message: Attempt to read property "Codigo" on null
  [06-11-2024 10:15:47] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 323 - Message: Attempt to read property "Codigo" on null
  [06-11-2024 10:35:13] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 323 - Message: Attempt to read property "Codigo" on null
+ [06-11-2024 21:31:38] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [06-11-2024 21:31:39] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
  
