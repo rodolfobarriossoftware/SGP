@@ -1,6 +1,6 @@
 CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
 USE `db_sgp`;
--- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: db_sgp
 -- ------------------------------------------------------
@@ -162,14 +162,13 @@ DROP TABLE IF EXISTS `facturadetalle`;
 CREATE TABLE `facturadetalle` (
   `IdFacturaE` int(11) DEFAULT NULL,
   `IdFacturaD` int(11) NOT NULL AUTO_INCREMENT,
-  `IdCombo` int(11) DEFAULT NULL,
   `IdProducto` int(11) DEFAULT NULL,
+  `Precio` decimal(10,2) DEFAULT NULL,
+  `TotalIVA` decimal(10,2) DEFAULT NULL,
   PRIMARY KEY (`IdFacturaD`),
   KEY `IdFacturaE` (`IdFacturaE`),
-  KEY `IdCombo` (`IdCombo`),
   KEY `IdProducto` (`IdProducto`),
   CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`),
-  CONSTRAINT `facturadetalle_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -196,9 +195,8 @@ CREATE TABLE `facturaencabezado` (
   `IdUsuario` int(11) DEFAULT NULL,
   `IdCategoriaEntrega` int(11) DEFAULT NULL,
   `IdMetodoPago` int(11) DEFAULT NULL,
-  `Total` decimal(10,2) DEFAULT NULL,
+  `PrecioVenta` decimal(10,2) DEFAULT NULL,
   `IdEstado` int(11) DEFAULT NULL,
-  `TotalIVA` decimal(10,2) DEFAULT NULL,
   PRIMARY KEY (`IdFacturaE`),
   KEY `IdUsuario` (`IdUsuario`),
   KEY `IdCategoriaEntrega` (`IdCategoriaEntrega`),
@@ -384,7 +382,7 @@ CREATE TABLE `metodoentrega` (
   `IdCategoriaEntrega` int(11) NOT NULL AUTO_INCREMENT,
   `Detalle` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`IdCategoriaEntrega`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -393,6 +391,7 @@ CREATE TABLE `metodoentrega` (
 
 LOCK TABLES `metodoentrega` WRITE;
 /*!40000 ALTER TABLE `metodoentrega` DISABLE KEYS */;
+INSERT INTO `metodoentrega` VALUES (1,'Entrega a Domicilio'),(2,'Recogida en tienda');
 /*!40000 ALTER TABLE `metodoentrega` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -625,11 +624,11 @@ CREATE TABLE `usuario` (
   `IdUsuario` int(11) NOT NULL,
   `IdRol` int(11) DEFAULT NULL,
   `Correo` varchar(100) DEFAULT NULL,
-  `contasenia` varchar(16) DEFAULT NULL,
+  `Contrasenna` varchar(16) DEFAULT NULL,
   `Nombre` varchar(15) DEFAULT NULL,
   `PrimerApellido` varchar(15) DEFAULT NULL,
   `SegundoApellido` varchar(15) DEFAULT NULL,
-  `DirreccionDomicilio` varchar(255) DEFAULT NULL,
+  `DireccionDomicilio` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`IdUsuario`),
   UNIQUE KEY `Correo` (`Correo`),
   KEY `IdRol` (`IdRol`),
@@ -643,6 +642,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
+INSERT INTO `usuario` VALUES (1,2,'juan.perez@example.com','contraseña123','Juan','Perez','Gonzalez','Calle 123, Ciudad Ejemplo'),(2,3,'maria.gomez@example.com','contraseña456','Maria','Gomez','Lopez','Avenida 456, Ciudad Ejemplo'),(3,4,'carlos.rodriguez@example.com','contraseña789','Carlos','Rodriguez','Mendez','Boulevard 789, Ciudad Ejemplo');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -663,4 +663,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-06 14:36:54
+-- Dump completed on 2024-11-10 20:14:26
