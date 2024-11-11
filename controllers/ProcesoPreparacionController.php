@@ -27,12 +27,14 @@ class procesoPreparacion
         }
     }
 
-    public function getProceso($IdProceso)
+    //Mantenimientos
+    public function TodosProcesosPreparacion()
     {
         try {
             $response = new Response();
+            //Obtener el listado del Modelo
             $caja = new ProcesoPreparacionModel();
-            $result = $caja->getProceso($IdProceso);
+            $result = $caja->ProductoProcesoPreparacion();
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {
@@ -40,7 +42,20 @@ class procesoPreparacion
         }
     }
 
-    //Mantenimientos
+    public function DetalleProcesosPreparacion($IdProducto)
+    {
+        try {
+            $response = new Response();
+            //Obtener el listado del Modelo
+            $caja = new ProcesoPreparacionModel();
+            $result = $caja->ProcesosIDProducto($IdProducto);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
 
     public function GuardarProceso()
     {
