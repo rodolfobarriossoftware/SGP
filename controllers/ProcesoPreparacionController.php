@@ -55,26 +55,6 @@ class procesoPreparacion
             handleException($e);
         }
     }
-
-
-    public function GuardarProceso()
-    {
-        try {
-            $request = new Request();
-            $response = new Response();
-            //Obtener json enviado
-            $inputJSON = $request->getJSON();
-            //Instancia del modelo
-            $pp = new ProcesoPreparacionModel();
-            //Acción del modelo a ejecutar
-            $result = $pp->GuardarEnlace($inputJSON);
-            //Dar respuesta
-            $response->toJSON($result);
-        } catch (Exception $e) {
-            handleException($e);
-        }
-    }
-
     
     public function ActualizarProceso()
     {

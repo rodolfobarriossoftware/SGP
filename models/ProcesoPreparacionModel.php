@@ -50,7 +50,7 @@ public function get($id)
             $Sql = "SELECT p.IdProducto,
                            p.Nombre AS Producto,
                            p.Imagen AS Foto,
-                           COUNT(pp.Orden) AS CantidadEstaciones
+                    COUNT(pp.Orden) AS CantidadEstaciones
                     FROM producto p
                     LEFT JOIN proceso_preparacion pp ON p.IdProducto = pp.IdProducto
                     GROUP BY p.IdProducto, p.Nombre, p.Imagen
@@ -103,27 +103,6 @@ public function get($id)
         }
     }
     
-
-    // Insert
-    public function GuardarEnlace($objeto)
-    {
-        try {
-            foreach ($objeto->Estaciones as $item) {
-   
-                $sql = "INSERT INTO proceso_preparacion (IdProducto, IdEstacion, Orden)
-                        VALUES ($objeto->IdProducto, $item->IdEstacion, $item->Orden);";
-                $vResultadoA = $this->enlace->executeSQL_DML($sql);
-            }
-    
-            $var = new EstacionModel();
-
-            return $var->obtenerDetalleProceso($objeto->IdProducto);
-    
-        } catch (Exception $e) {
-            handleException($e);
-        }
-    }
-
 
     public function ActualizarEnlace($objeto)
     {
