@@ -382,7 +382,7 @@ CREATE TABLE `metodoentrega` (
   `IdCategoriaEntrega` int(11) NOT NULL AUTO_INCREMENT,
   `Detalle` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`IdCategoriaEntrega`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -391,6 +391,7 @@ CREATE TABLE `metodoentrega` (
 
 LOCK TABLES `metodoentrega` WRITE;
 /*!40000 ALTER TABLE `metodoentrega` DISABLE KEYS */;
+INSERT INTO `metodoentrega` VALUES (1,'Entrega a Domicilio'),(2,'Recogida en tienda');
 /*!40000 ALTER TABLE `metodoentrega` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -641,6 +642,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
+INSERT INTO `usuario` VALUES (1,2,'juan.perez@example.com','contraseña123','Juan','Perez','Gonzalez','Calle 123, Ciudad Ejemplo'),(2,3,'maria.gomez@example.com','contraseña456','Maria','Gomez','Lopez','Avenida 456, Ciudad Ejemplo'),(3,4,'carlos.rodriguez@example.com','contraseña789','Carlos','Rodriguez','Mendez','Boulevard 789, Ciudad Ejemplo');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -661,4 +663,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-10 19:20:01
+-- Dump completed on 2024-11-10 20:14:26

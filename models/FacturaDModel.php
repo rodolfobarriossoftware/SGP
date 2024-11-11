@@ -24,7 +24,7 @@ class FacturaDModel{
     public function getFacturaD($IdFacturaD){
         try {
             //Consulta sql
-			$vSql = "SELECT fd.IdFacturaE, fd.Precio, fd.TotalIVA, p.Nombre, c.Nombre 
+			$vSql = "SELECT fd.IdFacturaE, fd.Precio, fd.TotalIVA, p.Nombre,
                     FROM facturaDetalle fd, producto p
                     where p.IdProducto = fd.IdProducto
                     and fd.IdFacturaD = $IdFacturaD";

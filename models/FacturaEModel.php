@@ -63,36 +63,38 @@ class FacturaEModel{
             //Consulta sql
             
 			$vSql = "INSERT INTO db_sgp.facturaEncabezado
-                (IdCategoriaEntrega,
+                (Fecha,
                 IdUsuario,
-                Fecha,
-                PrecioVenta)
+                IdCategoriaEntrega,
+                IdMetodoPago,
+                PrecioVenta,
+                IdEstado)
                 VALUES
-                ('$objeto->shop_id',
+                ('$fechaBD',
                 '$objeto->IdUsuario',
-                '$fechaBD',
-                '$objeto->total');";
+                '$objeto->IdCategoriaEntrega',
+                '$objeto->IdMetodoPago',
+                '$objeto->PrecioVenta',
+                '$objeto->IdEstado');";
 			
             //Ejecutar la consulta
-			$idRental = $this->enlace->executeSQL_DML_last( $vSql);
+			$IdFacturaE = $this->enlace->executeSQL_DML_last( $vSql);
             //Insertar peliculas
             foreach ($objeto->movies as $item) {
                 $sql="INSERT INTO db_sgp.facturaDetalle
-                    (rental_id,
-                    movie_id,
-                    price,
-                    days,
-                    subtotal)
+                    (IdFacturaE,
+                    IdProducto,
+                    Precio,
+                    TotalIVA)
                     VALUES
-                    ($idRental,
-                    $item->id,
-                    $item->price,
-                    $item->days,
-                    $item->subtotal);";
+                    ($IdFacturaE,
+                    $item->IdProducto,
+                    $item->Precio,
+                    $item->TotalIVA);";
                 $vResultadoM= $this->enlace->executeSQL_DML($sql);
             }
 			// Retornar el objeto creado
-            return $this->get($idRental);
+            return $this->get($IdFacturaE);
 		} catch ( Exception $e ) {
 			die ( $e->getMessage () );
 		}
