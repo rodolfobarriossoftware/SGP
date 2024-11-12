@@ -33,7 +33,7 @@ class facturaE
     }
 
     //POST Crear
-    public function create()
+    public function crear()
     {
         try {
             $request = new Request();
@@ -43,7 +43,7 @@ class facturaE
             //Instancia del modelo
             $facturaE = new FacturaEModel($inputJSON);
             //Acción del modelo a ejecutar
-            $result = $facturaE->create($inputJSON);
+            $result = $facturaE->crear($inputJSON);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {

@@ -24,10 +24,21 @@ class FacturaDModel{
     public function getFacturaD($IdFacturaD){
         try {
             //Consulta sql
-			$vSql = "SELECT fd.IdFacturaE, fd.Precio, fd.TotalIVA, p.Nombre,
-                    FROM facturaDetalle fd, producto p
-                    where p.IdProducto = fd.IdProducto
-                    and fd.IdFacturaD = $IdFacturaD";
+			$vSql = "SELECT 
+                    fd.IdFacturaE, 
+                    fd.Precio, 
+                    fd.TotalIVA, 
+                    fd.Cantidad, 
+                    p.Nombre AS ProductoNombre, 
+                    c.Nombre AS ComboNombre
+                FROM 
+                    facturaDetalle fd
+                JOIN 
+                    producto p ON p.IdProducto = fd.IdProducto
+                LEFT JOIN 
+                    combo c ON c.IdCombo = fd.IdCombo
+                WHERE 
+                    fd.IdFacturaD = $IdFacturaD;";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ( $vSql);

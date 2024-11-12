@@ -26,6 +26,10 @@ require_once "models/MenuModel.php";
 require_once "models/EstacionModel.php";
 require_once "models/ProcesoPreparacionModel.php";
 require_once "models/CategoriaMenuModel.php";
+require_once "models/FacturaDModel.php";
+require_once "models/FacturaEModel.php";
+require_once "models/MetodoEntregaModel.php";
+require_once "models/UsuarioModel.php";
 
 /***--- Agregar todos los controladores*/
 require_once "controllers/IngredienteController.php";
@@ -36,6 +40,9 @@ require_once "controllers/MenuController.php";
 require_once "controllers/EstacionController.php";
 require_once "controllers/ProcesoPreparacionController.php";
 require_once "controllers/CategoriaMenuController.php";
+require_once "controllers/FacturaEController.php";
+require_once "controllers/MetodoEntregaController.php";
+require_once "controllers/UsuarioController.php";
 
 //Enrutador
 require_once "routes/RoutesController.php";

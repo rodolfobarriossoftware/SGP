@@ -163,12 +163,16 @@ CREATE TABLE `facturadetalle` (
   `IdFacturaE` int(11) DEFAULT NULL,
   `IdFacturaD` int(11) NOT NULL AUTO_INCREMENT,
   `IdProducto` int(11) DEFAULT NULL,
+  `IdCombo` int(11) DEFAULT NULL,
+  `Cantidad` int(11) DEFAULT NULL,
   `Precio` decimal(10,2) DEFAULT NULL,
   `TotalIVA` decimal(10,2) DEFAULT NULL,
   PRIMARY KEY (`IdFacturaD`),
   KEY `IdFacturaE` (`IdFacturaE`),
   KEY `IdProducto` (`IdProducto`),
+  KEY `IdCombo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`),
+  CONSTRAINT `facturadetalle_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -663,4 +667,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-10 20:14:26
+-- Dump completed on 2024-11-11 17:07:02

@@ -43,7 +43,7 @@ class FacturaEModel{
                 $vResultado->entrega=$entregaM->get($vResultado->IdCategoriaEntrega);
                 //Usuario
                 $vResultado->usuario=$usuarioM->get($vResultado->IdUsuario);
-                //Lista de productos-combos
+                //Lista de productos o combos
                 $vResultado->facturaD=$facturaDM->getFacturaD($id);
             }
 			// Retornar el objeto
@@ -53,7 +53,7 @@ class FacturaEModel{
 		}
     }
     
-	public function create($objeto) {
+	public function crear($objeto) {
         try {
             $fechaReact = $objeto->Fecha;
             // Crear un objeto DateTime a partir de la cadena de fecha
