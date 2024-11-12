@@ -26,5 +26,18 @@ class usuario
             handleException($e);
         }
     }
+    public function getUsuario($IdUsuario)
+    {
+        try {
+            $response = new Response();
+            $caja = new UsuarioModel();
+            $result = $caja->getUsuario($IdUsuario);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
    
 }

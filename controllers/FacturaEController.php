@@ -16,7 +16,7 @@ class facturaE
             handleException($e);
         }
     }
-    public function get($param)
+    public function getFacturaE($param)
     {
 
         try {
@@ -31,7 +31,7 @@ class facturaE
             handleException($e);
         }
     }
-
+        
     //POST Crear
     public function crear()
     {
