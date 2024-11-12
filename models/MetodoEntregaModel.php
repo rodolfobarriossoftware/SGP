@@ -1,5 +1,5 @@
 <?php
-class EstacionModel
+class MetodoEntregaModel
 {
     public $enlace;
     public function __construct()

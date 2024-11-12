@@ -27,16 +27,16 @@ class FacturaEModel{
     }
 
     public function get($id){
-        $vResultado=null;
         try {
-            $facturaDM=new FacturaDModel();
-            $entregaM=new MetodoEntregaModel();
-            $usuarioM=new UsuarioModel();
+
+            $facturaDM = new FacturaDModel();
+            $entregaM  = new MetodoEntregaModel();
+            $usuarioM  = new UsuarioModel();
             //Consulta sql
 			$vSql = "SELECT * FROM facturaEncabezado where IdFacturaE=$id";           
 			
             //Ejecutar la consulta
-			$vResultado = $this->enlace->ExecuteSQL ( $vSql);
+			$vResultado = $this->enlace->ExecuteSQL ($vSql);
             if (!empty($vResultado)) {
                 $vResultado=$vResultado[0];
                 //Metodo de Entrega
@@ -62,9 +62,13 @@ class FacturaEModel{
             
             //Consulta sql
             
+            //Para probar esto primero tengo que crear un usuario
+            //Ya hay categorias de entrega
+            //Tengo que fijarme si hay metodo de pago
+            //Tengo que ver si hay estados
 			$vSql = "INSERT INTO db_sgp.facturaEncabezado
                 (Fecha,
-                IdUsuario,
+                IdUsuario, 
                 IdCategoriaEntrega,
                 IdMetodoPago,
                 PrecioVenta,

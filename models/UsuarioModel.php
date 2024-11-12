@@ -7,10 +7,13 @@ class UsuarioModel
         $this->enlace = new MySqlConnect();
     }
     //Listar
+
+    //Lista de todos los usuario cliente
     public function all(){
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM Usuario;";
+			$vSql = "SELECT * FROM Usuario 
+                     where usuario.IdRol";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ($vSql);
@@ -42,27 +45,32 @@ class UsuarioModel
     {
         try {
             //Consulta SQL
-            $vSQL = " SELECT  
-                            u.Nombre, 
-                            u.PrimerApellido, 
-                            r.Nombre AS RolNombre, 
-                            u.Correo, 
-                            u.DireccionDomicilio
-                        FROM 
-                            usuario u
-                        JOIN 
-                            rol r ON r.IdRol = u.IdRol
-                        WHERE 
-                            u.IdUsuario = $IdUsuario;";
+            $vSQL = "SELECT  u.Nombre, u.PrimerApellido, r.Nombre AS RolNombre, u.Correo, u.DireccionDomicilio      
+                     FROM usuario u
+                     JOIN rol r ON r.IdRol = u.IdRol
+                     WHERE u.IdUsuario = $IdUsuario";
             
-            //Ejecutar la consulta
             $vResultado = $this->enlace->executeSQL($vSQL);
-            //Retornar el resultado
             return $vResultado;
         } catch (Exception $e) {
             handleException($e);
         }
     }
 
+
+
+    //Mantenimiento Usuario
+
+    /*Guardar Usuario
+    public function Guardar($objeto){
+        try {
+
+            $Sql = "INSERT INTO usuario(IdUsuario, IdRol, Correo, Contrasenna, Nombre, PrimerApellido, SegundoApellido, DireccionDomicilio) 
+VALUES (118460089, 1, 'Kebarriosca@est.utn.ac.cr', 'ContraseñaHola', 'Kendal', 'Barrios', 'Calderon', 'Esto es un ejemplo de la direccion');"
+            
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }*/
 
 }
