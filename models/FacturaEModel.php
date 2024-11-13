@@ -79,7 +79,7 @@ class FacturaEModel {
                 FROM  facturaencabezado e
                 JOIN  facturadetalle d ON e.IdFacturaE = d.IdFacturaE
                 WHERE e.IdUsuario = $IdCliente
-                AND e.IdEstado != 5
+                AND e.IdEstado != 6
                 GROUP BY e.IdFacturaE";
             
             //Se deben de agregar mejores detalles
@@ -104,8 +104,8 @@ class FacturaEModel {
             // Ejecutar y obtener el ID de la factura
             $FacturaEncabezado = $this->enlace->executeSQL_DML_last($vSql);
             // Insertar en facturaDetalle
-            $FacturaDetalle = new FacturaDModel();
-            $FacturaDetalle->CrearFacturaDetalle($objeto);
+            //$FacturaDetalle = new FacturaDModel();
+            //$FacturaDetalle->CrearFacturaDetalle($objeto);
 
             return "Agregado con exito"; 
             // Hay que crear una funcion para visualizar la factura

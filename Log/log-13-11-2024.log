@@ -1,4 +1,13 @@
 [13-11-2024 01:51:47] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
  [13-11-2024 16:30:51] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
  [13-11-2024 16:30:51] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [13-11-2024 18:39:35] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 120 - Message: Undefined property: stdClass::$IdEstado
+ [13-11-2024 18:42:41] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: Cannot add or update a child row: a foreign key constraint fails (`db_sgp`.`facturaencabezado`, CONSTRAINT `FK_Estado` FOREIGN KEY (`IdEstado`) REFERENCES `estadofactura` (`IdEstadoFactura`))
+ [13-11-2024 18:48:08] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 120 - Message: Undefined property: stdClass::$IdEstado
+ [13-11-2024 18:48:10] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 120 - Message: Undefined property: stdClass::$IdEstado
+ [13-11-2024 18:48:18] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 120 - Message: Attempt to read property "IdEstado" on null
+ [13-11-2024 18:48:42] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 120 - Message: Attempt to read property "IdEstado" on null
+ [13-11-2024 18:51:11] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 120 - Message: Undefined property: stdClass::$IdEstado
+ [13-11-2024 18:51:12] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 120 - Message: Undefined property: stdClass::$IdEstado
+ [13-11-2024 19:02:50] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 101 - Message: Undefined property: stdClass::$IdFacturaE
  
