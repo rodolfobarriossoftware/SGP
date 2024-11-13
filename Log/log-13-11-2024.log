@@ -1,2 +1,4 @@
 [13-11-2024 01:51:47] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [13-11-2024 16:30:51] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [13-11-2024 16:30:51] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
  

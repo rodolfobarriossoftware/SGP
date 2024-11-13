@@ -1,5 +1,3 @@
-CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
-USE `db_sgp`;
 -- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: db_sgp
@@ -140,7 +138,7 @@ CREATE TABLE `estadofactura` (
   `IdEstadoFactura` int(11) NOT NULL AUTO_INCREMENT,
   `Nombre` varchar(18) DEFAULT NULL,
   PRIMARY KEY (`IdEstadoFactura`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -149,6 +147,7 @@ CREATE TABLE `estadofactura` (
 
 LOCK TABLES `estadofactura` WRITE;
 /*!40000 ALTER TABLE `estadofactura` DISABLE KEYS */;
+INSERT INTO `estadofactura` VALUES (1,'Pendiente de Pago'),(2,'Aceptada'),(5,'Preparacion'),(6,'Procesando'),(7,'Entregada');
 /*!40000 ALTER TABLE `estadofactura` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -174,7 +173,7 @@ CREATE TABLE `facturadetalle` (
   CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`),
   CONSTRAINT `facturadetalle_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -183,6 +182,7 @@ CREATE TABLE `facturadetalle` (
 
 LOCK TABLES `facturadetalle` WRITE;
 /*!40000 ALTER TABLE `facturadetalle` DISABLE KEYS */;
+INSERT INTO `facturadetalle` VALUES (3,1,1,NULL,1,3955.00,455.00),(3,2,NULL,3,1,2825.00,325.00),(4,3,1,NULL,1,3955.00,455.00),(4,4,NULL,2,1,2825.00,325.00);
 /*!40000 ALTER TABLE `facturadetalle` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -210,7 +210,7 @@ CREATE TABLE `facturaencabezado` (
   CONSTRAINT `FkMetodoPago` FOREIGN KEY (`IdMetodoPago`) REFERENCES `metodopago` (`IdMetodo`),
   CONSTRAINT `FkUsuario` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`),
   CONSTRAINT `facturaencabezado_ibfk_2` FOREIGN KEY (`IdCategoriaEntrega`) REFERENCES `metodoentrega` (`IdCategoriaEntrega`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -219,6 +219,7 @@ CREATE TABLE `facturaencabezado` (
 
 LOCK TABLES `facturaencabezado` WRITE;
 /*!40000 ALTER TABLE `facturaencabezado` DISABLE KEYS */;
+INSERT INTO `facturaencabezado` VALUES (3,'2024-12-31',1,1,1,6780.00,2),(4,'2024-11-12',1,1,1,6780.00,2);
 /*!40000 ALTER TABLE `facturaencabezado` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -411,7 +412,7 @@ CREATE TABLE `metodopago` (
   `Descripcion` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`IdMetodo`),
   UNIQUE KEY `Descripcion` (`Descripcion`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -420,6 +421,7 @@ CREATE TABLE `metodopago` (
 
 LOCK TABLES `metodopago` WRITE;
 /*!40000 ALTER TABLE `metodopago` DISABLE KEYS */;
+INSERT INTO `metodopago` VALUES (1,'Efectivo'),(3,'Sinpe'),(2,'Tarjeta');
 /*!40000 ALTER TABLE `metodopago` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -550,7 +552,7 @@ CREATE TABLE `rol` (
   `nombre` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`IdRol`),
   UNIQUE KEY `nombre` (`nombre`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -559,6 +561,7 @@ CREATE TABLE `rol` (
 
 LOCK TABLES `rol` WRITE;
 /*!40000 ALTER TABLE `rol` DISABLE KEYS */;
+INSERT INTO `rol` VALUES (4,'Administrador'),(1,'Cliente'),(3,'Cocinero'),(2,'Repartidor');
 /*!40000 ALTER TABLE `rol` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -667,4 +670,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-11 17:07:02
+-- Dump completed on 2024-11-13 10:33:26

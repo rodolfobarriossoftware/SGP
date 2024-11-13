@@ -60,7 +60,7 @@ class FacturaEModel {
                           SUM(d.Cantidad) AS CantidadTotal
                    FROM   facturaencabezado e
                    JOIN   facturadetalle d ON e.IdFacturaE = d.IdFacturaE
-                   WHERE e.IdEstado != 4
+                   WHERE e.IdEstado != 5
                    GROUP BY e.IdFacturaE";
 
             //Hay que mejorar los detalles 
@@ -79,7 +79,7 @@ class FacturaEModel {
                 FROM  facturaencabezado e
                 JOIN  facturadetalle d ON e.IdFacturaE = d.IdFacturaE
                 WHERE e.IdUsuario = $IdCliente
-                AND e.IdEstado != 4
+                AND e.IdEstado != 5
                 GROUP BY e.IdFacturaE";
             
             //Se deben de agregar mejores detalles
@@ -122,6 +122,7 @@ class FacturaEModel {
                 case 1:
                 case 2:
                 case 3:
+                case 4:
                     $nuevoEstado = $estadoActual + 1;
 
                     $Sql = "UPDATE facturaencabezado 
