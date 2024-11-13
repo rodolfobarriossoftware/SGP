@@ -58,19 +58,28 @@ class UsuarioModel
     }
 
 
-
     //Mantenimiento Usuario
 
-    /*Guardar Usuario
+    //Guardar Usuario
     public function Guardar($objeto){
         try {
 
             $Sql = "INSERT INTO usuario(IdUsuario, IdRol, Correo, Contrasenna, Nombre, PrimerApellido, SegundoApellido, DireccionDomicilio) 
-VALUES (118460089, 1, 'Kebarriosca@est.utn.ac.cr', 'ContraseñaHola', 'Kendal', 'Barrios', 'Calderon', 'Esto es un ejemplo de la direccion');"
-            
+                    VALUES ($objeto->IdUsuario,
+                            $objeto->IdRol,
+                            $objeto->Correo,
+                            $objeto->contrasenna,
+                            $objeto->Nombre,
+                            $objeto->PrimerApellido,
+                            $objeto->SegundoApellido,
+                            $objeto->Domicilio)";
+
+            //Hace falta craer las instancias de Telefono, Tarjeta si es que el usuario quiere.
+
+            $vResultado = $this->enlace->executeSQL($Sql);
         } catch (Exception $e) {
             handleException($e);
         }
-    }*/
+    }
 
 }

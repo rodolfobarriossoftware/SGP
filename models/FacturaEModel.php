@@ -1,106 +1,143 @@
 <?php
-class FacturaEModel{
+class FacturaEModel {
     public $enlace;
+    
     public function __construct() {
-        
-        $this->enlace=new MySqlConnect();
-       
+        $this->enlace = new MySqlConnect();
     }
-    public function all(){
+    
+    public function all() {
         try {
-            //Consulta sql
-			$vSql = "SELECT * FROM facturaEncabezado order by Fecha desc;";
-			
-            //Ejecutar la consulta
-			$vResultado = $this->enlace->ExecuteSQL ( $vSql);
-            if(!empty($vResultado) && is_array($vResultado)){
-                for ($i=0; $i <= count($vResultado)-1; $i++) { 
-                    $vResultado[$i]=$this->get($vResultado[$i]->id);
+            // Consulta SQL
+            $vSql = "SELECT * FROM facturaEncabezado ORDER BY Fecha DESC;";
+            
+            // Ejecutar la consulta
+            $vResultado = $this->enlace->executeSQL($vSql);
+            if (!empty($vResultado) && is_array($vResultado)) {
+                for ($i = 0; $i <= count($vResultado) - 1; $i++) { 
+                    $vResultado[$i] = $this->get($vResultado[$i]->IdFacturaE);
                 }
-                
             }
-			// Retornar el objeto
-			return $vResultado;
-		} catch ( Exception $e ) {
-			die ( $e->getMessage () );
-		}
+            // Retornar el objeto
+            return $vResultado;
+        } catch (Exception $e) {
+            handleException($e);
+        }
     }
 
-    public function get($id){
+    public function get($id) {
         try {
-
             $facturaDM = new FacturaDModel();
             $entregaM  = new MetodoEntregaModel();
             $usuarioM  = new UsuarioModel();
-            //Consulta sql
-			$vSql = "SELECT * FROM facturaEncabezado where IdFacturaE=$id";           
-			
-            //Ejecutar la consulta
-			$vResultado = $this->enlace->ExecuteSQL ($vSql);
+            
+            // Consulta SQL
+            $vSql = "SELECT * FROM facturaEncabezado WHERE IdFacturaE = $id";           
+            
+            // Ejecutar la consulta
+            $vResultado = $this->enlace->executeSQL($vSql);
             if (!empty($vResultado)) {
-                $vResultado=$vResultado[0];
-                //Metodo de Entrega
-                $vResultado->entrega=$entregaM->get($vResultado->IdCategoriaEntrega);
-                //Usuario
-                $vResultado->usuario=$usuarioM->get($vResultado->IdUsuario);
-                //Lista de productos o combos
-                $vResultado->facturaD=$facturaDM->getFacturaD($id);
+                $vResultado = $vResultado[0];
+                // Método de Entrega
+                $vResultado->entrega = $entregaM->get($vResultado->IdCategoriaEntrega);
+                // Usuario
+                $vResultado->usuario = $usuarioM->get($vResultado->IdUsuario);
+                // Lista de productos o combos
+                $vResultado->facturaD = $facturaDM->getFacturaD($id);
             }
-			// Retornar el objeto
-			return $vResultado;
-		} catch ( Exception $e ) {
-			die ( $e->getMessage () );
-		}
+            // Retornar el objeto
+            return $vResultado;
+        } catch (Exception $e) {
+            handleException($e);
+        }
     }
-    
-	public function crear($objeto) {
+
+    //Debo de mostrar todas las facturas para el cocinero o repartidor
+        public function TodasFacturas() {
+          try {
+            $Sql= "SELECT e.IdFacturaE, DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha, e.IdUsuario, 
+                          e.IdCategoriaEntrega, e.IdMetodoPago, e.PrecioVenta, e.IdEstado,
+                          SUM(d.Cantidad) AS CantidadTotal
+                   FROM   facturaencabezado e
+                   JOIN   facturadetalle d ON e.IdFacturaE = d.IdFacturaE
+                   WHERE e.IdEstado != 4
+                   GROUP BY e.IdFacturaE";
+
+            //Hay que mejorar los detalles 
+            return $Resultado = $this->enlace->executeSQL($Sql);
+
+          } catch (Exception $e) {
+            handleException($e);
+          }   
+        }
+    //Se debe mostrar todos los pedidos de un cliente
+    public function MostrarFacturasCliente($IdCliente){
         try {
-            $fechaReact = $objeto->Fecha;
-            // Crear un objeto DateTime a partir de la cadena de fecha
-            // Convertir la fecha al formato deseado para la base de datos
-            $fechaBD = date('Y-m-d', strtotime($fechaReact));
+            $Sql= "SELECT e.IdFacturaE, DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha,
+                      e.IdUsuario, e.IdCategoriaEntrega, e.IdMetodoPago,
+                      e.PrecioVenta, e.IdEstado,SUM(d.Cantidad) AS CantidadTotal
+                FROM  facturaencabezado e
+                JOIN  facturadetalle d ON e.IdFacturaE = d.IdFacturaE
+                WHERE e.IdUsuario = $IdCliente
+                AND e.IdEstado != 4
+                GROUP BY e.IdFacturaE";
             
-            //Consulta sql
+            //Se deben de agregar mejores detalles
+
+            return $Resultado = $this->enlace->executeSQL($Sql);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+        
+    }
+
+
+    //Mantenimiento Factura Encabezado
+    public function CrearFacturaEncabezado($objeto) {
+        try {
+                
+            $vSql = "INSERT INTO facturaencabezado (IdFacturaE,Fecha, IdUsuario, IdCategoriaEntrega,
+                                                    IdMetodoPago, PrecioVenta, IdEstado)
+                     VALUES ($objeto->IdFacturaE, '$objeto->Fecha', $objeto->IdUsuario, $objeto->IdCategoriaEntrega, 
+                              $objeto->IdMetodoPago, $objeto->PrecioVenta, $objeto->IdEstado)";
             
-            //Para probar esto primero tengo que crear un usuario
-            //Ya hay categorias de entrega
-            //Tengo que fijarme si hay metodo de pago
-            //Tengo que ver si hay estados
-			$vSql = "INSERT INTO db_sgp.facturaEncabezado
-                (Fecha,
-                IdUsuario, 
-                IdCategoriaEntrega,
-                IdMetodoPago,
-                PrecioVenta,
-                IdEstado)
-                VALUES
-                ('$fechaBD',
-                '$objeto->IdUsuario',
-                '$objeto->IdCategoriaEntrega',
-                '$objeto->IdMetodoPago',
-                '$objeto->PrecioVenta',
-                '$objeto->IdEstado');";
-			
-            //Ejecutar la consulta
-			$IdFacturaE = $this->enlace->executeSQL_DML_last( $vSql);
-            //Insertar peliculas
-            foreach ($objeto->movies as $item) {
-                $sql="INSERT INTO db_sgp.facturaDetalle
-                    (IdFacturaE,
-                    IdProducto,
-                    Precio,
-                    TotalIVA)
-                    VALUES
-                    ($IdFacturaE,
-                    $item->IdProducto,
-                    $item->Precio,
-                    $item->TotalIVA);";
-                $vResultadoM= $this->enlace->executeSQL_DML($sql);
-            }
-			// Retornar el objeto creado
-            return $this->get($IdFacturaE);
-		} catch ( Exception $e ) {
-			die ( $e->getMessage () );
-		}
+            // Ejecutar y obtener el ID de la factura
+            $FacturaEncabezado = $this->enlace->executeSQL_DML_last($vSql);
+            // Insertar en facturaDetalle
+            $FacturaDetalle = new FacturaDModel();
+            $FacturaDetalle->CrearFacturaDetalle($objeto);
+
+            return "Agregado con exito"; 
+            // Hay que crear una funcion para visualizar la factura
+    
+        } catch (Exception $e) {
+             handleException($e);
+        }
+    }
+
+    public function ActualizarEstadoFactura($objeto){
+        try {
+            $estadoActual = $objeto->IdEstado;
+            switch ($estadoActual) {
+                case 1:
+                case 2:
+                case 3:
+                    $nuevoEstado = $estadoActual + 1;
+
+                    $Sql = "UPDATE facturaencabezado 
+                            SET IdEstado = $nuevoEstado 
+                            WHERE IdFacturaE = $objeto->IdFacturaE";
+
+                    $Resultado = $this->enlace->executeSQL_DML($Sql);
+                      
+                    return $Resultado;
+                default:
+                    return false;
+                    }
+
+        } catch (Exception $e) {
+            handleException($e);
+       }
     }
 }
+

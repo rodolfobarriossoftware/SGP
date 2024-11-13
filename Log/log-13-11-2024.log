@@ -1,0 +1,2 @@
+[13-11-2024 01:51:47] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ 

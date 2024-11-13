@@ -31,9 +31,34 @@ class facturaE
             handleException($e);
         }
     }
-        
-    //POST Crear
-    public function crear()
+    
+    public function TodasFacturas()
+    {
+        try {
+            $response = new Response();
+            $facturaE = new FacturaEModel();
+            $result = $facturaE->TodasFacturas();
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+
+    public function MostrarFacturaCliente($param)
+    {
+        try {
+            $response = new Response();
+            $facturaE = new FacturaEModel();
+            $result = $facturaE->MostrarFacturasCliente($param);
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+    //Mantenimiento Factura
+    public function CrearFactura()
     {
         try {
             $request = new Request();
@@ -43,11 +68,27 @@ class facturaE
             //Instancia del modelo
             $facturaE = new FacturaEModel($inputJSON);
             //Acción del modelo a ejecutar
-            $result = $facturaE->crear($inputJSON);
+            $result = $facturaE->CrearFacturaEncabezado($inputJSON);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);
         }
     }
+
+    public function ActualizarEstadoFactura()
+    {
+        try {
+            $request = new Request();
+            $response = new Response();
+            $inputJSON = $request->getJSON();
+            $facturaE = new FacturaEModel($inputJSON);
+            $result = $facturaE->ActualizarEstadoFactura($inputJSON);
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
+   
 }

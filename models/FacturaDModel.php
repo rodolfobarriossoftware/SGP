@@ -17,7 +17,7 @@ class FacturaDModel{
 			// Retornar el objeto
 			return $vResultado;
 		} catch ( Exception $e ) {
-			die ( $e->getMessage () );
+            handleException($e);
 		}
     }
 
@@ -45,8 +45,36 @@ class FacturaDModel{
 			// Retornar el objeto
 			return $vResultado[0];
 		} catch ( Exception $e ) {
-			die ( $e->getMessage () );
+            handleException($e);
 		}
     }
     
+
+
+    //Mantenimiento Factura Detalle
+    public function CrearFacturaDetalle($objeto) {
+        try {
+                
+            foreach ($objeto->FacturaDetalle as $item) {
+                $idProducto = isset($item->IdProducto) ? $item->IdProducto : "NULL";
+                $idCombo = isset($item->IdCombo) ? $item->IdCombo : "NULL";
+    
+                $sql = "INSERT INTO db_sgp.facturaDetalle
+                            (IdFacturaE, IdProducto, IdCombo, Cantidad, Precio, TotalIVA)
+                        VALUES
+                            ($objeto->IdFacturaE, $idProducto, $idCombo, $item->Cantidad, $item->Precio, $item->TotalIVA);";
+                
+                $this->enlace->executeSQL_DML($sql);
+            }
+
+            return "Agregado con exito";
+    
+        } catch (Exception $e) {
+            // En caso de error, deshacer la transacción
+            $this->enlace->executeSQL("ROLLBACK;");
+            handleException($e);
+        }
+    }
+
+
 }
