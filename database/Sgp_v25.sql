@@ -32,6 +32,16 @@ CREATE TABLE `categoriaproducto` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `categoriaproducto`
+--
+
+LOCK TABLES `categoriaproducto` WRITE;
+/*!40000 ALTER TABLE `categoriaproducto` DISABLE KEYS */;
+INSERT INTO `categoriaproducto` VALUES (1,'Platos Fuertes'),(2,'Sopas y Caldos'),(3,'Postres'),(4,'Bebidas Frías'),(5,'Bebida Calientes'),(6,'Meriendas');
+/*!40000 ALTER TABLE `categoriaproducto` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `cocina`
 --
 
@@ -55,6 +65,15 @@ CREATE TABLE `cocina` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `cocina`
+--
+
+LOCK TABLES `cocina` WRITE;
+/*!40000 ALTER TABLE `cocina` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cocina` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `combo`
 --
 
@@ -76,6 +95,16 @@ CREATE TABLE `combo` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `combo`
+--
+
+LOCK TABLES `combo` WRITE;
+/*!40000 ALTER TABLE `combo` DISABLE KEYS */;
+INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,'Desayuno Tico.png',455.00),(2,'Ligero',6,2825.00,2500.00,'Ligero.jpg',325.00),(3,'Tradicional',1,3390.00,3000.00,'Tradicional.jpg',390.00),(4,'Dulce Mañana',6,2825.00,2500.00,'Dulce Mañana.jpg',325.00),(5,'Almuerzo Completo',1,6780.00,6000.00,'Almuerzo Completo.jpg',780.00),(6,'Tradición Costarricense',1,6215.00,5500.00,'Tradición Costarricense.jpg',715.00),(7,'Liviano',1,3955.00,3500.00,'Liviano.jpg',455.00),(8,'Ejecutivo',1,5085.00,4500.00,'Ejecutivo.jpg',585.00),(9,'Cena Ligera',1,2825.00,2500.00,'Cena Ligera.jpg',325.00),(10,'Delicia Nocturna',2,6780.00,6000.00,'Delicia Nocturna.jpg',780.00),(11,'Dulce Noche',6,2825.00,2500.00,'Dulce Noche.jpg',325.00),(12,'Cena Tradicional',1,3955.00,3500.00,'Cena Tradicional.jpg',455.00),(13,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(14,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(15,'Pura Vida',6,9040.00,8000.00,'iii.jpg',1040.00),(16,'Pura Vida 2',6,9040.00,8000.00,'iii.jpg',1040.00);
+/*!40000 ALTER TABLE `combo` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `estacion`
 --
 
@@ -91,6 +120,16 @@ CREATE TABLE `estacion` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `estacion`
+--
+
+LOCK TABLES `estacion` WRITE;
+/*!40000 ALTER TABLE `estacion` DISABLE KEYS */;
+INSERT INTO `estacion` VALUES (1,'Los ingredientes se estan lavando y cortando.','Estación de preparación de ingredientes'),(2,'Los ingredientes se estan hirviendo, cociendo, horneando.','Estación de cocción básica'),(3,'Los ingredientes se estan friendo, o estan en la parrilla cortes.','Estación de fritura y parrilla'),(4,'Los ingredientes se estan mezclando o licuando.','Estación de mezcla y licuado'),(5,'Los ingredientes se estan sirviendo.','Estación de emplatado'),(6,'Al platillo se le estan aplicando los ulimos toques finales.','Estación de decoración y extras');
+/*!40000 ALTER TABLE `estacion` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `estadofactura`
 --
 
@@ -101,8 +140,18 @@ CREATE TABLE `estadofactura` (
   `IdEstadoFactura` int(11) NOT NULL AUTO_INCREMENT,
   `Nombre` varchar(18) DEFAULT NULL,
   PRIMARY KEY (`IdEstadoFactura`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `estadofactura`
+--
+
+LOCK TABLES `estadofactura` WRITE;
+/*!40000 ALTER TABLE `estadofactura` DISABLE KEYS */;
+INSERT INTO `estadofactura` VALUES (1,'Pendiente de Pago'),(2,'Aceptada'),(5,'Preparacion'),(6,'Procesando'),(7,'Entregada');
+/*!40000 ALTER TABLE `estadofactura` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `facturadetalle`
@@ -126,8 +175,18 @@ CREATE TABLE `facturadetalle` (
   CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`),
   CONSTRAINT `facturadetalle_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `facturadetalle`
+--
+
+LOCK TABLES `facturadetalle` WRITE;
+/*!40000 ALTER TABLE `facturadetalle` DISABLE KEYS */;
+INSERT INTO `facturadetalle` VALUES (3,1,1,NULL,1,3955.00,455.00),(3,2,NULL,3,1,2825.00,325.00),(4,3,1,NULL,1,3955.00,455.00),(4,4,NULL,2,1,2825.00,325.00);
+/*!40000 ALTER TABLE `facturadetalle` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `facturaencabezado`
@@ -153,8 +212,18 @@ CREATE TABLE `facturaencabezado` (
   CONSTRAINT `FkMetodoPago` FOREIGN KEY (`IdMetodoPago`) REFERENCES `metodopago` (`IdMetodo`),
   CONSTRAINT `FkUsuario` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`),
   CONSTRAINT `facturaencabezado_ibfk_2` FOREIGN KEY (`IdCategoriaEntrega`) REFERENCES `metodoentrega` (`IdCategoriaEntrega`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `facturaencabezado`
+--
+
+LOCK TABLES `facturaencabezado` WRITE;
+/*!40000 ALTER TABLE `facturaencabezado` DISABLE KEYS */;
+INSERT INTO `facturaencabezado` VALUES (3,'2024-12-31',1,1,1,6780.00,2),(4,'2024-11-12',1,1,1,6780.00,2);
+/*!40000 ALTER TABLE `facturaencabezado` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `ingrediente`
@@ -171,6 +240,16 @@ CREATE TABLE `ingrediente` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `ingrediente`
+--
+
+LOCK TABLES `ingrediente` WRITE;
+/*!40000 ALTER TABLE `ingrediente` DISABLE KEYS */;
+INSERT INTO `ingrediente` VALUES (1,'Arroz Blanco'),(2,'Frijoles'),(3,'Carne'),(4,'Plátano Maduro'),(5,'Ensalada'),(6,'Tortillas de maíz'),(7,'Picadillo'),(8,'Huevo frito'),(9,'Culantro'),(10,'Cebolla'),(11,'Ajo'),(12,'Salsa Lizano'),(13,'Yuca'),(14,'Elote'),(15,'Papa'),(16,'Chayote'),(17,'Camote'),(18,'Zanahoria'),(19,'Ayote'),(20,'Maíz tierno'),(21,'Harina'),(22,'Leche'),(23,'Azúcar'),(24,'Natilla'),(25,'Coco rallado'),(26,'Leche condensada'),(27,'Canela'),(28,'Esencia de vainilla'),(29,'Bizcocho esponjoso'),(30,'Leche evaporada'),(31,'Leche condensada'),(32,'Crema de leche'),(33,'Granos de café molido'),(34,'Tapa de dulce'),(35,'Frutas frescas'),(36,'Pollo');
+/*!40000 ALTER TABLE `ingrediente` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `iva`
 --
 
@@ -183,6 +262,16 @@ CREATE TABLE `iva` (
   PRIMARY KEY (`Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `iva`
+--
+
+LOCK TABLES `iva` WRITE;
+/*!40000 ALTER TABLE `iva` DISABLE KEYS */;
+INSERT INTO `iva` VALUES (1,0.13);
+/*!40000 ALTER TABLE `iva` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `menu`
@@ -205,6 +294,15 @@ CREATE TABLE `menu` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `menu`
+--
+
+LOCK TABLES `menu` WRITE;
+/*!40000 ALTER TABLE `menu` DISABLE KEYS */;
+/*!40000 ALTER TABLE `menu` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `menu_combo`
 --
 
@@ -220,6 +318,15 @@ CREATE TABLE `menu_combo` (
   CONSTRAINT `menu_combo_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `menu_combo`
+--
+
+LOCK TABLES `menu_combo` WRITE;
+/*!40000 ALTER TABLE `menu_combo` DISABLE KEYS */;
+/*!40000 ALTER TABLE `menu_combo` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `menu_producto`
@@ -239,6 +346,15 @@ CREATE TABLE `menu_producto` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `menu_producto`
+--
+
+LOCK TABLES `menu_producto` WRITE;
+/*!40000 ALTER TABLE `menu_producto` DISABLE KEYS */;
+/*!40000 ALTER TABLE `menu_producto` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `menucategoria`
 --
 
@@ -251,6 +367,16 @@ CREATE TABLE `menucategoria` (
   PRIMARY KEY (`IdCategoria`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `menucategoria`
+--
+
+LOCK TABLES `menucategoria` WRITE;
+/*!40000 ALTER TABLE `menucategoria` DISABLE KEYS */;
+INSERT INTO `menucategoria` VALUES (1,'Desayuno'),(2,'Almuerzo'),(3,'Cena'),(4,'Navideño');
+/*!40000 ALTER TABLE `menucategoria` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `metodoentrega`
@@ -267,6 +393,16 @@ CREATE TABLE `metodoentrega` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `metodoentrega`
+--
+
+LOCK TABLES `metodoentrega` WRITE;
+/*!40000 ALTER TABLE `metodoentrega` DISABLE KEYS */;
+INSERT INTO `metodoentrega` VALUES (1,'Entrega a Domicilio'),(2,'Recogida en tienda');
+/*!40000 ALTER TABLE `metodoentrega` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `metodopago`
 --
 
@@ -280,6 +416,16 @@ CREATE TABLE `metodopago` (
   UNIQUE KEY `Descripcion` (`Descripcion`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `metodopago`
+--
+
+LOCK TABLES `metodopago` WRITE;
+/*!40000 ALTER TABLE `metodopago` DISABLE KEYS */;
+INSERT INTO `metodopago` VALUES (1,'Efectivo'),(3,'Sinpe'),(2,'Tarjeta');
+/*!40000 ALTER TABLE `metodopago` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `proceso_preparacion`
@@ -300,6 +446,16 @@ CREATE TABLE `proceso_preparacion` (
   CONSTRAINT `FK_Proceso2` FOREIGN KEY (`IdEstacion`) REFERENCES `estacion` (`IdEstacion`)
 ) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `proceso_preparacion`
+--
+
+LOCK TABLES `proceso_preparacion` WRITE;
+/*!40000 ALTER TABLE `proceso_preparacion` DISABLE KEYS */;
+INSERT INTO `proceso_preparacion` VALUES (1,1,1,1),(2,1,2,2),(3,1,3,3),(4,1,5,4),(5,1,6,5),(6,2,1,1),(7,2,2,2),(8,2,3,3),(9,2,4,4),(10,2,5,5),(11,3,1,1),(12,3,2,2),(13,3,4,3),(14,3,5,4),(15,3,6,5),(16,4,1,1),(17,4,4,2),(18,4,3,3),(19,4,5,4),(20,5,1,1),(21,5,4,2),(22,5,2,3),(23,5,5,4),(24,6,1,1),(25,6,2,2),(26,6,4,3),(27,6,5,4),(28,6,6,5),(29,7,1,1),(30,7,2,2),(31,7,5,3),(32,7,6,4),(33,8,1,1),(34,8,2,2),(35,8,5,3),(36,9,1,1),(37,9,4,2),(38,9,5,3),(39,10,5,1);
+/*!40000 ALTER TABLE `proceso_preparacion` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `producto`
@@ -323,6 +479,16 @@ CREATE TABLE `producto` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `producto`
+--
+
+LOCK TABLES `producto` WRITE;
+/*!40000 ALTER TABLE `producto` DISABLE KEYS */;
+INSERT INTO `producto` VALUES (1,'Casado',1,'Casado.jpg',3500.00,3955.00,455.00),(2,'Gallo Pinto',1,'Pinto.jpg',2000.00,2260.00,260.00),(3,'Olla de Carne',2,'Olla de Carne.jpg',4000.00,4520.00,520.00),(4,'Chorreadas',6,'Chorreadas.jpg',1500.00,1695.00,195.00),(5,'Cocadas',3,'Cocadas.jpg',1000.00,1130.00,130.00),(6,'Tres Leches',3,'Tres Leches.jpg',2500.00,2825.00,325.00),(7,'Café',5,'Cafe.jpg',500.00,565.00,65.00),(8,'Agua Dulce',5,'Agua Dulce.jpg',500.00,565.00,65.00),(9,'Refrescos Naturales',4,'Fresco Natural.jpg',800.00,904.00,104.00),(10,'Refrescos Gaseosos',4,'Gaseosas.jpg',800.00,904.00,104.00),(11,'Arroz con Pollo',1,'Arroz con Pollo.jpg',3500.00,3955.00,455.00),(12,'Pura Vida 3',6,'Chorreadas.jpg',8000.00,9040.00,1040.00);
+/*!40000 ALTER TABLE `producto` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `producto_combo`
 --
 
@@ -338,6 +504,16 @@ CREATE TABLE `producto_combo` (
   CONSTRAINT `producto_combo_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `producto_combo`
+--
+
+LOCK TABLES `producto_combo` WRITE;
+/*!40000 ALTER TABLE `producto_combo` DISABLE KEYS */;
+INSERT INTO `producto_combo` VALUES (1,6),(1,8),(1,9),(1,13),(1,14),(1,15),(2,1),(2,3),(2,13),(3,5),(3,10),(3,14),(4,1),(4,2),(4,4),(5,4),(5,6),(6,5),(6,10),(6,11),(7,1),(7,4),(7,11),(7,16),(8,9),(9,2),(9,3),(9,5),(9,6),(9,7),(9,10),(9,12),(10,8),(10,16),(11,7),(11,12);
+/*!40000 ALTER TABLE `producto_combo` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `producto_ingrediente`
@@ -357,6 +533,16 @@ CREATE TABLE `producto_ingrediente` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `producto_ingrediente`
+--
+
+LOCK TABLES `producto_ingrediente` WRITE;
+/*!40000 ALTER TABLE `producto_ingrediente` DISABLE KEYS */;
+INSERT INTO `producto_ingrediente` VALUES (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(2,1),(2,2),(2,9),(2,10),(2,11),(2,12),(3,3),(3,9),(3,10),(3,11),(3,13),(3,14),(3,15),(3,16),(3,17),(3,18),(3,19),(4,20),(4,21),(4,22),(4,23),(4,24),(5,21),(5,25),(5,26),(5,27),(5,28),(6,27),(6,28),(6,29),(6,30),(6,31),(6,32),(7,33),(8,34),(9,35),(11,1),(11,9),(11,10),(11,11),(11,12),(11,18),(11,36),(12,19),(12,20);
+/*!40000 ALTER TABLE `producto_ingrediente` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `rol`
 --
 
@@ -370,6 +556,16 @@ CREATE TABLE `rol` (
   UNIQUE KEY `nombre` (`nombre`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `rol`
+--
+
+LOCK TABLES `rol` WRITE;
+/*!40000 ALTER TABLE `rol` DISABLE KEYS */;
+INSERT INTO `rol` VALUES (4,'Administrador'),(1,'Cliente'),(3,'Cocinero'),(2,'Repartidor');
+/*!40000 ALTER TABLE `rol` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `tarjetas`
@@ -391,6 +587,15 @@ CREATE TABLE `tarjetas` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `tarjetas`
+--
+
+LOCK TABLES `tarjetas` WRITE;
+/*!40000 ALTER TABLE `tarjetas` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tarjetas` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `telefono`
 --
 
@@ -407,6 +612,15 @@ CREATE TABLE `telefono` (
   CONSTRAINT `telefono_ibfk_1` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `telefono`
+--
+
+LOCK TABLES `telefono` WRITE;
+/*!40000 ALTER TABLE `telefono` DISABLE KEYS */;
+/*!40000 ALTER TABLE `telefono` ENABLE KEYS */;
+UNLOCK TABLES;
 
 --
 -- Table structure for table `usuario`
@@ -432,6 +646,16 @@ CREATE TABLE `usuario` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `usuario`
+--
+
+LOCK TABLES `usuario` WRITE;
+/*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
+INSERT INTO `usuario` VALUES (1,2,'juan.perez@example.com','contraseña123','Juan','Perez','Gonzalez','Calle 123, Ciudad Ejemplo'),(2,3,'maria.gomez@example.com','contraseña456','Maria','Gomez','Lopez','Avenida 456, Ciudad Ejemplo'),(3,4,'carlos.rodriguez@example.com','contraseña789','Carlos','Rodriguez','Mendez','Boulevard 789, Ciudad Ejemplo');
+/*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Dumping events for database 'db_sgp'
 --
 
@@ -448,4 +672,4 @@ CREATE TABLE `usuario` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-13 13:11:57
+-- Dump completed on 2024-11-13 10:55:27
