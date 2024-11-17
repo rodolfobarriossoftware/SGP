@@ -59,36 +59,40 @@ class producto
         }
     }
 
-    public function ActualizarProducto()
+    //Mantenimientos
+
+    public function DetalleProducto($IdProducto)
     {
         try {
-            $request = new Request();
             $response = new Response();
-            // Obtener el JSON enviado en la solicitud
-            $inputJSON = $request->getJSON();
-            // Crear una instancia del modelo Combo
-            $productoModel = new ProductoModel();
-            // Llamar al método de actualización en el modelo y pasar el objeto JSON
-            $result = $productoModel->Actualizar($inputJSON);
-
-            // Devolver la respuesta en formato JSON
-            return $response->toJSON($result);
+            //Obtener el listado del Modelo
+            $caja = new ProductoModel();
+            $result = $caja->DetalleProducto($IdProducto);
+            //Dar respuesta
+            $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);
         }
     }
+    
+    public function ActualizarProducto()
+    {
+    try {
+        $request = new Request();
+        $response = new Response();
+        // Obtener el JSON enviado en la solicitud
+        $inputJSON = $request->getJSON();
+        // Crear una instancia del modelo Combo
+        $pp = new ProductoModel();
+        // Llamar al método de actualización en el modelo y pasar el objeto JSON
+        $result = $pp->ActualizarEnlace($inputJSON);
 
-    //public function getProcesoProducto($IdProducto)
-    //{
-    //    try {
-    //        $response = new Response();
-    //        $caja = new ProductoModel();
-    //        $result = $caja->ObtenerProcesoProducto($IdProducto);
-    //        //Dar respuesta
-    //        $response->toJSON($result);
-    //    } catch (Exception $e) {
-    //        handleException($e);
-    //    }
-    //}
+        // Devolver la respuesta en formato JSON
+        return $response->toJSON($result);
+
+    } catch (Exception $e) {
+        handleException($e);
+    }
+    }
    
 }

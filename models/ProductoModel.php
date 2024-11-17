@@ -119,36 +119,92 @@ class ProductoModel
         }
     }
 
-    public function Actualizar($objeto)
-    {
-        try {
-            //Consulta SQL
-             $sql = "UPDATE producto, (SELECT Porcentaje FROM iva WHERE Id = 1) AS i
-             SET producto.Nombre = '$objeto->Nombre',
-                 producto.IdCategoriaProducto = $objeto->IdCategoriaProducto,
-                 producto.Imagen = '$objeto->Imagen',
-                 producto.Precio = $objeto->Precio,
-                 producto.PrecioVenta = $objeto->Precio + ($objeto->Precio * i.Porcentaje),
-                 producto.TotalIVA = $objeto->Precio * i.Porcentaje
-             WHERE producto.IdProducto = $objeto->IdProducto;";
-            
-            //Ejecutar la consulta
-            $cResults = $this->enlace->executeSQL_DML($sql);
-            // --- Ingredientes ---
-            // Eliminar ingredientes asociados al producto
-             $sql = "DELETE FROM producto_ingrediente WHERE IdProducto = $objeto->IdProducto";
-             $vResultadoD = $this->enlace->executeSQL_DML($sql);
+// Mantenimientos
 
-            // Insertar ingredientes nuevos asociados al producto
-            foreach ($objeto->Ingredientes as $item) {
-            $sql = "INSERT INTO producto_ingrediente (IdIngrediente, IdProducto)
-            VALUES ($item->IdIngrediente, $objeto->IdProducto)";
-            $vResultadoG = $this->enlace->executeSQL_DML($sql);
-            }
-             // Retornar combo actualizado
-             return $this->get($objeto->IdProducto);
-        } catch (Exception $e) {
-            handleException($e);
-        }
+public function DetalleProducto($IdProducto) {
+    try {
+
+        $SqlProducto = "SELECT 
+                            p.Nombre AS Producto,
+                            p.Imagen AS Foto
+                        FROM 
+                            producto p
+                        WHERE 
+                            p.IdProducto = $IdProducto";
+
+        $SqlIngredientes = "SELECT 
+                             i.Nombre AS Ingrediente
+                          FROM 
+                             producto_ingrediente pi
+                          JOIN 
+                             ingrediente i ON pi.IdIngrediente = i.IdIngrediente
+                          WHERE 
+                             pi.IdProducto = $IdProducto";
+
+        $Producto = $this->enlace->ExecuteSQL($SqlProducto);
+
+        $Ingredientes = $this->enlace->ExecuteSQL($SqlIngredientes);
+
+        $Resultado[0] = $Producto;
+        $Resultado[1] = $Ingredientes;
+        
+        return $Resultado;
+
+    } catch (Exception $e) {
+        handleException($e);
     }
+}
+
+
+public function ActualizarEnlace($objeto)
+{
+    try {
+        // Eliminar los registros
+        $sqlDelete = "DELETE FROM producto_ingrediente WHERE IdProducto = $objeto->IdProducto";
+        $this->enlace->executeSQL_DML($sqlDelete);
+
+        $sqlDelete = "DELETE FROM producto_combo WHERE IdProducto = $objeto->IdProducto";
+        $this->enlace->executeSQL_DML($sqlDelete);
+
+        // Actualizar el producto
+        $vSql = "UPDATE producto
+                SET 
+                    Nombre = '$objeto->Nombre',
+                    IdCategoriaProducto = $objeto->IdCategoriaProducto,
+                    Imagen = '$objeto->Imagen',
+                    Precio = $objeto->Precio,
+                    PrecioVenta = $objeto->PrecioVenta,
+                    TotalIVA = $objeto->PrecioVenta
+                WHERE IdProducto = $objeto->IdProducto;";
+
+        //Obtener ultimo insert
+        $vResultado = $this->enlace->executeSQL_DML($vSql);
+
+        // Insertar los nuevos ingredientes en producto_ingrediente
+        foreach ($objeto->Ingredientes as $item) {
+            $sqlInsert = "INSERT INTO producto_ingrediente (IdProducto, IdIngrediente)
+                          VALUES ($objeto->IdProducto, $item->IdIngrediente)";
+            $this->enlace->executeSQL_DML($sqlInsert);
+        }
+
+        // Consultar el producto completo actualizado
+    $sqlProducto = "SELECT * FROM producto WHERE IdProducto = $objeto->IdProducto";
+    $producto = $this->enlace->executeSQL($sqlProducto);
+
+    // Consultar los ingredientes actualizados del producto
+    $sqlIngredientes = "SELECT pi.IdIngrediente, i.Nombre AS Ingrediente 
+                        FROM producto_ingrediente pi
+                        INNER JOIN ingrediente i ON pi.IdIngrediente = i.IdIngrediente
+                        WHERE pi.IdProducto = $objeto->IdProducto";
+    $ingredientes = $this->enlace->executeSQL($sqlIngredientes);
+
+    // Retornar el producto actualizado con sus ingredientes
+    return [
+        'Producto' => $producto[0], 
+        'Ingredientes' => $ingredientes
+    ];
+} catch (Exception $e) {
+    handleException($e);
+}
+}
 }
