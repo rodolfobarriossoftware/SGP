@@ -95,37 +95,90 @@ class ComboModel
         }
     }
 
-    public function Actualizar($objeto)
-    {
-        try {
-            // Consulta SQL
-            $sql = "UPDATE combo, (SELECT Porcentaje FROM iva WHERE Id = 1) AS i
-                    SET combo.Nombre = '$objeto->Nombre',
-                        combo.IdCategoriaProducto = $objeto->IdCategoriaProducto,
-                        combo.Imagen = '$objeto->Imagen',
-                        combo.Precio = $objeto->Precio,
-                        combo.PrecioVenta = $objeto->Precio + ($objeto->Precio * i.Porcentaje),
-                        combo.TotalIVA = $objeto->Precio * i.Porcentaje
-                    WHERE combo.IdCombo = $objeto->IdCombo;";
-            // Ejecutar la consulta de actualización
-            $cResults = $this->enlace->executeSQL_DML($sql);
-            // --- Productos ---
-            // Eliminar productos asociados al combo
-            $sql = "DELETE FROM producto_combo WHERE IdCombo = $objeto->IdCombo";
-            $vResultadoD = $this->enlace->executeSQL_DML($sql);
-    
-            // Insertar productos nuevos asociados al combo
-            foreach ($objeto->Productos as $item) {
-                $sql = "INSERT INTO producto_combo (IdProducto, IdCombo)
-                        VALUES ($item->IdProducto, $objeto->IdCombo)";
-                $vResultadoG = $this->enlace->executeSQL_DML($sql);
+        // Mantenimientos
+
+        public function DetalleCombo($IdCombo) {
+            try {
+
+                $SqlCombo = "SELECT 
+                                    c.Nombre AS Combo,
+                                    c.Imagen AS Foto
+                                FROM 
+                                    combo c
+                                WHERE 
+                                    c.IdCombo = $IdCombo";
+
+                $SqlProductos = "SELECT 
+                                    p.Nombre AS Producto
+                                FROM 
+                                    producto_combo pc
+                                JOIN 
+                                    producto p ON pc.IdProducto = p.IdProducto
+                                WHERE 
+                                    pc.IdCombo = $IdCombo";
+
+                $Combo = $this->enlace->ExecuteSQL($SqlCombo);
+
+                $Productos = $this->enlace->ExecuteSQL($SqlProductos);
+
+                $Resultado[0] = $Combo;
+                $Resultado[1] = $Productos;
+                
+                return $Resultado;
+
+            } catch (Exception $e) {
+                handleException($e);
             }
-    
-            // Retornar combo actualizado
-            return $this->get($objeto->IdCombo);
+        }
+
+
+        public function ActualizarEnlace($objeto)
+        {
+            try {
+                // Eliminar los registros
+                $sqlDelete = "DELETE FROM producto_combo WHERE IdCombo = $objeto->IdCombo";
+                $this->enlace->executeSQL_DML($sqlDelete);
+
+                // Actualizar el producto
+                $vSql = "UPDATE combo
+                        SET 
+                            Nombre = '$objeto->Nombre',
+                            IdCategoriaProducto = $objeto->IdCategoriaProducto,
+                            Imagen = '$objeto->Imagen',
+                            Precio = $objeto->Precio,
+                            PrecioVenta = $objeto->PrecioVenta,
+                            TotalIVA = $objeto->PrecioVenta 
+                        WHERE IdCombo = $objeto->IdCombo;";
+
+                //Obtener ultimo insert
+                $vResultado = $this->enlace->executeSQL_DML($vSql);
+
+                // Insertar los nuevos Productos en producto_combo
+                foreach ($objeto->Productos as $item) {
+                    $sqlInsert = "INSERT INTO producto_combo (IdCombo, IdProducto)
+                                VALUES ($objeto->IdCombo, $item->IdProducto)";
+                    $this->enlace->executeSQL_DML($sqlInsert);
+                }
+
+                // Consultar el combo completo actualizado
+            $sqlCombo = "SELECT * FROM combo WHERE IdCombo = $objeto->IdCombo";
+            $combo = $this->enlace->executeSQL($sqlCombo);
+
+            // Consultar los productos actualizados del combo
+            $sqlProductos = "SELECT pc.IdProducto, p.Nombre AS Producto 
+                                FROM producto_combo pc
+                                INNER JOIN producto p ON pc.IdProducto = p.IdProducto
+                                WHERE pc.IdCombo = $objeto->IdCombo";
+            $productos = $this->enlace->executeSQL($sqlProductos);
+
+            // Retornar el producto actualizado con sus ingredientes
+            return [
+                'Combo' => $combo[0], 
+                'Ingredientes' => $productos
+            ];
         } catch (Exception $e) {
             handleException($e);
         }
-    }
+        }
     
 }

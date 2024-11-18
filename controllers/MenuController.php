@@ -117,25 +117,6 @@ class menu
         }
     }
 
-    public function ActualizarMenu()
-    {
-    try {
-        $request = new Request();
-        $response = new Response();
-        // Obtener el JSON enviado en la solicitud
-        $inputJSON = $request->getJSON();
-        // Crear una instancia del modelo Combo
-        $menu = new MenuModel();
-        // Llamar al método de actualización en el modelo y pasar el objeto JSON
-        $result = $menu->Actualizar($inputJSON);
-
-        // Devolver la respuesta en formato JSON
-        return $response->toJSON($result);
-
-    } catch (Exception $e) {
-        handleException($e);
-    }
-    }
     
    
 }

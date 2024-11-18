@@ -76,7 +76,7 @@ class combo
         // Crear una instancia del modelo Combo
         $comboModel = new ComboModel();
         // Llamar al método de actualización en el modelo y pasar el objeto JSON
-        $result = $comboModel->Actualizar($inputJSON);
+        $result = $comboModel->ActualizarEnlace($inputJSON);
 
         // Devolver la respuesta en formato JSON
         return $response->toJSON($result);
