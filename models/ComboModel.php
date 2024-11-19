@@ -121,8 +121,8 @@ class ComboModel
 
                 $Productos = $this->enlace->ExecuteSQL($SqlProductos);
 
-                $Resultado[0] = $Combo;
-                $Resultado[1] = $Productos;
+                $Resultado[0] = $Combo  ?: [];
+                $Resultado[1] = $Productos  ?: [];
                 
                 return $Resultado;
 
@@ -174,7 +174,7 @@ class ComboModel
             // Retornar el producto actualizado con sus ingredientes
             return [
                 'Combo' => $combo[0], 
-                'Ingredientes' => $productos
+                'Productos' => $productos
             ];
         } catch (Exception $e) {
             handleException($e);

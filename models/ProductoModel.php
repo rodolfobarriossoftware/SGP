@@ -145,8 +145,8 @@ public function DetalleProducto($IdProducto) {
 
         $Ingredientes = $this->enlace->ExecuteSQL($SqlIngredientes);
 
-        $Resultado[0] = $Producto;
-        $Resultado[1] = $Ingredientes;
+        $Resultado[0] = $Producto  ?: [];
+        $Resultado[1] = $Ingredientes  ?: [];
         
         return $Resultado;
 

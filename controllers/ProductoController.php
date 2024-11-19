@@ -83,9 +83,9 @@ class producto
         // Obtener el JSON enviado en la solicitud
         $inputJSON = $request->getJSON();
         // Crear una instancia del modelo Combo
-        $pp = new ProductoModel();
+        $pm = new ProductoModel();
         // Llamar al método de actualización en el modelo y pasar el objeto JSON
-        $result = $pp->ActualizarEnlace($inputJSON);
+        $result = $pm->ActualizarEnlace($inputJSON);
 
         // Devolver la respuesta en formato JSON
         return $response->toJSON($result);

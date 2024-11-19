@@ -35,7 +35,7 @@ class MenuModel
     {
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM menu where IdCombo=$id";
+			$vSql = "SELECT * FROM menu where Codigo=$id";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ( $vSql);
@@ -348,40 +348,43 @@ public function getMenuCompleto()
 
  // Mantenimientos
 
- public function DetalleMenu($IdMenu) {
+ public function DetalleMenu($objeto) {
     try {
 
         $SqlMenu = "SELECT 
-                            m.Nombre AS Menu,
+                            m.Nombre AS Menu
                         FROM 
                             menu m
                         WHERE 
-                            m.IdMenu = $IdMenu";
+                            m.Codigo = '$objeto->Codigo'";
 
         $SqlProductos = "SELECT 
                             p.Nombre AS Producto
                         FROM 
-                            producto_combo pc
+                            menu_producto mp
                         JOIN 
-                            producto p ON pc.IdProducto = p.IdProducto
+                            producto p ON mp.IdProducto = p.IdProducto
                         WHERE 
-                            pc.IdCombo = $IdCombo";
+                            mp.Codigo = '$objeto->Codigo'";
 
-        $SqlProductos = "SELECT 
-                        p.Nombre AS Producto
+        $SqlCombos = "SELECT 
+                            c.Nombre AS Combo
                         FROM 
-                        producto_combo pc
+                            menu_combo mc
                         JOIN 
-                        producto p ON pc.IdProducto = p.IdProducto
+                            combo c ON mc.IdCombo = c.IdCombo
                         WHERE 
-                        pc.IdCombo = $IdCombo";
+                            mc.Codigo = '$objeto->Codigo'";
 
-        $Combo = $this->enlace->ExecuteSQL($SqlCombo);
+        $Menu = $this->enlace->ExecuteSQL($SqlMenu) ?: [];
 
-        $Productos = $this->enlace->ExecuteSQL($SqlProductos);
+        $Combos = $this->enlace->ExecuteSQL($SqlCombos) ?: [];
 
-        $Resultado[0] = $Combo;
-        $Resultado[1] = $Productos;
+        $Productos = $this->enlace->ExecuteSQL($SqlProductos) ?: [];
+
+        $Resultado[0] = $Menu;
+        $Resultado[1] = $Combos;
+        $Resultado[2] = $Productos;
         
         return $Resultado;
 
@@ -395,45 +398,62 @@ public function ActualizarEnlace($objeto)
 {
     try {
         // Eliminar los registros
-        $sqlDelete = "DELETE FROM producto_combo WHERE IdCombo = $objeto->IdCombo";
+        $sqlDelete = "DELETE FROM menu_combo WHERE Codigo = '$objeto->Codigo' ";
+        $this->enlace->executeSQL_DML($sqlDelete);
+
+        $sqlDelete = "DELETE FROM menu_producto WHERE Codigo = '$objeto->Codigo' ";
         $this->enlace->executeSQL_DML($sqlDelete);
 
         // Actualizar el producto
-        $vSql = "UPDATE combo
+        $vSql = "UPDATE menu
                 SET 
-                    Nombre = '$objeto->Nombre',
-                    IdCategoriaProducto = $objeto->IdCategoriaProducto,
-                    Imagen = '$objeto->Imagen',
-                    Precio = $objeto->Precio,
-                    PrecioVenta = $objeto->PrecioVenta,
-                    TotalIVA = $objeto->PrecioVenta 
-                WHERE IdCombo = $objeto->IdCombo;";
+                    FechaInicio = '$objeto->FechaInicio',
+                    FechaFinal = '$objeto->FechaFinal',
+                    HoraInicio = '$objeto->HoraInicio',
+                    HoraFinal = '$objeto->HoraFinal',
+                    IdCategoria = $objeto->IdCategoria
+                WHERE Codigo  =  '$objeto->Codigo';";
 
         //Obtener ultimo insert
         $vResultado = $this->enlace->executeSQL_DML($vSql);
 
-        // Insertar los nuevos Productos en producto_combo
+        // Insertar los nuevos Productos en menu_producto
         foreach ($objeto->Productos as $item) {
-            $sqlInsert = "INSERT INTO producto_combo (IdCombo, IdProducto)
-                        VALUES ($objeto->IdCombo, $item->IdProducto)";
+            $sqlInsert = "INSERT INTO menu_producto (Codigo, IdProducto)
+                        VALUES ( '$objeto->Codigo', $item->IdProducto)";
             $this->enlace->executeSQL_DML($sqlInsert);
         }
 
-        // Consultar el combo completo actualizado
-    $sqlCombo = "SELECT * FROM combo WHERE IdCombo = $objeto->IdCombo";
-    $combo = $this->enlace->executeSQL($sqlCombo);
+        // Insertar los nuevos Combos en menu_combo
+        foreach ($objeto->Combos as $item) {
+            $sqlInsert = "INSERT INTO menu_combo (Codigo, IdCombo)
+                            VALUES ('$objeto->Codigo', $item->IdCombo)";
+            $this->enlace->executeSQL_DML($sqlInsert);
+        }
 
-    // Consultar los productos actualizados del combo
-    $sqlProductos = "SELECT pc.IdProducto, p.Nombre AS Producto 
-                        FROM producto_combo pc
-                        INNER JOIN producto p ON pc.IdProducto = p.IdProducto
-                        WHERE pc.IdCombo = $objeto->IdCombo";
+        // Consultar el menu completo actualizado
+    $sqlMenu = "SELECT * FROM menu WHERE Codigo = '$objeto->Codigo'";
+    $menu = $this->enlace->executeSQL($sqlMenu);
+
+    // Consultar los productos actualizados del menu
+    $sqlProductos = "SELECT mp.IdProducto, p.Nombre AS Producto 
+                        FROM menu_producto mp
+                        INNER JOIN producto p ON mp.IdProducto = p.IdProducto
+                        WHERE mp.Codigo = '$objeto->Codigo'";
     $productos = $this->enlace->executeSQL($sqlProductos);
+
+    // Consultar los combos actualizados del menu
+    $sqlCombos = "SELECT mc.IdCombo, c.Nombre AS Combo 
+        FROM menu_combo mc
+        INNER JOIN combo c ON mc.IdCombo = c.IdCombo
+        WHERE mc.Codigo =  '$objeto->Codigo'";
+    $combos = $this->enlace->executeSQL($sqlCombos);
 
     // Retornar el producto actualizado con sus ingredientes
     return [
-        'Combo' => $combo[0], 
-        'Ingredientes' => $productos
+        'Menu' => $menu[0], 
+        'Productos' => $productos,
+        'Combos' => $combos
     ];
 } catch (Exception $e) {
     handleException($e);

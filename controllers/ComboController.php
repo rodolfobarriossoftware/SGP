@@ -66,6 +66,20 @@ class combo
         }
     }
 
+    public function DetalleCombo($IdCombo)
+    {
+        try {
+            $response = new Response();
+            //Obtener el listado del Modelo
+            $caja = new ComboModel();
+            $result = $caja->DetalleCombo($IdCombo);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+    
     public function ActualizarCombo()
     {
     try {
@@ -74,9 +88,9 @@ class combo
         // Obtener el JSON enviado en la solicitud
         $inputJSON = $request->getJSON();
         // Crear una instancia del modelo Combo
-        $comboModel = new ComboModel();
+        $cm = new ComboModel();
         // Llamar al método de actualización en el modelo y pasar el objeto JSON
-        $result = $comboModel->ActualizarEnlace($inputJSON);
+        $result = $cm->ActualizarEnlace($inputJSON);
 
         // Devolver la respuesta en formato JSON
         return $response->toJSON($result);

@@ -1,0 +1,8 @@
+[19-11-2024 01:31:02] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 401 - Message: Undefined property: stdClass::$Codigo
+ [19-11-2024 01:34:35] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 401 - Message: Undefined property: stdClass::$Codigo
+ [19-11-2024 01:43:45] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 401 - Message: Undefined property: stdClass::$Codigo
+ [19-11-2024 02:05:23] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 401 - Message: Undefined property: stdClass::$Codigo
+ [19-11-2024 02:05:54] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 401 - Message: Undefined property: stdClass::$Codigo
+ [19-11-2024 02:12:21] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 359 - Message: Attempt to read property "Codigo" on string
+ [19-11-2024 02:24:47] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 359 - Message: Attempt to read property "Codigo" on string
+ 

@@ -117,6 +117,40 @@ class menu
         }
     }
 
+        //Mantenimientos
     
+        public function DetalleMenu($IdMenu)
+        {
+            try {
+                $response = new Response();
+                //Obtener el listado del Modelo
+                $caja = new MenuModel();
+                $result = $caja->DetalleMenu($IdMenu);
+                //Dar respuesta
+                $response->toJSON($result);
+            } catch (Exception $e) {
+                handleException($e);
+            }
+        }
+        
+        public function ActualizarMenu()
+        {
+        try {
+            $request = new Request();
+            $response = new Response();
+            // Obtener el JSON enviado en la solicitud
+            $inputJSON = $request->getJSON();
+            // Crear una instancia del modelo Combo
+            $mm = new MenuModel();
+            // Llamar al método de actualización en el modelo y pasar el objeto JSON
+            $result = $mm->ActualizarEnlace($inputJSON);
+    
+            // Devolver la respuesta en formato JSON
+            return $response->toJSON($result);
+    
+        } catch (Exception $e) {
+            handleException($e);
+        }
+        }
    
 }
