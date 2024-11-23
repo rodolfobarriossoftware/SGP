@@ -1,0 +1,10 @@
+[23-11-2024 00:48:21] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 121 - Message: Undefined property: stdClass::$FacturaDetalle
+ [23-11-2024 01:15:44] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 124 - Message: Undefined variable $IdFacturaE
+ [23-11-2024 01:17:57] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 65 - Message: Undefined property: stdClass::$IdFacturaE
+ [23-11-2024 01:19:41] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 58 - Message: Undefined property: stdClass::$FacturaEncabezado
+ [23-11-2024 01:34:48] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 65 - Message: Undefined property: stdClass::$IdFacturaE
+ [23-11-2024 02:21:54] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 95 - Message: Undefined variable $objeto
+ [23-11-2024 02:31:36] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 95 - Message: Attempt to read property "IdEstado" on array
+ [23-11-2024 02:31:55] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 95 - Message: Undefined variable $IdEstado
+ [23-11-2024 02:55:27] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 114 - Message: Undefined variable $FacturaEncabezado
+ 

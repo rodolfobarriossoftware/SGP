@@ -1,8 +1,10 @@
 <?php
 class FacturaEModel {
+    private $pusher;
     public $enlace;
     
     public function __construct() {
+        $this->pusher = require 'send-event.php';
         $this->enlace = new MySqlConnect();
     }
     
@@ -71,20 +73,20 @@ class FacturaEModel {
           }   
         }
     //Se debe mostrar todos los pedidos de un cliente
-    public function MostrarFacturasCliente($IdCliente){
+    public function MostrarFacturasCliente($IdUsuario){
         try {
             $Sql= "SELECT e.IdFacturaE, DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha,
                       e.IdUsuario, e.IdCategoriaEntrega, e.IdMetodoPago,
                       e.PrecioVenta, e.IdEstado,SUM(d.Cantidad) AS CantidadTotal
                 FROM  facturaencabezado e
                 JOIN  facturadetalle d ON e.IdFacturaE = d.IdFacturaE
-                WHERE e.IdUsuario = $IdCliente
+                WHERE e.IdUsuario = $IdUsuario
                 AND e.IdEstado != 6
                 GROUP BY e.IdFacturaE";
-            
-            //Se deben de agregar mejores detalles
 
-            return $Resultado = $this->enlace->executeSQL($Sql);
+         return $IdFacturaE = $this->enlace->executeSQL($Sql);
+         
+
         } catch (Exception $e) {
             handleException($e);
         }
@@ -96,18 +98,26 @@ class FacturaEModel {
     public function CrearFacturaEncabezado($objeto) {
         try {
                 
-            $vSql = "INSERT INTO facturaencabezado (IdFacturaE,Fecha, IdUsuario, IdCategoriaEntrega,
+            $vSql = "INSERT INTO facturaencabezado (Fecha, IdUsuario, IdCategoriaEntrega,
                                                     IdMetodoPago, PrecioVenta, IdEstado)
-                     VALUES ($objeto->IdFacturaE, '$objeto->Fecha', $objeto->IdUsuario, $objeto->IdCategoriaEntrega, 
-                              $objeto->IdMetodoPago, $objeto->PrecioVenta, $objeto->IdEstado)";
-            
-            // Ejecutar y obtener el ID de la factura
-            $FacturaEncabezado = $this->enlace->executeSQL_DML_last($vSql);
-            // Insertar en facturaDetalle
-            //$FacturaDetalle = new FacturaDModel();
-            //$FacturaDetalle->CrearFacturaDetalle($objeto);
+                     VALUES ('$objeto->Fecha', '$objeto->IdUsuario', '$objeto->IdCategoriaEntrega', 
+                              '$objeto->IdMetodoPago', '$objeto->PrecioVenta', '$objeto->IdEstado')";
+                              // Ejecutar y obtener el ID de la factura
+                              $IdFacturaE = $this->enlace->executeSQL_DML_last($vSql);
 
-            return "Agregado con exito"; 
+            if($this->pusher){
+                $this->pusher->trigger('canal-facturas', 'evento-nueva-factura', [
+                    'message' => 'Factura',
+                    'Factura' => [
+                        'IdFacturaE' => $IdFacturaE,
+                        'IdEstado' => $objeto->IdEstado
+                    ]
+                ]);
+            }else{
+                throw new Exception('La instancia de Pusher no está inicializada');
+            }
+
+            return $IdFacturaE; 
             // Hay que crear una funcion para visualizar la factura
     
         } catch (Exception $e) {

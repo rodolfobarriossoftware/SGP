@@ -100,7 +100,7 @@ CREATE TABLE `combo` (
 
 LOCK TABLES `combo` WRITE;
 /*!40000 ALTER TABLE `combo` DISABLE KEYS */;
-INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,'Desayuno Tico.png',455.00),(2,'Ligero',6,2825.00,2500.00,'Ligero.jpg',325.00),(3,'Tradicional',1,3390.00,3000.00,'Tradicional.jpg',390.00),(4,'Dulce Mañana',6,2825.00,2500.00,'Dulce Mañana.jpg',325.00),(5,'Almuerzo Completo',1,6780.00,6000.00,'Almuerzo Completo.jpg',780.00),(6,'Tradición Costarricense',1,6215.00,5500.00,'Tradición Costarricense.jpg',715.00),(7,'Liviano',1,3955.00,3500.00,'Liviano.jpg',455.00),(8,'Ejecutivo',1,5085.00,4500.00,'Ejecutivo.jpg',585.00),(9,'Cena Ligera',1,2825.00,2500.00,'Cena Ligera.jpg',325.00),(10,'Delicia Nocturna',2,6780.00,6000.00,'Delicia Nocturna.jpg',780.00),(11,'Dulce Noche',6,2825.00,2500.00,'Dulce Noche.jpg',325.00),(12,'Cena Tradicional',1,3955.00,3500.00,'Cena Tradicional.jpg',455.00),(13,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(14,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(15,'Pura Vida',6,9040.00,8000.00,'iii.jpg',1040.00),(16,'Pura Vida 2',6,9040.00,8000.00,'iii.jpg',1040.00);
+INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,'Desayuno Tico.png',455.00),(2,'Ligero',6,2825.00,2500.00,'Ligero.jpg',325.00),(3,'Tradicional',1,3390.00,3000.00,'Tradicional.jpg',390.00),(4,'Dulce Mañana',6,2825.00,2500.00,'Dulce Mañana.jpg',325.00),(5,'Almuerzo Completo',1,6780.00,6000.00,'Almuerzo Completo.jpg',780.00),(6,'Tradición Costarricense',1,6215.00,5500.00,'Tradición Costarricense.jpg',715.00),(7,'Liviano',1,3955.00,3500.00,'Liviano.jpg',455.00),(8,'Ejecutivo',1,5085.00,4500.00,'Ejecutivo.jpg',585.00),(9,'Cena Ligera',1,2825.00,2500.00,'Cena Ligera.jpg',325.00),(10,'Delicia Nocturna',2,6780.00,6000.00,'Delicia Nocturna.jpg',780.00),(11,'Dulce Noche',6,2825.00,2500.00,'Dulce Noche.jpg',325.00),(12,'Cena Tradicional',1,3955.00,3500.00,'Cena Tradicional.jpg',455.00),(13,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(14,'Combo Promoción',1,5650.00,5000.00,'imagen_combo.jpg',650.00),(15,'Pura Vida',6,9040.00,8000.00,'iii.jpg',1040.00),(16,'Combo Premium',3,3360.00,3000.00,'Premium.jpg',3360.00);
 /*!40000 ALTER TABLE `combo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -140,7 +140,7 @@ CREATE TABLE `estadofactura` (
   `IdEstadoFactura` int(11) NOT NULL AUTO_INCREMENT,
   `Nombre` varchar(18) DEFAULT NULL,
   PRIMARY KEY (`IdEstadoFactura`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -149,7 +149,7 @@ CREATE TABLE `estadofactura` (
 
 LOCK TABLES `estadofactura` WRITE;
 /*!40000 ALTER TABLE `estadofactura` DISABLE KEYS */;
-INSERT INTO `estadofactura` VALUES (1,'Pendiente de Pago'),(2,'Aceptada'),(3,'Preparacion'),(4,'Procesando'),(5,'Entregada');
+INSERT INTO `estadofactura` VALUES (1,'Pendiente de Pago'),(2,'Aceptada'),(5,'Preparacion'),(6,'Procesando'),(7,'Entregada');
 /*!40000 ALTER TABLE `estadofactura` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -175,7 +175,7 @@ CREATE TABLE `facturadetalle` (
   CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`),
   CONSTRAINT `facturadetalle_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -184,7 +184,7 @@ CREATE TABLE `facturadetalle` (
 
 LOCK TABLES `facturadetalle` WRITE;
 /*!40000 ALTER TABLE `facturadetalle` DISABLE KEYS */;
-INSERT INTO `facturadetalle` VALUES (3,1,1,NULL,1,3955.00,455.00),(3,2,NULL,3,1,2825.00,325.00),(4,3,1,NULL,1,3955.00,455.00),(4,4,NULL,2,1,2825.00,325.00);
+INSERT INTO `facturadetalle` VALUES (1,1,1,NULL,2,10000.00,1300.00),(1,2,8,NULL,1,5000.00,650.00),(2,3,2,NULL,3,12000.00,1560.00),(2,4,NULL,10,1,15000.00,1950.00),(3,5,3,NULL,2,12000.00,1560.00),(3,6,4,NULL,1,6000.00,780.00),(4,7,6,NULL,3,15000.00,1950.00),(4,8,NULL,15,2,20000.00,2600.00);
 /*!40000 ALTER TABLE `facturadetalle` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -221,7 +221,7 @@ CREATE TABLE `facturaencabezado` (
 
 LOCK TABLES `facturaencabezado` WRITE;
 /*!40000 ALTER TABLE `facturaencabezado` DISABLE KEYS */;
-INSERT INTO `facturaencabezado` VALUES (3,'2024-12-31',1,1,1,6780.00,3),(4,'2024-11-12',1,1,1,6780.00,4);
+INSERT INTO `facturaencabezado` VALUES (1,'2024-11-22',1,1,1,25000.00,2),(2,'2024-11-22',2,2,2,45000.00,2),(3,'2024-11-22',3,1,1,30000.00,2),(4,'2024-11-22',4,2,3,55000.00,2);
 /*!40000 ALTER TABLE `facturaencabezado` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -299,6 +299,7 @@ CREATE TABLE `menu` (
 
 LOCK TABLES `menu` WRITE;
 /*!40000 ALTER TABLE `menu` DISABLE KEYS */;
+INSERT INTO `menu` VALUES ('M001','2024-11-18','2024-12-31','12:00:00','22:00:00',3),('M002','2024-11-20','2024-12-20','08:00:00','16:00:00',3),('M003','2024-11-18','2024-12-31','06:00:00','15:30:00',1);
 /*!40000 ALTER TABLE `menu` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -325,6 +326,7 @@ CREATE TABLE `menu_combo` (
 
 LOCK TABLES `menu_combo` WRITE;
 /*!40000 ALTER TABLE `menu_combo` DISABLE KEYS */;
+INSERT INTO `menu_combo` VALUES ('M001',9),('M001',11),('M001',12),('M002',10),('M002',12),('M003',1),('M003',2),('M003',3),('M003',4);
 /*!40000 ALTER TABLE `menu_combo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -351,6 +353,7 @@ CREATE TABLE `menu_producto` (
 
 LOCK TABLES `menu_producto` WRITE;
 /*!40000 ALTER TABLE `menu_producto` DISABLE KEYS */;
+INSERT INTO `menu_producto` VALUES ('M001',3),('M001',4),('M001',7),('M001',8),('M001',9),('M001',10),('M001',11),('M001',12),('M002',1),('M002',2),('M002',3),('M003',2),('M003',4),('M003',7),('M003',8),('M003',9);
 /*!40000 ALTER TABLE `menu_producto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -484,7 +487,7 @@ CREATE TABLE `producto` (
 
 LOCK TABLES `producto` WRITE;
 /*!40000 ALTER TABLE `producto` DISABLE KEYS */;
-INSERT INTO `producto` VALUES (1,'Casado',1,'Casado.jpg',3500.00,3955.00,455.00),(2,'Gallo Pinto',1,'Pinto.jpg',2000.00,2260.00,260.00),(3,'Olla de Carne',2,'Olla de Carne.jpg',4000.00,4520.00,520.00),(4,'Chorreadas',6,'Chorreadas.jpg',1500.00,1695.00,195.00),(5,'Cocadas',3,'Cocadas.jpg',1000.00,1130.00,130.00),(6,'Tres Leches',3,'Tres Leches.jpg',2500.00,2825.00,325.00),(7,'Café',5,'Cafe.jpg',500.00,565.00,65.00),(8,'Agua Dulce',5,'Agua Dulce.jpg',500.00,565.00,65.00),(9,'Refrescos Naturales',4,'Fresco Natural.jpg',800.00,904.00,104.00),(10,'Refrescos Gaseosos',4,'Gaseosas.jpg',800.00,904.00,104.00),(11,'Arroz con Pollo',1,'Arroz con Pollo.jpg',3500.00,3955.00,455.00),(12,'Pura Vida 3',6,'Chorreadas.jpg',8000.00,9040.00,1040.00);
+INSERT INTO `producto` VALUES (1,'Casado',1,'Casado.jpg',3500.00,3955.00,455.00),(2,'Gallo Pinto',1,'Pinto.jpg',2000.00,2260.00,260.00),(3,'Olla de Carne',2,'Olla de Carne.jpg',4000.00,4520.00,520.00),(4,'Chorreadas',6,'Chorreadas.jpg',1500.00,1695.00,195.00),(5,'Cocadas',3,'Cocadas.jpg',1000.00,1130.00,130.00),(6,'Tres Leches',3,'Tres Leches.jpg',2500.00,2825.00,325.00),(7,'Café',5,'Cafe.jpg',500.00,565.00,65.00),(8,'Agua Dulce',5,'Agua Dulce.jpg',500.00,565.00,65.00),(9,'Refrescos Naturales',4,'Fresco Natural.jpg',800.00,904.00,104.00),(10,'Refrescos Gaseosos',4,'Gaseosas.jpg',800.00,904.00,104.00),(11,'Arroz con Pollo',1,'Arroz con Pollo.jpg',3500.00,3955.00,455.00),(12,'Papas',2,'Papas.jpg',3000.00,3390.00,3390.00);
 /*!40000 ALTER TABLE `producto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -511,7 +514,7 @@ CREATE TABLE `producto_combo` (
 
 LOCK TABLES `producto_combo` WRITE;
 /*!40000 ALTER TABLE `producto_combo` DISABLE KEYS */;
-INSERT INTO `producto_combo` VALUES (1,6),(1,8),(1,9),(1,13),(1,14),(1,15),(2,1),(2,3),(2,13),(3,5),(3,10),(3,14),(4,1),(4,2),(4,4),(5,4),(5,6),(6,5),(6,10),(6,11),(7,1),(7,4),(7,11),(7,16),(8,9),(9,2),(9,3),(9,5),(9,6),(9,7),(9,10),(9,12),(10,8),(10,16),(11,7),(11,12);
+INSERT INTO `producto_combo` VALUES (1,6),(1,8),(1,9),(1,13),(1,14),(1,15),(2,1),(2,3),(2,13),(3,5),(3,10),(3,14),(5,4),(5,6),(6,5),(6,10),(6,11),(7,1),(7,4),(7,11),(8,9),(9,2),(9,3),(9,5),(9,6),(9,7),(9,10),(9,12),(10,8),(11,7),(11,12);
 /*!40000 ALTER TABLE `producto_combo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -538,7 +541,7 @@ CREATE TABLE `producto_ingrediente` (
 
 LOCK TABLES `producto_ingrediente` WRITE;
 /*!40000 ALTER TABLE `producto_ingrediente` DISABLE KEYS */;
-INSERT INTO `producto_ingrediente` VALUES (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(2,1),(2,2),(2,9),(2,10),(2,11),(2,12),(3,3),(3,9),(3,10),(3,11),(3,13),(3,14),(3,15),(3,16),(3,17),(3,18),(3,19),(4,20),(4,21),(4,22),(4,23),(4,24),(5,21),(5,25),(5,26),(5,27),(5,28),(6,27),(6,28),(6,29),(6,30),(6,31),(6,32),(7,33),(8,34),(9,35),(11,1),(11,9),(11,10),(11,11),(11,12),(11,18),(11,36),(12,19),(12,20);
+INSERT INTO `producto_ingrediente` VALUES (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(2,1),(2,2),(2,9),(2,10),(2,11),(2,12),(3,3),(3,9),(3,10),(3,11),(3,13),(3,14),(3,15),(3,16),(3,17),(3,18),(3,19),(5,21),(5,25),(5,26),(5,27),(5,28),(6,27),(6,28),(6,29),(6,30),(6,31),(6,32),(7,33),(8,34),(9,35),(11,1),(11,9),(11,10),(11,11),(11,12),(11,18),(11,36);
 /*!40000 ALTER TABLE `producto_ingrediente` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -651,7 +654,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (1,2,'juan.perez@example.com','contraseña123','Juan','Perez','Gonzalez','Calle 123, Ciudad Ejemplo'),(2,3,'maria.gomez@example.com','contraseña456','Maria','Gomez','Lopez','Avenida 456, Ciudad Ejemplo'),(3,4,'carlos.rodriguez@example.com','contraseña789','Carlos','Rodriguez','Mendez','Boulevard 789, Ciudad Ejemplo');
+INSERT INTO `usuario` VALUES (1,1,'cliente@example.com','cliente123','Carlos','Gómez','López','San José, Costa Rica'),(2,2,'maria@example.com','maria2023','María','Fernández','Hernández','Heredia, Costa Rica'),(3,3,'juan@example.com','juanpass','Juan','Pérez','Vargas','Alajuela, Costa Rica'),(4,1,'ana@example.com','anaSecure','Ana','Jiménez','Salas','Cartago, Costa Rica'),(5,1,'jose@example.com','jose1234','José','Ramírez','Campos','Puntarenas, Costa Rica'),(6,4,'admin@example.com','adminSecure','Junana','Pereira','Salas','Limon, Costa Rica');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -672,4 +675,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-16 18:40:54
+-- Dump completed on 2024-11-22 13:04:10
