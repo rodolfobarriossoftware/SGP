@@ -1,0 +1,29 @@
+[24-11-2024 00:03:13] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 00:03:13] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 00:03:18] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 00:03:22] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 00:03:24] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 00:03:27] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 00:03:28] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 00:06:36] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 46 - Message: Trying to access array offset on value of type null
+ [24-11-2024 00:15:20] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 71 - Message: Undefined property: FacturaDModel::$pusher
+ [24-11-2024 00:16:56] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 71 - Message: Undefined property: FacturaDModel::$pusher
+ [24-11-2024 00:17:25] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 46 - Message: Trying to access array offset on value of type null
+ [24-11-2024 00:20:25] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 65 - Message: Undefined variable $idProducto
+ [24-11-2024 00:23:09] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 65 - Message: Undefined property: stdClass::$parse
+ [24-11-2024 00:30:44] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 46 - Message: Trying to access array offset on value of type null
+ [24-11-2024 00:31:09] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 46 - Message: Trying to access array offset on value of type null
+ [24-11-2024 00:31:35] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 46 - Message: Trying to access array offset on value of type null
+ [24-11-2024 00:33:25] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 46 - Message: Trying to access array offset on value of type null
+ [24-11-2024 01:48:40] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 46 - Message: Trying to access array offset on value of type null
+ [24-11-2024 02:07:09] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 32 - Message: Trying to access array offset on value of type null
+ [24-11-2024 02:07:52] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 32 - Message: Trying to access array offset on value of type null
+ [24-11-2024 02:16:21] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 02:16:21] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 02:16:28] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 02:16:30] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 02:16:32] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 02:16:35] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 02:16:42] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 93 - Message: Undefined variable $objeto
+ [24-11-2024 02:24:08] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\FacturaDModel.php - line: 56 - Message: Undefined property: FacturaDModel::$pusher
+ 

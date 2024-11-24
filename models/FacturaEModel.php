@@ -83,9 +83,10 @@ class FacturaEModel {
                 WHERE e.IdUsuario = $IdUsuario
                 AND e.IdEstado != 6
                 GROUP BY e.IdFacturaE";
+         $IdFacturaE = $this->enlace->executeSQL($Sql);
 
-         return $IdFacturaE = $this->enlace->executeSQL($Sql);
          
+        return $IdFacturaE;
 
         } catch (Exception $e) {
             handleException($e);
@@ -103,21 +104,13 @@ class FacturaEModel {
                      VALUES ('$objeto->Fecha', '$objeto->IdUsuario', '$objeto->IdCategoriaEntrega', 
                               '$objeto->IdMetodoPago', '$objeto->PrecioVenta', '$objeto->IdEstado')";
                               // Ejecutar y obtener el ID de la factura
-                              $IdFacturaE = $this->enlace->executeSQL_DML_last($vSql);
 
-            if($this->pusher){
-                $this->pusher->trigger('canal-facturas', 'evento-nueva-factura', [
-                    'message' => 'Factura',
-                    'Factura' => [
-                        'IdFacturaE' => $IdFacturaE,
-                        'IdEstado' => $objeto->IdEstado
-                    ]
-                ]);
-            }else{
-                throw new Exception('La instancia de Pusher no está inicializada');
-            }
+                      $IdFacturaE = $this->enlace->executeSQL_DML_last($vSql);
 
-            return $IdFacturaE; 
+                      $facturaD = new FacturaDModel();
+                      $facturaD -> CrearFacturaDetalle($objeto);
+
+            return $this->get($IdFacturaE); 
             // Hay que crear una funcion para visualizar la factura
     
         } catch (Exception $e) {
@@ -140,7 +133,20 @@ class FacturaEModel {
                             WHERE IdFacturaE = $objeto->IdFacturaE";
 
                     $Resultado = $this->enlace->executeSQL_DML($Sql);
-                      
+
+                    if($this->pusher){
+                        $this->pusher->trigger('canal-facturas', 'evento-nueva-factura', [
+                       'message' => 'factura',
+                       'factura' => [
+                       'IdFacturaE' => $objeto->IdFacturaE,
+                       'IdEstado' => $nuevoEstado
+                       ]
+                   ]);
+   
+               }else{
+   
+                   throw new Exception('La instancia de Pusher no está inicializada');
+               }
                     return $Resultado;
                 default:
                     return false;

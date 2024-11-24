@@ -1,8 +1,10 @@
 <?php
 class FacturaDModel{
     public $enlace;
+    private $pusher;
     public function __construct() {
-        
+
+        $this->pusher = require 'send-event.php';
         $this->enlace=new MySqlConnect();
        
     }
@@ -21,29 +23,15 @@ class FacturaDModel{
 		}
     }
 
-    public function getFacturaD($IdFacturaD){
+    public function getFacturaD($IdFacturaE){
         try {
             //Consulta sql
-			$vSql = "SELECT 
-                    fd.IdFacturaE, 
-                    fd.Precio, 
-                    fd.TotalIVA, 
-                    fd.Cantidad, 
-                    p.Nombre AS ProductoNombre, 
-                    c.Nombre AS ComboNombre
-                FROM 
-                    facturaDetalle fd
-                JOIN 
-                    producto p ON p.IdProducto = fd.IdProducto
-                LEFT JOIN 
-                    combo c ON c.IdCombo = fd.IdCombo
-                WHERE 
-                    fd.IdFacturaD = $IdFacturaD;";
+			$vSql = "SELECT * FROM facturadetalle WHERE IdFacturaE = $IdFacturaE;";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ( $vSql);
 			// Retornar el objeto
-			return $vResultado[0];
+			return $vResultado;
 		} catch ( Exception $e ) {
             handleException($e);
 		}
@@ -54,18 +42,33 @@ class FacturaDModel{
     //Mantenimiento Factura Detalle
     public function CrearFacturaDetalle($objeto) {
         try {
-                
+
             foreach ($objeto->FacturaDetalle as $item) {
-                $idProducto = isset($item->IdProducto) ? $item->IdProducto : "NULL";
-                $idCombo = isset($item->IdCombo) ? $item->IdCombo : "NULL";
+                $IdProducto = isset($item->IdProducto) ? $item->IdProducto : "NULL";
+                $IdCombo = isset($item->IdCombo) ? $item->IdCombo : "NULL";
     
                 $sql = "INSERT INTO db_sgp.facturaDetalle
                             (IdFacturaE, IdProducto, IdCombo, Cantidad, Precio, TotalIVA)
                         VALUES
-                            ($objeto->IdFacturaE, $idProducto, $idCombo, $item->Cantidad, $item->Precio, $item->TotalIVA);";
+                            ($objeto->IdFacturaE, $IdProducto, $IdCombo, $item->Cantidad, $item->Precio, $item->TotalIVA);";
                 
-                $this->enlace->executeSQL_DML($sql);
+                $this->enlace->executeSQL_DML_last($sql);
             }
+
+            if($this->pusher){  
+               
+                $this->pusher->trigger('canal-facturas', 'evento-nueva-factura', [
+                    'message' => 'factura',
+                    'factura' => [
+                        'IdFacturaE' => $objeto->IdFacturaE,
+                        'IdEstado' => $objeto->IdEstado
+                       
+                    ]
+                ]);
+            }else{
+                throw new Exception('La instancia de Pusher no está inicializada');
+            }
+
 
             return "Agregado con exito";
     
