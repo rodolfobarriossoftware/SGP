@@ -140,7 +140,7 @@ CREATE TABLE `estadofactura` (
   `IdEstadoFactura` int(11) NOT NULL AUTO_INCREMENT,
   `Nombre` varchar(18) DEFAULT NULL,
   PRIMARY KEY (`IdEstadoFactura`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -149,7 +149,7 @@ CREATE TABLE `estadofactura` (
 
 LOCK TABLES `estadofactura` WRITE;
 /*!40000 ALTER TABLE `estadofactura` DISABLE KEYS */;
-INSERT INTO `estadofactura` VALUES (1,'Pendiente de Pago'),(2,'Aceptada'),(5,'Preparacion'),(6,'Procesando'),(7,'Entregada');
+INSERT INTO `estadofactura` VALUES (1,'Pendiente de Pago'),(2,'Aceptada'),(3,'Preparacion'),(4,'Procesando'),(5,'Entregada');
 /*!40000 ALTER TABLE `estadofactura` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -175,7 +175,7 @@ CREATE TABLE `facturadetalle` (
   CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`),
   CONSTRAINT `facturadetalle_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -184,7 +184,7 @@ CREATE TABLE `facturadetalle` (
 
 LOCK TABLES `facturadetalle` WRITE;
 /*!40000 ALTER TABLE `facturadetalle` DISABLE KEYS */;
-INSERT INTO `facturadetalle` VALUES (1,1,1,NULL,2,10000.00,1300.00),(1,2,8,NULL,1,5000.00,650.00),(2,3,2,NULL,3,12000.00,1560.00),(2,4,NULL,10,1,15000.00,1950.00),(3,5,3,NULL,2,12000.00,1560.00),(3,6,4,NULL,1,6000.00,780.00),(4,7,6,NULL,3,15000.00,1950.00),(4,8,NULL,15,2,20000.00,2600.00);
+INSERT INTO `facturadetalle` VALUES (1,1,NULL,1,1,10000.00,1300.00),(1,2,5,NULL,2,5000.00,650.00),(2,3,NULL,1,1,10000.00,1300.00),(2,4,5,NULL,2,5000.00,650.00),(3,5,NULL,1,1,10000.00,1300.00),(3,6,5,NULL,2,5000.00,650.00),(4,7,NULL,1,1,10000.00,1300.00),(4,8,5,NULL,2,5000.00,650.00),(5,9,NULL,1,1,10000.00,1300.00),(5,10,5,NULL,2,5000.00,650.00),(6,11,NULL,1,1,10000.00,1300.00),(6,12,5,NULL,2,5000.00,650.00),(7,13,NULL,1,1,10000.00,1300.00),(7,14,5,NULL,2,5000.00,650.00),(8,15,NULL,1,1,10000.00,1300.00),(8,16,5,NULL,2,5000.00,650.00),(9,17,NULL,1,1,10000.00,1300.00),(9,18,5,NULL,2,5000.00,650.00),(10,19,NULL,1,1,10000.00,1300.00),(10,20,5,NULL,2,5000.00,650.00),(11,21,NULL,1,1,10000.00,1300.00),(11,22,5,NULL,2,5000.00,650.00);
 /*!40000 ALTER TABLE `facturadetalle` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -212,7 +212,7 @@ CREATE TABLE `facturaencabezado` (
   CONSTRAINT `FkMetodoPago` FOREIGN KEY (`IdMetodoPago`) REFERENCES `metodopago` (`IdMetodo`),
   CONSTRAINT `FkUsuario` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`),
   CONSTRAINT `facturaencabezado_ibfk_2` FOREIGN KEY (`IdCategoriaEntrega`) REFERENCES `metodoentrega` (`IdCategoriaEntrega`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -221,7 +221,7 @@ CREATE TABLE `facturaencabezado` (
 
 LOCK TABLES `facturaencabezado` WRITE;
 /*!40000 ALTER TABLE `facturaencabezado` DISABLE KEYS */;
-INSERT INTO `facturaencabezado` VALUES (1,'2024-11-22',1,1,1,25000.00,2),(2,'2024-11-22',2,2,2,45000.00,2),(3,'2024-11-22',3,1,1,30000.00,2),(4,'2024-11-22',4,2,3,55000.00,2);
+INSERT INTO `facturaencabezado` VALUES (1,'2024-11-22',1,1,1,25000.00,5),(2,'2024-11-22',2,1,1,25000.00,5),(3,'2024-11-22',2,1,1,25000.00,5),(4,'2024-11-22',3,1,1,25000.00,5),(5,'2024-11-22',3,1,1,25000.00,5),(6,'2024-11-22',5,1,1,25000.00,5),(7,'2024-11-22',5,1,1,25000.00,5),(8,'2024-11-22',4,1,1,25000.00,5),(9,'2024-11-22',4,1,1,25000.00,5),(10,'2024-11-22',4,1,1,25000.00,5),(11,'2024-11-22',4,1,1,25000.00,5);
 /*!40000 ALTER TABLE `facturaencabezado` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -675,4 +675,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-22 13:04:10
+-- Dump completed on 2024-11-24 21:09:11
