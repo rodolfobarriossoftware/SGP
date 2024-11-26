@@ -10,7 +10,7 @@ class MetodoPagoModel
     public function all(){
         try {
             
-            $vSql = "SELECT * FROM metodoentrega";
+            $vSql = "SELECT * FROM metodopago";
 			$vResultado = $this->enlace->ExecuteSQL ($vSql);	
 			return $vResultado;
 		} catch (Exception $e) {
