@@ -31,6 +31,19 @@ class facturaE
             handleException($e);
         }
     }
+
+    public function getDetalleFactura($param)
+    {
+
+        try {
+            $response = new Response();
+            $facturaE = new FacturaEModel();
+            $result = $facturaE->getDetalle($param);
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
     
     public function TodasFacturas()
     {

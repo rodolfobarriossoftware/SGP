@@ -1,4 +1,4 @@
-CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
+  CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
 USE `db_sgp`;
 -- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
 --

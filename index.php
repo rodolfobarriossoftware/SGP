@@ -33,6 +33,7 @@ require_once "models/UsuarioModel.php";
 require_once "models/MetodoPagoModel.php";
 require_once "models/TarjetasModel.php";
 require_once "models/ContadorModel.php";
+require_once "models/EstadofacturaModel.php";
 
 /***--- Agregar todos los controladores*/
 require_once "controllers/IngredienteController.php";

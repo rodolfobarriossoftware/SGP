@@ -20,4 +20,10 @@
  [27-11-2024 07:18:43] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 104 - Message: Attempt to read property "IdFacturaE" on null
  [27-11-2024 07:20:30] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 104 - Message: Undefined property: stdClass::$IdFacturaE
  [27-11-2024 07:38:13] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 104 - Message: Undefined property: stdClass::$IdFacturaE
+ [27-11-2024 16:24:23] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 16:24:25] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 16:25:31] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 16:26:09] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 16:26:11] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 16:26:26] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
  

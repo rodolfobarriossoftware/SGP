@@ -54,9 +54,41 @@ class FacturaEModel {
         }
     }
 
+    public function getDetalle($id) {
+        try {
+            $vSql = "SELECT CASE 
+                            WHEN fd.IdProducto IS NOT NULL THEN p.Nombre
+                            WHEN fd.IdCombo IS NOT NULL THEN c.Nombre
+                    END AS Nombre, fd.Precio, fd.Cantidad, (fd.Precio * fd.Cantidad) AS Subtotal,
+                            (fd.TotalIVA * fd.Cantidad) AS Impuesto,
+                            (SELECT SUM(fd2.Precio * fd2.Cantidad) 
+                            FROM facturadetalle fd2 
+                            WHERE fd2.IdFacturaE = fe.IdFacturaE) AS TotalSinImpuestos,
+                            fe.PrecioVenta AS TotalConImpuesto
+                            FROM facturaencabezado fe
+                            JOIN facturadetalle fd ON fe.IdFacturaE = fd.IdFacturaE
+                            LEFT JOIN producto p ON fd.IdProducto = p.IdProducto
+                            LEFT JOIN combo c ON fd.IdCombo = c.IdCombo
+                            WHERE fe.IdFacturaE = $id
+                            GROUP BY fd.IdFacturaD";           
+            
+            $vResultado = $this->enlace->executeSQL($vSql);
+
+            return $vResultado;
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
     //Debo de mostrar todas las facturas para el cocinero o repartidor
         public function TodasFacturas() {
           try {
+
+            $Usuario = new UsuarioModel();
+            $Entrega = new MetodoEntregaModel();
+            $Pago = new MetodoPagoModel();
+            $Estado = new EstadoFacturaModel();
+
             $Sql= "SELECT e.IdFacturaE, DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha, e.IdUsuario, 
                           e.IdCategoriaEntrega, e.IdMetodoPago, e.PrecioVenta, e.IdEstado,
                           SUM(d.Cantidad) AS CantidadTotal
@@ -65,34 +97,83 @@ class FacturaEModel {
                    WHERE e.IdEstado != 5
                    GROUP BY e.IdFacturaE";
 
-            //Hay que mejorar los detalles 
-            return $Resultado = $this->enlace->executeSQL($Sql);
+$vResultado = $this->enlace->executeSQL($Sql);
+    
+if (!empty($vResultado)) {
+    // Iterar sobre todas las facturas en $vResultado
+    foreach ($vResultado as &$factura) {
+        // Usuario
+        $cliente = $Usuario->get($factura->IdUsuario);
+        $factura->Cliente = $cliente;
+
+        // Entrega
+        $entrega = $Entrega->get($factura->IdCategoriaEntrega);
+        $factura->Entrega = $entrega;
+
+        // Pago
+        $pago = $Pago->get($factura->IdMetodoPago);
+        $factura->Pago = $pago;
+
+        // Estado
+        $estado = $Estado->get($factura->IdEstado);
+        $factura->Estado = $estado;
+    }
+}
+
+return $vResultado;
 
           } catch (Exception $e) {
             handleException($e);
           }   
         }
     //Se debe mostrar todos los pedidos de un cliente
-    public function MostrarFacturasCliente($IdUsuario){
+    public function MostrarFacturasCliente($IdUsuario) {
         try {
-            $Sql= "SELECT e.IdFacturaE, DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha,
-                      e.IdUsuario, e.IdCategoriaEntrega, e.IdMetodoPago,
-                      e.PrecioVenta, e.IdEstado,SUM(d.Cantidad) AS CantidadTotal
-                FROM  facturaencabezado e
-                JOIN  facturadetalle d ON e.IdFacturaE = d.IdFacturaE
-                WHERE e.IdUsuario = $IdUsuario
-                AND e.IdEstado != 6
-                GROUP BY e.IdFacturaE";
-         $IdFacturaE = $this->enlace->executeSQL($Sql);
-
-         
-        return $IdFacturaE;
-
+            $Usuario = new UsuarioModel();
+            $Entrega = new MetodoEntregaModel();
+            $Pago = new MetodoPagoModel();
+            $Estado = new EstadoFacturaModel();
+    
+            $Sql = "SELECT e.IdFacturaE, 
+                       DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha, e.IdUsuario, e.IdCategoriaEntrega, e.IdMetodoPago,
+                       e.PrecioVenta, e.IdEstado, SUM(d.Cantidad) AS CantidadTotal
+                    FROM facturaencabezado e
+                    JOIN facturadetalle d ON e.IdFacturaE = d.IdFacturaE
+                    WHERE e.IdUsuario = $IdUsuario
+                    AND e.IdEstado != 6
+                    GROUP BY e.IdFacturaE
+                    ORDER BY e.Fecha ASC";
+    
+            $vResultado = $this->enlace->executeSQL($Sql);
+    
+            if (!empty($vResultado)) {
+                // Iterar sobre todas las facturas en $vResultado
+                foreach ($vResultado as &$factura) {
+                    // Usuario
+                    $cliente = $Usuario->get($factura->IdUsuario);
+                    $factura->Cliente = $cliente;
+    
+                    // Entrega
+                    $entrega = $Entrega->get($factura->IdCategoriaEntrega);
+                    $factura->Entrega = $entrega;
+    
+                    // Pago
+                    $pago = $Pago->get($factura->IdMetodoPago);
+                    $factura->Pago = $pago;
+    
+                    // Estado
+                    $estado = $Estado->get($factura->IdEstado);
+                    $factura->Estado = $estado;
+                }
+            }
+    
+            return $vResultado;
+    
         } catch (Exception $e) {
             handleException($e);
         }
-        
     }
+    
 
 
     //Mantenimiento Factura Encabezado
@@ -118,7 +199,8 @@ class FacturaEModel {
         }
     }
 
-    public function ActualizarEstadoFactura($objeto){
+    public function ActualizarEstadoFactura($objeto)
+    {
         try {
             $estadoActual = $objeto->IdEstado;
             switch ($estadoActual) {
@@ -127,34 +209,42 @@ class FacturaEModel {
                 case 3:
                 case 4:
                     $nuevoEstado = $estadoActual + 1;
-
+    
+                    // Actualizar el estado en la base de datos
                     $Sql = "UPDATE facturaencabezado 
                             SET IdEstado = $nuevoEstado 
                             WHERE IdFacturaE = $objeto->IdFacturaE";
-
                     $Resultado = $this->enlace->executeSQL_DML($Sql);
-
-                    if($this->pusher){
+    
+                    // Obtener el nombre del nuevo estado
+                    $sqlEstado = "SELECT Nombre FROM estadofactura WHERE IdEstadoFactura = $nuevoEstado";
+                    $resultadoConsulta = $this->enlace->executeSQL($sqlEstado);
+                    
+                    // Extraer el nombre del estado del resultado
+                    $nombreEstado = isset($resultadoConsulta[0]['Nombre']) ? $resultadoConsulta[0]['Nombre'] : "Estado desconocido";
+    
+                    if ($this->pusher) {
                         $this->pusher->trigger('canal-facturas', 'evento-nueva-factura', [
-                       'message' => 'factura',
-                       'factura' => [
-                       'IdFacturaE' => $objeto->IdFacturaE,
-                       'IdEstado' => $nuevoEstado
-                       ]
-                   ]);
-   
-               }else{
-   
-                   throw new Exception('La instancia de Pusher no está inicializada');
-               }
+                            'message' => 'factura actualizada',
+                            'factura' => [
+                                'IdFacturaE' => $objeto->IdFacturaE,
+                                'IdEstado' => $nuevoEstado,
+                                'Estado' => [
+                                    'IdEstadoFactura' => $nuevoEstado,
+                                    'Nombre' => $nombreEstado
+                                ]
+                            ]
+                        ]);
+                    }                    
                     return $Resultado;
                 default:
                     return false;
-                    }
-
+            }
         } catch (Exception $e) {
             handleException($e);
-       }
+        }
     }
+    
+    
 }
 
