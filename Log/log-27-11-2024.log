@@ -26,4 +26,9 @@
  [27-11-2024 16:26:09] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
  [27-11-2024 16:26:11] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
  [27-11-2024 16:26:26] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 19:21:03] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 19:21:06] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 19:21:26] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 19:24:41] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
+ [27-11-2024 19:24:43] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Unknown column 'undefined' in 'where clause'
  
