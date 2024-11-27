@@ -1,6 +1,6 @@
-  CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
+CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
 USE `db_sgp`;
--- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: db_sgp
 -- ------------------------------------------------------
@@ -105,6 +105,29 @@ INSERT INTO `combo` VALUES (1,'Desayuno Tico',1,3955.00,3500.00,'Desayuno Tico.p
 UNLOCK TABLES;
 
 --
+-- Table structure for table `contador`
+--
+
+DROP TABLE IF EXISTS `contador`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `contador` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `contador`
+--
+
+LOCK TABLES `contador` WRITE;
+/*!40000 ALTER TABLE `contador` DISABLE KEYS */;
+INSERT INTO `contador` VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20),(21),(22),(23),(24),(25),(26),(27),(28),(29),(30),(31),(32),(33),(34),(35),(36);
+/*!40000 ALTER TABLE `contador` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `estacion`
 --
 
@@ -175,7 +198,7 @@ CREATE TABLE `facturadetalle` (
   CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`),
   CONSTRAINT `facturadetalle_ibfk_2` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`),
   CONSTRAINT `facturadetalle_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
-) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -184,7 +207,7 @@ CREATE TABLE `facturadetalle` (
 
 LOCK TABLES `facturadetalle` WRITE;
 /*!40000 ALTER TABLE `facturadetalle` DISABLE KEYS */;
-INSERT INTO `facturadetalle` VALUES (1,1,NULL,1,1,10000.00,1300.00),(1,2,5,NULL,2,5000.00,650.00),(2,3,NULL,1,1,10000.00,1300.00),(2,4,5,NULL,2,5000.00,650.00),(3,5,NULL,1,1,10000.00,1300.00),(3,6,5,NULL,2,5000.00,650.00),(4,7,NULL,1,1,10000.00,1300.00),(4,8,5,NULL,2,5000.00,650.00),(5,9,NULL,1,1,10000.00,1300.00),(5,10,5,NULL,2,5000.00,650.00),(6,11,NULL,1,1,10000.00,1300.00),(6,12,5,NULL,2,5000.00,650.00),(7,13,NULL,1,1,10000.00,1300.00),(7,14,5,NULL,2,5000.00,650.00),(8,15,NULL,1,1,10000.00,1300.00),(8,16,5,NULL,2,5000.00,650.00),(9,17,NULL,1,1,10000.00,1300.00),(9,18,5,NULL,2,5000.00,650.00),(10,19,NULL,1,1,10000.00,1300.00),(10,20,5,NULL,2,5000.00,650.00),(11,21,NULL,1,1,10000.00,1300.00),(11,22,5,NULL,2,5000.00,650.00);
+INSERT INTO `facturadetalle` VALUES (1,1,NULL,1,1,10000.00,1300.00),(1,2,5,NULL,2,5000.00,650.00),(2,3,NULL,1,1,10000.00,1300.00),(2,4,5,NULL,2,5000.00,650.00),(3,5,NULL,1,1,10000.00,1300.00),(3,6,5,NULL,2,5000.00,650.00),(4,7,NULL,1,1,10000.00,1300.00),(4,8,5,NULL,2,5000.00,650.00),(5,9,NULL,1,1,10000.00,1300.00),(5,10,5,NULL,2,5000.00,650.00),(6,11,NULL,1,1,10000.00,1300.00),(6,12,5,NULL,2,5000.00,650.00),(7,13,NULL,1,1,10000.00,1300.00),(7,14,5,NULL,2,5000.00,650.00),(8,15,NULL,1,1,10000.00,1300.00),(8,16,5,NULL,2,5000.00,650.00),(9,17,NULL,1,1,10000.00,1300.00),(9,18,5,NULL,2,5000.00,650.00),(10,19,NULL,1,1,10000.00,1300.00),(10,20,5,NULL,2,5000.00,650.00),(11,21,NULL,1,1,10000.00,1300.00),(11,22,5,NULL,2,5000.00,650.00),(100,24,5,NULL,2,5000.00,650.00),(100,25,NULL,1,1,10000.00,1300.00),(33,26,4,NULL,1,1500.00,195.00),(33,27,8,NULL,1,500.00,65.00),(33,28,7,NULL,1,500.00,65.00),(33,29,NULL,12,1,3500.00,455.00),(34,30,4,NULL,1,1500.00,195.00),(34,31,8,NULL,1,500.00,65.00),(34,32,7,NULL,1,500.00,65.00),(35,33,4,NULL,2,1500.00,195.00),(35,34,8,NULL,2,500.00,65.00),(36,35,4,NULL,2,1500.00,195.00),(36,36,8,NULL,2,500.00,65.00),(36,37,7,NULL,2,500.00,65.00);
 /*!40000 ALTER TABLE `facturadetalle` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -212,7 +235,7 @@ CREATE TABLE `facturaencabezado` (
   CONSTRAINT `FkMetodoPago` FOREIGN KEY (`IdMetodoPago`) REFERENCES `metodopago` (`IdMetodo`),
   CONSTRAINT `FkUsuario` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`),
   CONSTRAINT `facturaencabezado_ibfk_2` FOREIGN KEY (`IdCategoriaEntrega`) REFERENCES `metodoentrega` (`IdCategoriaEntrega`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -221,7 +244,7 @@ CREATE TABLE `facturaencabezado` (
 
 LOCK TABLES `facturaencabezado` WRITE;
 /*!40000 ALTER TABLE `facturaencabezado` DISABLE KEYS */;
-INSERT INTO `facturaencabezado` VALUES (1,'2024-11-22',1,1,1,25000.00,5),(2,'2024-11-22',2,1,1,25000.00,5),(3,'2024-11-22',2,1,1,25000.00,5),(4,'2024-11-22',3,1,1,25000.00,5),(5,'2024-11-22',3,1,1,25000.00,5),(6,'2024-11-22',5,1,1,25000.00,5),(7,'2024-11-22',5,1,1,25000.00,5),(8,'2024-11-22',4,1,1,25000.00,5),(9,'2024-11-22',4,1,1,25000.00,5),(10,'2024-11-22',4,1,1,25000.00,5),(11,'2024-11-22',4,1,1,25000.00,5);
+INSERT INTO `facturaencabezado` VALUES (1,'2024-11-22',1,1,1,25000.00,5),(2,'2024-11-22',2,1,1,25000.00,5),(3,'2024-11-22',2,1,1,25000.00,5),(4,'2024-11-22',3,1,1,25000.00,5),(5,'2024-11-22',3,1,1,25000.00,5),(6,'2024-11-22',5,1,1,25000.00,5),(7,'2024-11-22',5,1,1,25000.00,5),(8,'2024-11-22',4,1,1,25000.00,5),(9,'2024-11-22',4,1,1,25000.00,5),(10,'2024-11-22',4,1,1,25000.00,5),(11,'2024-11-22',4,1,1,25000.00,5),(12,'2024-11-22',4,1,1,25000.00,1),(33,'2024-11-27',6,1,1,6780.00,5),(34,'2024-11-27',5,1,2,2825.00,3),(35,'2024-11-27',1,2,2,4520.00,2),(36,'2024-11-27',5,2,3,5650.00,2),(100,'2024-11-22',4,1,1,25000.00,5);
 /*!40000 ALTER TABLE `facturaencabezado` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -447,7 +470,7 @@ CREATE TABLE `proceso_preparacion` (
   KEY `IdEstacion` (`IdEstacion`),
   CONSTRAINT `FK_Proceso` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`),
   CONSTRAINT `FK_Proceso2` FOREIGN KEY (`IdEstacion`) REFERENCES `estacion` (`IdEstacion`)
-) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -456,7 +479,7 @@ CREATE TABLE `proceso_preparacion` (
 
 LOCK TABLES `proceso_preparacion` WRITE;
 /*!40000 ALTER TABLE `proceso_preparacion` DISABLE KEYS */;
-INSERT INTO `proceso_preparacion` VALUES (1,1,1,1),(2,1,2,2),(3,1,3,3),(4,1,5,4),(5,1,6,5),(6,2,1,1),(7,2,2,2),(8,2,3,3),(9,2,4,4),(10,2,5,5),(11,3,1,1),(12,3,2,2),(13,3,4,3),(14,3,5,4),(15,3,6,5),(16,4,1,1),(17,4,4,2),(18,4,3,3),(19,4,5,4),(20,5,1,1),(21,5,4,2),(22,5,2,3),(23,5,5,4),(24,6,1,1),(25,6,2,2),(26,6,4,3),(27,6,5,4),(28,6,6,5),(29,7,1,1),(30,7,2,2),(31,7,5,3),(32,7,6,4),(33,8,1,1),(34,8,2,2),(35,8,5,3),(36,9,1,1),(37,9,4,2),(38,9,5,3),(39,10,5,1);
+INSERT INTO `proceso_preparacion` VALUES (1,1,1,1),(2,1,2,2),(3,1,3,3),(4,1,5,4),(5,1,6,5),(6,2,1,1),(7,2,2,2),(8,2,3,3),(9,2,4,4),(10,2,5,5),(11,3,1,1),(12,3,2,2),(13,3,4,3),(14,3,5,4),(15,3,6,5),(16,4,1,1),(17,4,4,2),(18,4,3,3),(19,4,5,4),(20,5,1,1),(21,5,4,2),(22,5,2,3),(23,5,5,4),(24,6,1,1),(25,6,2,2),(26,6,4,3),(27,6,5,4),(28,6,6,5),(29,7,1,1),(30,7,2,2),(31,7,5,3),(32,7,6,4),(33,8,1,1),(34,8,2,2),(35,8,5,3),(36,9,1,1),(37,9,4,2),(38,9,5,3),(39,10,5,1),(40,12,1,1),(41,12,3,2),(42,12,5,3),(43,12,6,4);
 /*!40000 ALTER TABLE `proceso_preparacion` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -582,11 +605,11 @@ CREATE TABLE `tarjetas` (
   `IdUsuario` int(11) DEFAULT NULL,
   `NumeroTarjeta` varchar(16) NOT NULL,
   `NombreTarjeta` varchar(100) DEFAULT NULL,
-  `FechaVencimiento` date DEFAULT NULL,
+  `FechaVencimiento` varchar(5) DEFAULT NULL,
   PRIMARY KEY (`IdTarjeta`),
   KEY `IdUsuario` (`IdUsuario`),
   CONSTRAINT `tarjetas_ibfk_1` FOREIGN KEY (`IdUsuario`) REFERENCES `usuario` (`IdUsuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -595,6 +618,7 @@ CREATE TABLE `tarjetas` (
 
 LOCK TABLES `tarjetas` WRITE;
 /*!40000 ALTER TABLE `tarjetas` DISABLE KEYS */;
+INSERT INTO `tarjetas` VALUES (1,1,'1234567890123456','Visa','02/28'),(2,2,'1234567890123456','Mastercard','03/28'),(3,3,'1234567890123456','American Expresess','04/28'),(4,4,'1234567890123456','Visa','05/28'),(5,5,'1234567890123456','Mastercard','06/28'),(6,6,'1234567890123456','American Express','07/28');
 /*!40000 ALTER TABLE `tarjetas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -675,4 +699,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-24 21:09:11
+-- Dump completed on 2024-11-27 13:52:57
