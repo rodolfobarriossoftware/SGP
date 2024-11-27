@@ -214,28 +214,20 @@ return $vResultado;
                     $Sql = "UPDATE facturaencabezado 
                             SET IdEstado = $nuevoEstado 
                             WHERE IdFacturaE = $objeto->IdFacturaE";
+
                     $Resultado = $this->enlace->executeSQL_DML($Sql);
-    
-                    // Obtener el nombre del nuevo estado
-                    $sqlEstado = "SELECT Nombre FROM estadofactura WHERE IdEstadoFactura = $nuevoEstado";
-                    $resultadoConsulta = $this->enlace->executeSQL($sqlEstado);
-                    
-                    // Extraer el nombre del estado del resultado
-                    $nombreEstado = isset($resultadoConsulta[0]['Nombre']) ? $resultadoConsulta[0]['Nombre'] : "Estado desconocido";
-    
+
                     if ($this->pusher) {
                         $this->pusher->trigger('canal-facturas', 'evento-nueva-factura', [
-                            'message' => 'factura actualizada',
+                            'message' => 'factura',
                             'factura' => [
                                 'IdFacturaE' => $objeto->IdFacturaE,
-                                'IdEstado' => $nuevoEstado,
-                                'Estado' => [
-                                    'IdEstadoFactura' => $nuevoEstado,
-                                    'Nombre' => $nombreEstado
-                                ]
+                                'IdEstado' => $nuevoEstado
                             ]
                         ]);
-                    }                    
+                    } else {
+                        throw new Exception('La instancia de Pusher no está inicializada');
+                    }                   
                     return $Resultado;
                 default:
                     return false;
