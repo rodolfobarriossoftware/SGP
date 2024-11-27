@@ -1,0 +1,23 @@
+[27-11-2024 04:07:13] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 04:38:50] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 05:11:15] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 05:11:41] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 05:43:35] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 05:56:30] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 05:59:42] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 06:08:42] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 06:09:03] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 06:15:12] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: Cannot add or update a child row: a foreign key constraint fails (`db_sgp`.`facturadetalle`, CONSTRAINT `facturadetalle_ibfk_1` FOREIGN KEY (`IdFacturaE`) REFERENCES `facturaencabezado` (`IdFacturaE`))
+ [27-11-2024 06:20:42] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 06:21:31] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 06:49:16] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 06:57:10] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 07:03:01] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 07:03:37] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 07:07:42] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 07:08:04] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 47 - Message: Attempt to read property "num_rows" on bool
+ [27-11-2024 07:18:26] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 104 - Message: Undefined property: stdClass::$IdFacturaE
+ [27-11-2024 07:18:43] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 104 - Message: Attempt to read property "IdFacturaE" on null
+ [27-11-2024 07:20:30] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 104 - Message: Undefined property: stdClass::$IdFacturaE
+ [27-11-2024 07:38:13] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 104 - Message: Undefined property: stdClass::$IdFacturaE
+ 

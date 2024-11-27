@@ -99,9 +99,9 @@ class FacturaEModel {
     public function CrearFacturaEncabezado($objeto) {
         try {
                 
-            $vSql = "INSERT INTO facturaencabezado (Fecha, IdUsuario, IdCategoriaEntrega,
+            $vSql = "INSERT INTO facturaencabezado (IdFacturaE, Fecha, IdUsuario, IdCategoriaEntrega,
                                                     IdMetodoPago, PrecioVenta, IdEstado)
-                     VALUES ('$objeto->Fecha', '$objeto->IdUsuario', '$objeto->IdCategoriaEntrega', 
+                     VALUES ($objeto->IdFacturaE,'$objeto->Fecha', '$objeto->IdUsuario', '$objeto->IdCategoriaEntrega', 
                               '$objeto->IdMetodoPago', '$objeto->PrecioVenta', '$objeto->IdEstado')";
                               // Ejecutar y obtener el ID de la factura
 
