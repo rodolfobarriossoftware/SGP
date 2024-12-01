@@ -1,6 +1,6 @@
 CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
 USE `db_sgp`;
--- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: db_sgp
 -- ------------------------------------------------------
@@ -52,15 +52,18 @@ CREATE TABLE `cocina` (
   `IdCocina` int(11) NOT NULL AUTO_INCREMENT,
   `IdFacturaD` int(11) DEFAULT NULL,
   `IdEstacion` int(11) DEFAULT NULL,
+  `IdCombo` int(11) DEFAULT NULL,
   `IdProducto` int(11) DEFAULT NULL,
   `Cantidad` int(11) DEFAULT NULL,
   PRIMARY KEY (`IdCocina`),
   KEY `IdFacturaD` (`IdFacturaD`),
   KEY `IdEstacion` (`IdEstacion`),
   KEY `IdProducto` (`IdProducto`),
+  KEY `IdCombo` (`IdCombo`),
   CONSTRAINT `cocina_ibfk_1` FOREIGN KEY (`IdFacturaD`) REFERENCES `facturadetalle` (`IdFacturaD`),
   CONSTRAINT `cocina_ibfk_2` FOREIGN KEY (`IdEstacion`) REFERENCES `estacion` (`IdEstacion`),
-  CONSTRAINT `cocina_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
+  CONSTRAINT `cocina_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`),
+  CONSTRAINT `cocina_ibfk_4` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -699,4 +702,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-27 13:52:57
+-- Dump completed on 2024-11-30 20:27:18

@@ -34,6 +34,7 @@ require_once "models/MetodoPagoModel.php";
 require_once "models/TarjetasModel.php";
 require_once "models/ContadorModel.php";
 require_once "models/EstadofacturaModel.php";
+require_once "models/CocinaModel.php";
 
 /***--- Agregar todos los controladores*/
 require_once "controllers/IngredienteController.php";
@@ -50,6 +51,7 @@ require_once "controllers/UsuarioController.php";
 require_once "controllers/MetodoPagoController.php";
 require_once "controllers/TarjetasController.php";
 require_once "controllers/ContadorController.php";
+require_once "controllers/CocinaController.php";
 
 //Enrutador
 require_once "routes/RoutesController.php";
