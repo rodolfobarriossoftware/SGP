@@ -52,4 +52,17 @@ class reportes
         }
     }
 
+    //Pedidos 
+    public function VistaCantidadPedidosPorEstado()
+    {
+        try {
+            $response = new Response();
+            $reporte = new ReporteModel();
+            $result = $reporte->VistaCantidadPedidosPorEstado();
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
 }
