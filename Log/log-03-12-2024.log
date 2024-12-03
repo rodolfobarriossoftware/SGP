@@ -1,0 +1,17 @@
+[03-12-2024 19:37:57] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ exist
+ [03-12-2024 19:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ [03-12-2024 19:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:42:23] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:42:24] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:42:24] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:42:37] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:44:02] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:44:19] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ 

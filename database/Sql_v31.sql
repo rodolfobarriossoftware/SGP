@@ -678,19 +678,33 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (1,1,'cliente@example.com','cliente123','Carlos','Gómez','López','San José, Costa Rica'),(2,2,'maria@example.com','maria2023','María','Fernández','Hernández','Heredia, Costa Rica'),(3,3,'juan@example.com','juanpass','Juan','Pérez','Vargas','Alajuela, Costa Rica'),(4,1,'ana@example.com','anaSecure','Ana','Jiménez','Salas','Cartago, Costa Rica'),(5,1,'jose@example.com','jose1234','José','Ramírez','Campos','Puntarenas, Costa Rica'),(6,4,'admin@example.com','adminSecure','Junana','Pereira','Salas','Limon, Costa Rica');
+INSERT INTO `usuario` VALUES (1,1,'cliente@example.com','cliente123','Carlos','Gómez','López','San José, Costa Rica'),(2,2,'maria@example.com','maria2023','María','Fernández','Hernández','Heredia, Costa Rica'),(3,3,'juan@example.com','juanpass','Juan','Pérez','Vargas','Alajuela, Costa Rica'),(4,1,'ana@example.com','anaSecure','Ana','Jiménez','Salas','Cartago, Costa Rica'),(5,1,'jose@example.com','jose1234','José','Ramírez','Campos','Puntarenas, Costa Rica'),(6,4,'admin@example.com','adminSecure','Junana','Pereira','Salas','Limon, Costa Rica'),(11111111,4,'ErSolisno@example.com','$2y$10$6hOnISn0n','Ericka','Solis','Nomeacuerdo','Alajuela,Grecia'),(118460089,4,'kebarriosca@example.com','$2y$10$f3xa2VLLf','Kendal','Barrios','Calderon','Alajuela,Guacima');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
--- Temporary view structure for view `vistacombosmascomprados`
+-- Temporary view structure for view `vistacantidadpedidosporestado`
 --
 
-DROP TABLE IF EXISTS `vistacombosmascomprados`;
-/*!50001 DROP VIEW IF EXISTS `vistacombosmascomprados`*/;
+DROP TABLE IF EXISTS `vistacantidadpedidosporestado`;
+/*!50001 DROP VIEW IF EXISTS `vistacantidadpedidosporestado`*/;
 SET @saved_cs_client     = @@character_set_client;
 /*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `vistacombosmascomprados` AS SELECT 
+/*!50001 CREATE VIEW `vistacantidadpedidosporestado` AS SELECT 
+ 1 AS `IdEstado`,
+ 1 AS `EstadoFactura`,
+ 1 AS `CantidadPedidos`*/;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Temporary view structure for view `vistacombomascomprado`
+--
+
+DROP TABLE IF EXISTS `vistacombomascomprado`;
+/*!50001 DROP VIEW IF EXISTS `vistacombomascomprado`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vistacombomascomprado` AS SELECT 
  1 AS `IdCombo`,
  1 AS `Nombre`,
  1 AS `TotalCantidadVendida`*/;
@@ -711,14 +725,14 @@ SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = @saved_cs_client;
 
 --
--- Temporary view structure for view `vistaproductosmascomprados`
+-- Temporary view structure for view `vistaproductomascomprado`
 --
 
-DROP TABLE IF EXISTS `vistaproductosmascomprados`;
-/*!50001 DROP VIEW IF EXISTS `vistaproductosmascomprados`*/;
+DROP TABLE IF EXISTS `vistaproductomascomprado`;
+/*!50001 DROP VIEW IF EXISTS `vistaproductomascomprado`*/;
 SET @saved_cs_client     = @@character_set_client;
 /*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `vistaproductosmascomprados` AS SELECT 
+/*!50001 CREATE VIEW `vistaproductomascomprado` AS SELECT 
  1 AS `IdProducto`,
  1 AS `Nombre`,
  1 AS `TotalCantidadVendida`*/;
@@ -747,10 +761,10 @@ SET character_set_client = @saved_cs_client;
 --
 
 --
--- Final view structure for view `vistacombosmascomprados`
+-- Final view structure for view `vistacantidadpedidosporestado`
 --
 
-/*!50001 DROP VIEW IF EXISTS `vistacombosmascomprados`*/;
+/*!50001 DROP VIEW IF EXISTS `vistacantidadpedidosporestado`*/;
 /*!50001 SET @saved_cs_client          = @@character_set_client */;
 /*!50001 SET @saved_cs_results         = @@character_set_results */;
 /*!50001 SET @saved_col_connection     = @@collation_connection */;
@@ -759,7 +773,25 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
-/*!50001 VIEW `vistacombosmascomprados` AS select `c`.`IdCombo` AS `IdCombo`,`c`.`Nombre` AS `Nombre`,sum(`fd`.`Cantidad`) AS `TotalCantidadVendida` from (`facturadetalle` `fd` join `combo` `c` on(`fd`.`IdCombo` = `c`.`IdCombo`)) group by `c`.`IdCombo`,`c`.`Nombre` order by sum(`fd`.`Cantidad`) desc */;
+/*!50001 VIEW `vistacantidadpedidosporestado` AS select `ef`.`IdEstadoFactura` AS `IdEstado`,`ef`.`Nombre` AS `EstadoFactura`,count(`fe`.`IdFacturaE`) AS `CantidadPedidos` from (`estadofactura` `ef` left join `facturaencabezado` `fe` on(`fe`.`IdEstado` = `ef`.`IdEstadoFactura`)) group by `ef`.`IdEstadoFactura`,`ef`.`Nombre` order by `ef`.`IdEstadoFactura` */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vistacombomascomprado`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vistacombomascomprado`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50001 VIEW `vistacombomascomprado` AS select `c`.`IdCombo` AS `IdCombo`,`c`.`Nombre` AS `Nombre`,sum(`fd`.`Cantidad`) AS `TotalCantidadVendida` from (`facturadetalle` `fd` join `combo` `c` on(`fd`.`IdCombo` = `c`.`IdCombo`)) group by `c`.`IdCombo`,`c`.`Nombre` order by sum(`fd`.`Cantidad`) desc limit 3 */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -783,10 +815,10 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = @saved_col_connection */;
 
 --
--- Final view structure for view `vistaproductosmascomprados`
+-- Final view structure for view `vistaproductomascomprado`
 --
 
-/*!50001 DROP VIEW IF EXISTS `vistaproductosmascomprados`*/;
+/*!50001 DROP VIEW IF EXISTS `vistaproductomascomprado`*/;
 /*!50001 SET @saved_cs_client          = @@character_set_client */;
 /*!50001 SET @saved_cs_results         = @@character_set_results */;
 /*!50001 SET @saved_col_connection     = @@collation_connection */;
@@ -795,7 +827,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET collation_connection      = utf8mb4_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
-/*!50001 VIEW `vistaproductosmascomprados` AS select `p`.`IdProducto` AS `IdProducto`,`p`.`Nombre` AS `Nombre`,sum(`fd`.`Cantidad`) AS `TotalCantidadVendida` from (`facturadetalle` `fd` join `producto` `p` on(`fd`.`IdProducto` = `p`.`IdProducto`)) group by `p`.`IdProducto`,`p`.`Nombre` order by sum(`fd`.`Cantidad`) desc */;
+/*!50001 VIEW `vistaproductomascomprado` AS select `p`.`IdProducto` AS `IdProducto`,`p`.`Nombre` AS `Nombre`,sum(`fd`.`Cantidad`) AS `TotalCantidadVendida` from (`facturadetalle` `fd` join `producto` `p` on(`fd`.`IdProducto` = `p`.`IdProducto`)) group by `p`.`IdProducto`,`p`.`Nombre` order by sum(`fd`.`Cantidad`) desc limit 3 */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -827,4 +859,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-30 19:19:12
+-- Dump completed on 2024-12-03 12:54:24
