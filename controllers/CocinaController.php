@@ -16,7 +16,7 @@ class cocina
             handleException($e);
         }
     }
-    public function getFacturaE($param)
+    public function getCocina($param)
     {
 
         try {
@@ -32,25 +32,25 @@ class cocina
         }
     }
 
-    public function getCocinaProductos($param)
+    public function getFacturaProductos($param)
     {
 
         try {
             $response = new Response();
             $cocina = new CocinaModel();
-            $result = $cocina->getCocinaProductos($param);
+            $result = $cocina->getFacturaProductos($param);
             $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);
         }
     }
     
-    public function TodasFacturas()
+    public function TodosPedidos()
     {
         try {
             $response = new Response();
-            $facturaE = new FacturaEModel();
-            $result = $facturaE->TodasFacturas();
+            $cocina = new CocinaModel();
+            $result = $cocina->TodosPedidos();
             $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);
@@ -58,12 +58,12 @@ class cocina
     }
 
 
-    public function MostrarFacturaCliente($param)
+    public function MostrarPedido($param)
     {
         try {
             $response = new Response();
-            $facturaE = new FacturaEModel();
-            $result = $facturaE->MostrarFacturasCliente($param);
+            $cocina = new CocinaModel();
+            $result = $cocina->MostrarPedido($param);
             $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);
@@ -71,7 +71,7 @@ class cocina
     }
 
     //Mantenimiento Factura
-    public function CrearFactura()
+    public function CrearCocina()
     {
         try {
             $request = new Request();
@@ -79,9 +79,9 @@ class cocina
             //Obtener json enviado
             $inputJSON = $request->getJSON();
             //Instancia del modelo
-            $facturaE = new FacturaEModel($inputJSON);
+            $cocina = new CocinaModel($inputJSON);
             //Acción del modelo a ejecutar
-            $result = $facturaE->CrearFacturaEncabezado($inputJSON);
+            $result = $cocina->CrearCocina($inputJSON);
             //Dar respuesta
             $response->toJSON($result);
         } catch (Exception $e) {
@@ -89,14 +89,14 @@ class cocina
         }
     }
 
-    public function ActualizarEstadoFactura()
+    public function ActualizarEstadoCocina()
     {
         try {
             $request = new Request();
             $response = new Response();
             $inputJSON = $request->getJSON();
-            $facturaE = new FacturaEModel($inputJSON);
-            $result = $facturaE->ActualizarEstadoFactura($inputJSON);
+            $cocina = new CocinaModel($inputJSON);
+            $result = $cocina->ActualizarEstadoCocina($inputJSON);
             $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);

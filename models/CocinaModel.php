@@ -23,7 +23,7 @@ class CocinaModel{
 		}
     }
 
-    public function getCocina($IdCocina){
+    public function get($IdCocina){
         try {
             //Consulta sql
 			$vSql = "SELECT * FROM cocina WHERE IdCocina = $IdCocina;";
@@ -37,36 +37,42 @@ class CocinaModel{
 		}
     }
 
-    public function getCocinaProductos($IdCocina) {
+    public function getFacturaProductos($IdFacturaD) {
         try {
             // Consulta SQL para obtener los productos de la cocina
             $vSql = "SELECT 
-            c.IdProducto, 
-            c.IdCombo, 
-            p.Nombre AS NombreProducto
+                        fd.IdProducto, 
+                        fd.IdCombo, 
+                        fd.Cantidad 
+             /**        p.Nombre AS NombreProducto */ 
          FROM 
-            cocina c
-         LEFT JOIN 
-            producto p ON c.IdProducto = p.IdProducto
+                    facturaDetalle fd
+      /**    LEFT JOIN 
+                producto p ON fd.IdProducto = p.IdProducto*/
          WHERE 
-            c.IdCocina = $IdCocina;";
+                fd.IdFacturaD = $IdFacturaD;";
             
             // Ejecutar la consulta
             $vResultado = $this->enlace->ExecuteSQL($vSql);
-    
-            // Asegúrate de convertir el resultado a un array asociativo
+
             $vResultado = json_decode(json_encode($vResultado), true);
     
             $productosFinales = [];
     
             foreach ($vResultado as $producto) {
-                if (!empty($producto['IdCombo'])) { // Verificar si IdCombo no está vacío
-                    // Si es un combo, llamar a getProductosCombo para obtener los productos del combo
+                if (!empty($producto['IdCombo'])) {
                     $productosCombo = $this->getProductosCombo($producto['IdCombo']);
-                    $productosFinales = array_merge($productosFinales, $productosCombo[0]);
+                    foreach ($productosCombo as $comboProducto) {
+                        $productosFinales[] = [
+                            'IdProducto' => $comboProducto['IdProducto'],
+                            'Cantidad' => ($comboProducto['Cantidad'] ?? 1) * $producto['Cantidad'] // Validar cantidad y multiplicar
+                        ];
+                    }
                 } else {
-                     // Si no es un combo, agregar directamente el producto
-                    $productosFinales[] = ['Producto' => $producto['NombreProducto']];
+                    $productosFinales[] = [
+                        'IdProducto' => $producto['IdProducto'],
+                        'Cantidad' => $producto['Cantidad']
+                    ];
                 }
             }
     
@@ -81,56 +87,61 @@ class CocinaModel{
         try {
             // Consulta SQL para obtener los productos del combo
             $SqlProductos = "SELECT 
-                                p.Nombre AS Producto
-                             FROM 
-                                producto_combo pc
-                             JOIN 
-                                producto p ON pc.IdProducto = p.IdProducto
-                             WHERE 
-                                pc.IdCombo = $IdCombo";
+                            pc.IdProducto
+                        FROM 
+                            producto_combo pc
+                        WHERE 
+                            pc.IdCombo = $IdCombo";
     
             $Productos = $this->enlace->ExecuteSQL($SqlProductos);
-            $Resultado[0] = $Productos ?: [];
-    
-            // Retornar el objeto
-            return $Resultado;
+            return json_decode(json_encode($Productos), true);
+
         } catch (Exception $e) {
             handleException($e);
         }
     }
-    
-    //Mantenimiento Factura Detalle
+
+   
+
     public function CrearCocina($objeto) {
         try {
-
-            foreach ($objeto->Cocina as $item) {
-                $IdProducto = isset($item->IdProducto) ? $item->IdProducto : "NULL";
-                $IdCombo = isset($item->IdCombo) ? $item->IdCombo : "NULL";
+            // Obtener todos los productos (individuales y de combos) de la factura
+            $productos = $this->getFacturaProductos($objeto->IdFacturaD);
     
-                $sql = "INSERT INTO db_sgp.cocina
-                            (IdFacturaD, IdEstacion, IdCombo, IdProducto, Cantidad)
-                        VALUES
-                            ($objeto->IdFacturaE, $objeto->IdEstacion, $IdCombo, $IdProducto, $item->Cantidad);";
-                
-                $this->enlace->executeSQL_DML_last($sql);
+            foreach ($productos as $producto) {
+                $estacionModel = new EstacionModel(); 
+                $estaciones = $estacionModel->getEstacion($producto['IdProducto']);
+
+                $estaciones = json_decode(json_encode($estaciones), true);
+
+                // Manejar acceso seguro
+            if (!empty($estaciones) && isset($estaciones[0]['IdEstacion'])) {
+                $idEstacionInicial = $estaciones[0]['IdEstacion'];
+            } else {
+                $idEstacionInicial = 1;
             }
 
-            if($this->pusher){  
-               
+                $sql = "INSERT INTO db_sgp.cocina
+                            (IdFacturaD, IdEstacion, IdProducto, Cantidad)
+                        VALUES
+                            ({$objeto->IdFacturaD}, {$idEstacionInicial}, {$producto['IdProducto']}, {$producto['Cantidad']});";
+    
+                $this->enlace->executeSQL_DML_last($sql);
+            }
+    
+            if ($this->pusher) {
                 $this->pusher->trigger('canal-cocinas', 'evento-nueva-cocina', [
                     'message' => 'cocina',
                     'cocina' => [
-                        'IdCocina' => $objeto->IdCocina,
+                        'IdFacturaD' => $objeto->IdFacturaD,
                         'IdEstacion' => $objeto->IdEstacion
-                       
                     ]
                 ]);
-            }else{
+            } else {
                 throw new Exception('La instancia de Pusher no está inicializada');
             }
-
-
-            return "Agregado con exito";
+    
+            return "Agregado con éxito";
     
         } catch (Exception $e) {
             // En caso de error, deshacer la transacción
