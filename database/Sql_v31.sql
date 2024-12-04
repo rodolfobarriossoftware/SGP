@@ -52,19 +52,16 @@ CREATE TABLE `cocina` (
   `IdCocina` int(11) NOT NULL AUTO_INCREMENT,
   `IdFacturaD` int(11) DEFAULT NULL,
   `IdEstacion` int(11) DEFAULT NULL,
-  `IdCombo` int(11) DEFAULT NULL,
   `IdProducto` int(11) DEFAULT NULL,
   `Cantidad` int(11) DEFAULT NULL,
   PRIMARY KEY (`IdCocina`),
   KEY `IdFacturaD` (`IdFacturaD`),
   KEY `IdEstacion` (`IdEstacion`),
   KEY `IdProducto` (`IdProducto`),
-  KEY `IdCombo` (`IdCombo`),
   CONSTRAINT `cocina_ibfk_1` FOREIGN KEY (`IdFacturaD`) REFERENCES `facturadetalle` (`IdFacturaD`),
   CONSTRAINT `cocina_ibfk_2` FOREIGN KEY (`IdEstacion`) REFERENCES `estacion` (`IdEstacion`),
-  CONSTRAINT `cocina_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`),
-  CONSTRAINT `cocina_ibfk_4` FOREIGN KEY (`IdCombo`) REFERENCES `combo` (`IdCombo`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  CONSTRAINT `cocina_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -73,6 +70,7 @@ CREATE TABLE `cocina` (
 
 LOCK TABLES `cocina` WRITE;
 /*!40000 ALTER TABLE `cocina` DISABLE KEYS */;
+INSERT INTO `cocina` VALUES (1,29,1,11,1),(2,29,1,9,1),(3,1,1,7,1),(4,1,1,2,1),(5,2,1,5,2);
 /*!40000 ALTER TABLE `cocina` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -702,4 +700,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-30 20:27:18
+-- Dump completed on 2024-12-04  8:21:52
