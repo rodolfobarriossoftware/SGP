@@ -19,4 +19,17 @@
  [04-12-2024 06:22:22] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'Dec' at line 1
  [04-12-2024 06:42:09] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 2
  [04-12-2024 06:42:25] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 166 - Message: Attempt to read property "Nombre" on null
+ [04-12-2024 06:46:40] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 06:46:41] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 06:47:14] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 06:47:14] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 07:21:20] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 07:21:20] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 08:49:39] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.IdCategoria,
+                 c.Nombre AS CategoriaMenu
+                FR...' at line 6
+ [04-12-2024 09:57:19] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 416 - Message: No se encontró ningún menú con el código proporcionado.
+ [04-12-2024 10:38:21] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 471 - Message: Undefined property: stdClass::$FechaFinal
+ [04-12-2024 11:05:21] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 11:05:22] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
  

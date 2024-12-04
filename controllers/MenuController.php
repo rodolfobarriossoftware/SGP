@@ -117,9 +117,20 @@ class menu
         }
     }
 
-        //Mantenimientos
-    
-        public function DetalleMenu($IdMenu)
+
+    public function getMenuSeleccionado($param){
+        try {
+            $response = new Response();
+            $caja = new MenuModel();
+            $result = $caja->getMenuSeleccionado($param);
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException("No se encontro el archivo \n"+$e);
+        }
+    }
+
+     
+   public function DetalleMenu($IdMenu)
         {
             try {
                 $response = new Response();

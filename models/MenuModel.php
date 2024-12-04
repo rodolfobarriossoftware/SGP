@@ -394,6 +394,66 @@ public function getMenuCompleto()
 }
 
 
+
+//Menu seleccionado
+public function getMenuSeleccionado($Codigo)
+{
+    try {
+        $vSQL = "SELECT m.Codigo,
+                 m.FechaInicio,
+                 m.FechaFinal,
+                 m.HoraInicio,
+                 m.HoraFinal,
+                 m.IdCategoria,
+                 c.Nombre AS CategoriaMenu
+                FROM menu m
+                JOIN menucategoria c ON m.IdCategoria = c.IdCategoria
+                WHERE m.Codigo = '$Codigo';";
+        
+        $menu = $this->enlace->executeSQL($vSQL);
+        
+        if (!is_array($menu) || empty($menu)) {
+            throw new Exception("No se encontró ningún menú con el código proporcionado.");
+        }
+
+        $menu = $menu[0]; // Obtener el primer registro
+
+        // Inicializar los arreglos de productos y combos
+        $menu->Productos = [];
+        $menu->Combos = [];
+
+        // Obtener los productos asociados al menú
+        $vSQLProductos = "SELECT p.*
+                          FROM menu_producto mp
+                          JOIN producto p ON mp.IdProducto = p.IdProducto
+                          WHERE mp.Codigo = '$Codigo'";
+        
+        $productosMenu = $this->enlace->executeSQL($vSQLProductos);
+
+        if (is_array($productosMenu) && !empty($productosMenu)) {
+            $menu->Productos = $productosMenu; // Asignar directamente los productos
+        }
+
+        // Obtener los combos asociados al menú
+        $vSQLCombo = "SELECT c.*
+                      FROM menu_combo mc
+                      JOIN combo c ON mc.IdCombo = c.IdCombo
+                      WHERE mc.Codigo = '$Codigo'";
+        
+        $combosMenu = $this->enlace->executeSQL($vSQLCombo);
+
+        if (is_array($combosMenu) && !empty($combosMenu)) {
+            $menu->Combos = $combosMenu; // Asignar directamente los combos
+        }
+
+        return $menu;
+
+    } catch (Exception $e) {
+        handleException($e);
+    }
+}
+
+
 public function ActualizarEnlace($objeto)
 {
     try {
