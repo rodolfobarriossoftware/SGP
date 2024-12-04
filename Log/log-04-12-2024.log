@@ -38,4 +38,6 @@
  [04-12-2024 19:46:01] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 464 - Message: Attempt to read property "FechaInicio" on null
  [04-12-2024 19:47:44] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 465 - Message: Undefined property: stdClass::$FechaFinal
  [04-12-2024 19:50:06] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 465 - Message: Undefined property: stdClass::$FechaFinal
+ [04-12-2024 21:53:58] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 75 - Message: El resultado no es iterable.
+ [04-12-2024 21:53:58] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 75 - Message: El resultado no es iterable.
  

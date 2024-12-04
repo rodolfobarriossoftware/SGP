@@ -55,30 +55,24 @@ class CocinaModel{
                         fe.IdUsuario, 
                         DATE_FORMAT(fe.Fecha, '%d/%m/%Y') AS FechaFactura
                     FROM cocina c
-                    JOIN estacion e ON c.IdEstacion = e.IdEstacion
-                    JOIN producto p ON c.IdProducto = p.IdProducto
-                    JOIN facturadetalle fd ON c.IdFacturaD = fd.IdFacturaD
-                    JOIN facturaencabezado fe ON fd.IdFacturaE = fe.IdFacturaE
-                    WHERE fe.IdEstado != 5
+                    LEFT JOIN estacion e ON c.IdEstacion = e.IdEstacion
+                    LEFT JOIN producto p ON c.IdProducto = p.IdProducto
+                    LEFT JOIN facturadetalle fd ON c.IdFacturaD = fd.IdFacturaD
+                    LEFT JOIN facturaencabezado fe ON fd.IdFacturaE = fe.IdFacturaE
+                    WHERE fe.IdEstado IS NULL OR fe.IdEstado != 5
                     ORDER BY c.IdCocina DESC";
     
             $vResultado = $this->enlace->executeSQL($Sql);
     
-            if (!empty($vResultado)) {
-                // Iterar sobre todos los pedidos en el resultado
+            if (is_array($vResultado) || $vResultado instanceof Traversable) {
                 foreach ($vResultado as &$pedido) {
-                    // Usuario (cliente)
-                    $cliente = $Usuario->get($pedido->IdUsuario);
-                    $pedido->Cliente = $cliente;
-    
-                    // Detalle de la estación
-                    $estacion = $Estacion->get($pedido->IdEstacion);
-                    $pedido->Estacion = $estacion;
-    
-                    // Detalle del producto
-                    $producto = $Producto->get($pedido->IdProducto);
-                    $pedido->Producto = $producto;
+                    // Validar datos antes de intentar obtener detalles
+                    $pedido->Cliente = !empty($pedido->IdUsuario) ? $Usuario->get($pedido->IdUsuario) : null;
+                    $pedido->Estacion = !empty($pedido->IdEstacion) ? $Estacion->get($pedido->IdEstacion) : null;
+                    $pedido->Producto = !empty($pedido->IdProducto) ? $Producto->get($pedido->IdProducto) : null;
                 }
+            } else {
+                throw new Exception("El resultado no es iterable.");
             }
     
             return $vResultado;
