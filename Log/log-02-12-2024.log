@@ -1,0 +1,15 @@
+[02-12-2024 02:57:05] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\UsuarioModel.php - line: 145 - Message: Undefined property: stdClass::$contrasenna
+ [02-12-2024 03:01:59] [hila0] error: File: D:\xampp\htdocs\apipanchita\models\UsuarioModel.php - line: 149 - Message: Undefined property: stdClass::$Domicilio
+ [02-12-2024 03:02:36] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '@gmail.com,
+                        $2y$10$yg0vZ9GwvrwMF9rUZVMU3Osus.V43EAqu...' at line 4
+ [02-12-2024 03:05:23] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '@gmail.com,
+                        $2y$10$1aW9sMBAQB4sAEyV.Z/bbuBobApG6yx6j...' at line 4
+ [02-12-2024 04:24:34] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '@example.com,
+                        $2y$10$rw5LY2I9BpdBpO8/H7ln7uYWWHtzOvW...' at line 4
+ [02-12-2024 04:53:09] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '@example.com,
+                        $2y$10$uC/Ygm3pz5BOZFSYvFnWA.Puj3GyBFQ...' at line 4
+ [02-12-2024 04:53:44] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '@example.com,
+                        $2y$10$Pfn2J5skb7fM4X51h0bWTOQo310Qnt0...' at line 4
+ [02-12-2024 05:19:13] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: Duplicate entry '118460089' for key 'PRIMARY'
+ [02-12-2024 05:19:29] [hila0] error: File: D:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 109 - Message: Duplicate entry 'kebarriosca@example.com' for key 'Correo'
+ 

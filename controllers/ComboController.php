@@ -83,17 +83,14 @@ class combo
     public function ActualizarCombo()
     {
     try {
+
         $request = new Request();
         $response = new Response();
-        // Obtener el JSON enviado en la solicitud
         $inputJSON = $request->getJSON();
-        // Crear una instancia del modelo Combo
-        $cm = new ComboModel();
-        // Llamar al método de actualización en el modelo y pasar el objeto JSON
-        $result = $cm->ActualizarEnlace($inputJSON);
-
-        // Devolver la respuesta en formato JSON
-        return $response->toJSON($result);
+        $combo = new ComboModel();
+        $result = $combo->ActualizarCombo($inputJSON);
+        $response->toJSON($result);
+        return $response;
 
     } catch (Exception $e) {
         handleException($e);

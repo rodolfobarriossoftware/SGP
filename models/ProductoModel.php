@@ -12,7 +12,8 @@ class ProductoModel
             //Consulta sql
 			$vSql ="SELECT p.*, cp.Nombre AS Categoria
                     FROM Producto p
-                    JOIN categoriaProducto cp ON p.IdCategoriaProducto = cp.IdCategoriaProducto;";
+                    JOIN categoriaProducto cp ON p.IdCategoriaProducto = cp.IdCategoriaProducto
+                    ORDER BY p.IdProducto";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ($vSql);
@@ -156,55 +157,35 @@ public function DetalleProducto($IdProducto) {
 }
 
 
-public function ActualizarEnlace($objeto)
+public function ActualizarProducto($objeto)
 {
     try {
-        // Eliminar los registros
+      $sql = "UPDATE producto 
+              JOIN iva i ON i.Id = 1
+              SET 
+                producto.Nombre = '$objeto->Nombre',
+                producto.IdCategoriaProducto = $objeto->IdCategoriaProducto ,
+                producto.Imagen = '$objeto->Imagen',
+                producto.Precio = $objeto->Precio,
+                producto.PrecioVenta = $objeto->Precio + ($objeto->Precio * i.Porcentaje),
+                producto.TotalIVA = $objeto->Precio * i.Porcentaje
+              WHERE producto.IdProducto = $objeto->IdProducto";
+        
+        $this->enlace->executeSQL_DML($sql);
+
         $sqlDelete = "DELETE FROM producto_ingrediente WHERE IdProducto = $objeto->IdProducto";
-        $this->enlace->executeSQL_DML($sqlDelete);
+        $this->enlace->executeSQL_DML($sqlDelete);    
 
-        $sqlDelete = "DELETE FROM producto_combo WHERE IdProducto = $objeto->IdProducto";
-        $this->enlace->executeSQL_DML($sqlDelete);
 
-        // Actualizar el producto
-        $vSql = "UPDATE producto
-                SET 
-                    Nombre = '$objeto->Nombre',
-                    IdCategoriaProducto = $objeto->IdCategoriaProducto,
-                    Imagen = '$objeto->Imagen',
-                    Precio = $objeto->Precio,
-                    PrecioVenta = $objeto->PrecioVenta,
-                    TotalIVA = $objeto->PrecioVenta
-                WHERE IdProducto = $objeto->IdProducto;";
-
-        //Obtener ultimo insert
-        $vResultado = $this->enlace->executeSQL_DML($vSql);
-
-        // Insertar los nuevos ingredientes en producto_ingrediente
         foreach ($objeto->Ingredientes as $item) {
-            $sqlInsert = "INSERT INTO producto_ingrediente (IdProducto, IdIngrediente)
-                          VALUES ($objeto->IdProducto, $item->IdIngrediente)";
-            $this->enlace->executeSQL_DML($sqlInsert);
+            $sql="INSERT INTO producto_ingrediente (IdProducto, IdIngrediente)
+                  VALUES ($objeto->IdProducto, $item->IdIngrediente);";
+            $this->enlace->executeSQL_DML($sql);
         }
-
-        // Consultar el producto completo actualizado
-    $sqlProducto = "SELECT * FROM producto WHERE IdProducto = $objeto->IdProducto";
-    $producto = $this->enlace->executeSQL($sqlProducto);
-
-    // Consultar los ingredientes actualizados del producto
-    $sqlIngredientes = "SELECT pi.IdIngrediente, i.Nombre AS Ingrediente 
-                        FROM producto_ingrediente pi
-                        INNER JOIN ingrediente i ON pi.IdIngrediente = i.IdIngrediente
-                        WHERE pi.IdProducto = $objeto->IdProducto";
-    $ingredientes = $this->enlace->executeSQL($sqlIngredientes);
-
-    // Retornar el producto actualizado con sus ingredientes
-    return [
-        'Producto' => $producto[0], 
-        'Ingredientes' => $ingredientes
-    ];
-} catch (Exception $e) {
-    handleException($e);
+        return $this->get($objeto->IdProducto);
+    } catch (Exception $e) {
+        handleException($e);
+    }
 }
-}
+
 }

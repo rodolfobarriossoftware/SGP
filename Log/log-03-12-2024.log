@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [03-12-2024 17:38:06] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 67 - Message: Undefined array key "IdProducto"
  [03-12-2024 17:41:11] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 67 - Message: Undefined array key "IdProducto"
  [03-12-2024 17:41:42] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 67 - Message: Undefined array key "IdProducto"
@@ -7,4 +8,30 @@
  [03-12-2024 21:26:54] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 117 - Message: Undefined array key "IdEstacion"
  [03-12-2024 21:27:56] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 117 - Message: Attempt to read property "IdEstacion" on array
  [03-12-2024 21:29:12] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 117 - Message: Undefined array key "IdEstacion"
+=======
+[03-12-2024 19:37:57] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ exist
+ [03-12-2024 19:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ [03-12-2024 19:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:42:23] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:42:24] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:42:24] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:42:37] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:43:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistaproductomascomprado' doesn't exist
+ [03-12-2024 19:44:02] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 19:44:19] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
+ [03-12-2024 21:56:16] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
+ [03-12-2024 21:56:45] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 139 - Message: Attempt to read property "IdCombo" on null
+ [03-12-2024 22:04:10] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
+ [03-12-2024 22:04:22] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 139 - Message: Attempt to read property "IdCombo" on null
+ [03-12-2024 22:05:10] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
+ [03-12-2024 22:05:34] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
+ [03-12-2024 23:16:38] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
+ [03-12-2024 23:36:38] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
+>>>>>>> edf70733a0f219a9917e6c5da94ce8bc63484a97
  
