@@ -37,6 +37,106 @@ class CocinaModel{
 		}
     }
 
+    public function TodosPedidos() {
+        try {
+            $Usuario = new UsuarioModel();
+            $Estacion = new EstacionModel();
+            $Producto = new ProductoModel(); // Asegúrate de tener este modelo implementado
+    
+            // Consulta SQL para obtener todos los pedidos en la tabla 'cocina'
+            $Sql = "SELECT 
+                        c.IdCocina, 
+                        c.IdFacturaD, 
+                        c.IdEstacion, 
+                        c.IdProducto, 
+                        c.Cantidad, 
+                        e.Nombre AS NombreEstacion, 
+                        p.Nombre AS NombreProducto, 
+                        fe.IdUsuario, 
+                        DATE_FORMAT(fe.Fecha, '%d/%m/%Y') AS FechaFactura
+                    FROM cocina c
+                    JOIN estacion e ON c.IdEstacion = e.IdEstacion
+                    JOIN producto p ON c.IdProducto = p.IdProducto
+                    JOIN facturadetalle fd ON c.IdFacturaD = fd.IdFacturaD
+                    JOIN facturaencabezado fe ON fd.IdFacturaE = fe.IdFacturaE
+                    WHERE fe.IdEstado != 5
+                    ORDER BY c.IdCocina DESC";
+    
+            $vResultado = $this->enlace->executeSQL($Sql);
+    
+            if (!empty($vResultado)) {
+                // Iterar sobre todos los pedidos en el resultado
+                foreach ($vResultado as &$pedido) {
+                    // Usuario (cliente)
+                    $cliente = $Usuario->get($pedido->IdUsuario);
+                    $pedido->Cliente = $cliente;
+    
+                    // Detalle de la estación
+                    $estacion = $Estacion->get($pedido->IdEstacion);
+                    $pedido->Estacion = $estacion;
+    
+                    // Detalle del producto
+                    $producto = $Producto->get($pedido->IdProducto);
+                    $pedido->Producto = $producto;
+                }
+            }
+    
+            return $vResultado;
+    
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+    
+
+    public function MostrarPedido($IdUsuario) {
+        try {
+            $Usuario = new UsuarioModel();
+            $Estacion = new EstacionModel();
+            $Producto = new ProductoModel(); // Supongamos que existe un modelo para manejar los productos
+    
+            // Consulta SQL para obtener los pedidos relacionados con un usuario
+            $Sql = "SELECT 
+                        c.IdCocina, 
+                        c.IdFacturaD, 
+                        c.IdEstacion, 
+                        c.IdProducto, 
+                        c.Cantidad,
+                        e.Nombre AS NombreEstacion, 
+                        p.Nombre AS NombreProducto
+                    FROM cocina c
+                    JOIN estacion e ON c.IdEstacion = e.IdEstacion
+                    JOIN producto p ON c.IdProducto = p.IdProducto
+                    WHERE c.IdFacturaD IN (
+                        SELECT IdFacturaD 
+                        FROM facturadetalle fd
+                        JOIN facturaencabezado fe ON fd.IdFacturaE = fe.IdFacturaE
+                        WHERE fe.IdUsuario = $IdUsuario
+                    )
+                    ORDER BY c.IdCocina DESC";
+    
+            $vResultado = $this->enlace->executeSQL($Sql);
+    
+            if (!empty($vResultado)) {
+                // Agregar detalles adicionales si es necesario
+                foreach ($vResultado as &$pedido) {
+                    // Obtener detalles del usuario
+                    $cliente = $Usuario->get($IdUsuario);
+                    $pedido->Cliente = $cliente;
+    
+                    // Obtener detalles de la estación
+                    $estacion = $Estacion->get($pedido->IdEstacion);
+                    $pedido->Estacion = $estacion;
+                }
+            }
+    
+            return $vResultado;
+    
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
     public function getFacturaProductos($IdFacturaD) {
         try {
             // Consulta SQL para obtener los productos de la cocina
