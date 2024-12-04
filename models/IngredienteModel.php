@@ -10,7 +10,7 @@ class IngredienteModel
     public function all(){
         try {
             //Consulta sql
-			$vSql = "SELECT * FROM Ingrediente;";
+			$vSql = "SELECT * FROM Ingrediente ORDER BY Nombre ASC";
 			
             //Ejecutar la consulta
 			$vResultado = $this->enlace->ExecuteSQL ($vSql);

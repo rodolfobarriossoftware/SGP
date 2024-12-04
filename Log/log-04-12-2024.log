@@ -10,4 +10,13 @@
  [04-12-2024 01:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '1
                        WHERE producto_combo.IdCombo = 0' at line 2
  [04-12-2024 01:42:49] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: Duplicate entry '1-11' for key 'PRIMARY'
+ [04-12-2024 05:38:54] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 176 - Message: Undefined property: stdClass::$PrecioVenta
+ [04-12-2024 05:48:56] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 176 - Message: Undefined property: stdClass::$PrecioVenta
+ [04-12-2024 05:49:05] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 163 - Message: Attempt to read property "IdProducto" on null
+ [04-12-2024 06:01:42] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 176 - Message: Undefined property: stdClass::$IdCombo
+ [04-12-2024 06:08:05] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 181 - Message: Undefined property: stdClass::$IdProducto
+ [04-12-2024 06:22:22] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'Dec' at line 1
+ [04-12-2024 06:22:22] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'Dec' at line 1
+ [04-12-2024 06:42:09] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 87 - Message: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 2
+ [04-12-2024 06:42:25] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ProductoModel.php - line: 166 - Message: Attempt to read property "Nombre" on null
  
