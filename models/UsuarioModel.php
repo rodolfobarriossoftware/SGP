@@ -13,8 +13,7 @@ class UsuarioModel
     public function all(){
         try {
          
-         $vSql = "SELECT * FROM Usuario 
-                     where usuario.IdRol";
+         $vSql = "SELECT * FROM Usuario";
 			
          	$vResultado = $this->enlace->ExecuteSQL ($vSql);
 				
@@ -28,21 +27,11 @@ class UsuarioModel
 	{
 		try {
              
-			$rolM = new RolModel();
-
 			//Consulta sql
 			$vSql = "SELECT * FROM Usuario where IdUsuario = $id";
 			//Ejecutar la consulta
-			$vResultado = $this->enlace->ExecuteSQL($vSql);
-			if ($vResultado) {
-				$vResultado = $vResultado[0];
-				$rol = $rolM->getRolUser($id);
-				$vResultado->rol = $rol;
-				// Retornar el objeto
-				return $vResultado;
-			} else {
-				return null;
-			}
+			$this->enlace->ExecuteSQL($vSql);
+			
 		} catch (Exception $e) {
 			die($e->getMessage());
 		}
@@ -66,7 +55,7 @@ class UsuarioModel
 
 
     //Gestion de Usuarios 
-
+/*
     public function login($objeto)
 	{
 		try {
@@ -102,7 +91,7 @@ class UsuarioModel
 			handleException($e);
 		}
 	}
-
+	*/
     public function create($objeto)
 	{
 		try {

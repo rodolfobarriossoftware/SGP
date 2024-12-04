@@ -32,4 +32,6 @@
  [04-12-2024 10:38:21] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 471 - Message: Undefined property: stdClass::$FechaFinal
  [04-12-2024 11:05:21] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
  [04-12-2024 11:05:22] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\MenuModel.php - line: 66 - Message: No se encontró ningún menú para la hora actual.
+ [04-12-2024 16:53:49] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 185 - Message: Attempt to read property "IdFacturaE" on null
+ [04-12-2024 16:57:02] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\FacturaEModel.php - line: 185 - Message: Attempt to read property "IdFacturaE" on null
  
