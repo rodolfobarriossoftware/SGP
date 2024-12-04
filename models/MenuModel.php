@@ -454,33 +454,31 @@ public function getMenuSeleccionado($Codigo)
 }
 
 
-public function ActualizarEnlace($objeto)
+public function ActualizarMenu($objeto)
 {
     try {
-        // Eliminar los registros
-        $sqlDelete = "DELETE FROM menu_combo WHERE Codigo = '$objeto->Codigo' ";
-        $this->enlace->executeSQL_DML($sqlDelete);
-
-        $sqlDelete = "DELETE FROM menu_producto WHERE Codigo = '$objeto->Codigo' ";
-        $this->enlace->executeSQL_DML($sqlDelete);
-
         // Actualizar el producto
         $vSql = "UPDATE menu
                 SET 
                     FechaInicio = '$objeto->FechaInicio',
-                    FechaFinal = '$objeto->FechaFinal',
-                    HoraInicio = '$objeto->HoraInicio',
-                    HoraFinal = '$objeto->HoraFinal',
+                    FechaFinal  = '$objeto->FechaFin',
+                    HoraInicio  = '$objeto->HoraInicio',
+                    HoraFinal   = '$objeto->HoraFinal',
                     IdCategoria = $objeto->IdCategoria
-                WHERE Codigo  =  '$objeto->Codigo';";
+                WHERE Codigo    =  '$objeto->Codigo';";
 
-        //Obtener ultimo insert
-        $vResultado = $this->enlace->executeSQL_DML($vSql);
+        $this->enlace->executeSQL_DML($vSql);
+
+        $sqlDelete = "DELETE FROM menu_producto WHERE Codigo = '$objeto->Codigo'";
+        $this->enlace->executeSQL_DML($sqlDelete);
+        
+        $sqlDelete = "DELETE FROM menu_combo WHERE Codigo = '$objeto->Codigo'";
+        $this->enlace->executeSQL_DML($sqlDelete);
 
         // Insertar los nuevos Productos en menu_producto
         foreach ($objeto->Productos as $item) {
             $sqlInsert = "INSERT INTO menu_producto (Codigo, IdProducto)
-                        VALUES ( '$objeto->Codigo', $item->IdProducto)";
+                          VALUES ( '$objeto->Codigo', $item->IdProducto)";
             $this->enlace->executeSQL_DML($sqlInsert);
         }
 
@@ -491,30 +489,7 @@ public function ActualizarEnlace($objeto)
             $this->enlace->executeSQL_DML($sqlInsert);
         }
 
-        // Consultar el menu completo actualizado
-    $sqlMenu = "SELECT * FROM menu WHERE Codigo = '$objeto->Codigo'";
-    $menu = $this->enlace->executeSQL($sqlMenu);
-
-    // Consultar los productos actualizados del menu
-    $sqlProductos = "SELECT mp.IdProducto, p.Nombre AS Producto 
-                        FROM menu_producto mp
-                        INNER JOIN producto p ON mp.IdProducto = p.IdProducto
-                        WHERE mp.Codigo = '$objeto->Codigo'";
-    $productos = $this->enlace->executeSQL($sqlProductos);
-
-    // Consultar los combos actualizados del menu
-    $sqlCombos = "SELECT mc.IdCombo, c.Nombre AS Combo 
-        FROM menu_combo mc
-        INNER JOIN combo c ON mc.IdCombo = c.IdCombo
-        WHERE mc.Codigo =  '$objeto->Codigo'";
-    $combos = $this->enlace->executeSQL($sqlCombos);
-
-    // Retornar el producto actualizado con sus ingredientes
-    return [
-        'Menu' => $menu[0], 
-        'Productos' => $productos,
-        'Combos' => $combos
-    ];
+        return "Actualiza con exito";
 } catch (Exception $e) {
     handleException($e);
 }
