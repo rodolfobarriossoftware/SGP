@@ -73,5 +73,18 @@ class usuario
         $response->toJSON($result);
     }
 
+    public function getUsuarioPorFactura($IdFactura)
+    {
+        try {
+            $response = new Response();
+            $caja = new UsuarioModel();
+            $result = $caja->getUsuarioPorFactura($IdFactura);
+            //Dar respuesta
+            $response->toJSON($result);
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
    
 }

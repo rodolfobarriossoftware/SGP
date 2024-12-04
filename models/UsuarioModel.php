@@ -118,5 +118,29 @@ class UsuarioModel
 		}
 	}
 
+	public function getUsuarioporFactura($IdFactura){
+		try {
+			
+			//Consulta sql             
+			$vSql = "SELECT 
+    				u.IdUsuario,
+    				u.IdRol,
+    				u.Correo,
+    				u.Nombre,
+    				u.PrimerApellido,
+    				u.SegundoApellido,
+    				u.DireccionDomicilio
+					FROM facturaencabezado f
+					INNER JOIN usuario u
+  					ON f.IdUsuario = u.IdUsuario
+					WHERE f.IdFacturaE = $IdFactura";
+
+			$vResult = $this->enlace->executeSQL($vSql);
+            return $vResult;
+		} catch (Exception $e) {
+			handleException($e);
+		}
+	}
+
 
 }

@@ -235,6 +235,7 @@ class FacturaEModel {
             handleException($e);
         }
     }
+
     
     
 }
