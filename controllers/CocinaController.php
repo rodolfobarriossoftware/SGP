@@ -89,14 +89,14 @@ class cocina
         }
     }
 
-    public function ActualizarEstadoCocina()
+    public function ActualizarEstacionCocina()
     {
         try {
             $request = new Request();
             $response = new Response();
             $inputJSON = $request->getJSON();
             $cocina = new CocinaModel($inputJSON);
-            $result = $cocina->ActualizarEstadoCocina($inputJSON);
+            $result = $cocina->ActualizarEstacionCocina($inputJSON);
             $response->toJSON($result);
         } catch (Exception $e) {
             handleException($e);

@@ -150,5 +150,43 @@ class CocinaModel{
         }
     }
 
+    public function ActualizarEstacionCocina($objeto)
+    {
+        try {
+            $estacionActual = $objeto->IdEstacion;
+            switch ($estacionActual) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    $nuevaEstacion = $estacionActual + 1;
+    
+                    // Actualizar el estado en la base de datos
+                    $Sql = "UPDATE cocina 
+                            SET IdEstacion = $nuevaEstacion 
+                            WHERE IdCocina = $objeto->IdCocina";
+
+                    $Resultado = $this->enlace->executeSQL_DML($Sql);
+
+                    if ($this->pusher) {
+                        $this->pusher->trigger('canal-cocinas', 'evento-nueva-cocina', [
+                            'message' => 'cocina',
+                            'cocina' => [
+                                'IdCocina' => $objeto->IdCocina,
+                                'IdEstacion' => $nuevaEstacion
+                            ]
+                        ]);
+                    } else {
+                        throw new Exception('La instancia de Pusher no está inicializada');
+                    }                   
+                    return $Resultado;
+                default:
+                    return false;
+            }
+        } catch (Exception $e) {
+            handleException($e);
+        }
+    }
+
 
 }
