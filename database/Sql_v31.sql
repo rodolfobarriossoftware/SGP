@@ -1,6 +1,6 @@
 CREATE DATABASE  IF NOT EXISTS `db_sgp` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
 USE `db_sgp`;
--- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.38, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: db_sgp
 -- ------------------------------------------------------
@@ -61,7 +61,7 @@ CREATE TABLE `cocina` (
   CONSTRAINT `cocina_ibfk_1` FOREIGN KEY (`IdFacturaD`) REFERENCES `facturadetalle` (`IdFacturaD`),
   CONSTRAINT `cocina_ibfk_2` FOREIGN KEY (`IdEstacion`) REFERENCES `estacion` (`IdEstacion`),
   CONSTRAINT `cocina_ibfk_3` FOREIGN KEY (`IdProducto`) REFERENCES `producto` (`IdProducto`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -70,6 +70,7 @@ CREATE TABLE `cocina` (
 
 LOCK TABLES `cocina` WRITE;
 /*!40000 ALTER TABLE `cocina` DISABLE KEYS */;
+INSERT INTO `cocina` VALUES (1,29,1,11,1),(2,29,1,9,1),(3,1,1,7,1),(4,1,1,2,1),(5,2,1,5,2);
 /*!40000 ALTER TABLE `cocina` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -859,4 +860,8 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
+<<<<<<< HEAD
+-- Dump completed on 2024-12-04  8:21:52
+=======
 -- Dump completed on 2024-12-03 12:54:24
+>>>>>>> edf70733a0f219a9917e6c5da94ce8bc63484a97

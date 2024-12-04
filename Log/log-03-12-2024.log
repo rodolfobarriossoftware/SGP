@@ -1,3 +1,14 @@
+<<<<<<< HEAD
+[03-12-2024 17:38:06] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 67 - Message: Undefined array key "IdProducto"
+ [03-12-2024 17:41:11] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 67 - Message: Undefined array key "IdProducto"
+ [03-12-2024 17:41:42] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 67 - Message: Undefined array key "IdProducto"
+ [03-12-2024 17:48:04] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 67 - Message: Undefined array key "IdProducto"
+ [03-12-2024 17:53:53] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 68 - Message: Undefined array key "Cantidad"
+ [03-12-2024 21:26:32] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 117 - Message: Attempt to read property "IdEstacion" on array
+ [03-12-2024 21:26:54] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 117 - Message: Undefined array key "IdEstacion"
+ [03-12-2024 21:27:56] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 117 - Message: Attempt to read property "IdEstacion" on array
+ [03-12-2024 21:29:12] [ecka2] error: File: C:\xampp\htdocs\apipanchita\models\CocinaModel.php - line: 117 - Message: Undefined array key "IdEstacion"
+=======
 [03-12-2024 19:37:57] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacombomascomprado' doesn't exist
  exist
  [03-12-2024 19:37:58] [Usuario] error: File: C:\xampp\htdocs\apipanchita\controllers\core\MySqlConnect.php - line: 46 - Message: Table 'db_sgp.vistacantidadpedidosporestado' doesn't exist
@@ -22,4 +33,5 @@
  [03-12-2024 22:05:34] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
  [03-12-2024 23:16:38] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
  [03-12-2024 23:36:38] [Usuario] error: File: C:\xampp\htdocs\apipanchita\models\ComboModel.php - line: 149 - Message: Undefined property: stdClass::$PrecioVenta
+>>>>>>> edf70733a0f219a9917e6c5da94ce8bc63484a97
  
