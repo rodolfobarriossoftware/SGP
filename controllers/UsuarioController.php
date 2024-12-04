@@ -46,6 +46,7 @@ class usuario
 
 
     //Gestion Usuario
+    /*
     public function login()
     {
         $response = new Response();
@@ -59,7 +60,7 @@ class usuario
         } else {
             $response->toJSON($response, "Usuario no valido");
         }
-    }
+    }*/
 
     public function create()
     {

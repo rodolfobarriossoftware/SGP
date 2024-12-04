@@ -27,11 +27,11 @@ class UsuarioModel
 	{
 		try {
              
-			//Consulta sql
 			$vSql = "SELECT * FROM Usuario where IdUsuario = $id";
-			//Ejecutar la consulta
-			$this->enlace->ExecuteSQL($vSql);
 			
+			$vResult = $this->enlace->ExecuteSQL($vSql);
+			
+			return $vResult;
 		} catch (Exception $e) {
 			die($e->getMessage());
 		}
