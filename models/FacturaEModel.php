@@ -81,51 +81,48 @@ class FacturaEModel {
     }
 
     //Debo de mostrar todas las facturas para el cocinero o repartidor
-        public function TodasFacturas() {
-          try {
-
-            $Usuario = new UsuarioModel();
-            $Entrega = new MetodoEntregaModel();
-            $Pago = new MetodoPagoModel();
-            $Estado = new EstadoFacturaModel();
-
-            $Sql= "SELECT e.IdFacturaE, DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha, e.IdUsuario, 
-                          e.IdCategoriaEntrega, e.IdMetodoPago, e.PrecioVenta, e.IdEstado,
-                          SUM(d.Cantidad) AS CantidadTotal
-                   FROM   facturaencabezado e
-                   JOIN   facturadetalle d ON e.IdFacturaE = d.IdFacturaE
-                   WHERE e.IdEstado != 5
-                   GROUP BY e.IdFacturaE";
-
-$vResultado = $this->enlace->executeSQL($Sql);
-    
-if (!empty($vResultado)) {
-    // Iterar sobre todas las facturas en $vResultado
-    foreach ($vResultado as &$factura) {
-        // Usuario
-        $cliente = $Usuario->get($factura->IdUsuario);
-        $factura->Cliente = $cliente;
-
-        // Entrega
-        $entrega = $Entrega->get($factura->IdCategoriaEntrega);
-        $factura->Entrega = $entrega;
-
-        // Pago
-        $pago = $Pago->get($factura->IdMetodoPago);
-        $factura->Pago = $pago;
-
-        // Estado
-        $estado = $Estado->get($factura->IdEstado);
-        $factura->Estado = $estado;
-    }
-}
-
-return $vResultado;
-
-          } catch (Exception $e) {
-            handleException($e);
-          }   
+    public function TodasFacturas() {
+            try {
+                $Usuario = new UsuarioModel();
+                $Entrega = new MetodoEntregaModel();
+                $Pago = new MetodoPagoModel();
+                $Estado = new EstadoFacturaModel();
+        
+                $Sql = "SELECT e.IdFacturaE, DATE_FORMAT(e.Fecha, '%d/%m/%Y') AS Fecha, e.IdUsuario, 
+                                e.IdCategoriaEntrega, e.IdMetodoPago, e.PrecioVenta, e.IdEstado,
+                                SUM(d.Cantidad) AS CantidadTotal
+                        FROM facturaencabezado e
+                        JOIN facturadetalle d ON e.IdFacturaE = d.IdFacturaE
+                        WHERE e.IdEstado != 5
+                        GROUP BY e.IdFacturaE";
+        
+                $vResultado = $this->enlace->executeSQL($Sql);
+        
+                if (is_array($vResultado) || $vResultado instanceof Traversable) {
+                    foreach ($vResultado as &$factura) {
+                        $cliente = $Usuario->get($factura->IdUsuario);
+                        $factura->Cliente = $cliente;
+        
+                        $entrega = $Entrega->get($factura->IdCategoriaEntrega);
+                        $factura->Entrega = $entrega;
+        
+                        $pago = $Pago->get($factura->IdMetodoPago);
+                        $factura->Pago = $pago;
+        
+                        $estado = $Estado->get($factura->IdEstado);
+                        $factura->Estado = $estado;
+                    }
+                } else {
+                    throw new Exception("El resultado no es iterable.");
+                }
+        
+                return $vResultado;
+            } catch (Exception $e) {
+                // Manejo del error
+                echo "Error: " . $e->getMessage();
+            }
         }
+               
     //Se debe mostrar todos los pedidos de un cliente
     public function MostrarFacturasCliente($IdUsuario) {
         try {
@@ -146,7 +143,8 @@ return $vResultado;
     
             $vResultado = $this->enlace->executeSQL($Sql);
     
-            if (!empty($vResultado)) {
+            // Validar que el resultado sea iterable
+            if (is_array($vResultado) || $vResultado instanceof Traversable) {
                 // Iterar sobre todas las facturas en $vResultado
                 foreach ($vResultado as &$factura) {
                     // Usuario
@@ -165,6 +163,9 @@ return $vResultado;
                     $estado = $Estado->get($factura->IdEstado);
                     $factura->Estado = $estado;
                 }
+            } else {
+                // Manejar el caso en que no sea iterable
+                return [];
             }
     
             return $vResultado;
@@ -174,8 +175,6 @@ return $vResultado;
         }
     }
     
-
-
     //Mantenimiento Factura Encabezado
     public function CrearFacturaEncabezado($objeto) {
         try {
